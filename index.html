@@ -65,10 +65,12 @@
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body {
-  margin: 0; padding: 0; height: 100%;
+  margin: 0; padding: 0; min-height: 100%; min-height: 100dvh;
   background: var(--bg); color: var(--text);
   font-family: var(--font); font-size: 14px; line-height: 1.45;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  overflow-anchor: none;
 }
 button, input, select, textarea {
   font: inherit; color: inherit;
@@ -102,9 +104,9 @@ svg.ic-lg { width: 22px; height: 22px; }
 
 .app {
   max-width: 980px; margin: 0 auto;
-  min-height: 100%;
+  min-height: 100%; min-height: 100dvh;
   display: flex; flex-direction: column;
-  padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 12px);
+  padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 16px);
 }
 header.topbar {
   position: sticky; top: 0; z-index: 30;
@@ -273,11 +275,13 @@ main { padding: 14px; flex: 1; }
 /* Tools subtabs */
 .subtabs {
   display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px;
-  scrollbar-width: none;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  min-height: 50px; align-items: center; overflow-anchor: none;
 }
 .subtabs::-webkit-scrollbar { display: none; }
 .subtab {
-  min-height: 42px; padding: 8px 13px; border-radius: var(--radius-sm);
+  display: inline-flex; align-items: center; gap: 5px;
+  min-height: 44px; padding: 8px 13px; border-radius: var(--radius-sm);
   border: 1px solid var(--border); background: var(--card);
   font-size: 12px; font-weight: 500; white-space: nowrap; color: var(--text-2);
 }
@@ -406,6 +410,8 @@ nav.bnav {
   padding-bottom: env(safe-area-inset-bottom);
   background: var(--bg); border-top: 1px solid var(--border);
   display: flex; justify-content: center;
+  transform: translateZ(0); -webkit-transform: translateZ(0);
+  will-change: transform;
 }
 .bnav-inner {
   width: 100%; max-width: 980px;
@@ -534,6 +540,69 @@ details.more .more-body {
   position: absolute; inset: 0; z-index: 12;
   display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 8px;
   background: var(--canvas-bg);
+}
+
+/* Mobile iOS anti-zoom & scroll-anchoring fix */
+@media (max-width: 820px), (pointer: coarse) {
+  input, select, textarea { font-size: 16px; }
+}
+main, #view-tools, .tool-pane { overflow-anchor: none; }
+#view-tools .tool-pane { min-height: 220px; }
+
+/* Tool favorites */
+.subtab .fav-ic { width: 12px; height: 12px; flex: 0 0 auto; color: var(--accent); fill: currentColor; stroke: currentColor; }
+.subtab.active .fav-ic { color: var(--accent-fg); }
+.tool-fav-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin-top: 8px;
+}
+.btn-fav {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 44px; padding: 8px 12px; border-radius: var(--radius-sm);
+  border: 1px solid var(--border); background: var(--card);
+  color: var(--text-2); font-size: 12px; font-weight: 500;
+}
+.btn-fav.is-fav {
+  border-color: var(--accent); background: var(--accent-soft); color: var(--accent);
+}
+.btn-fav svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.btn-fav.is-fav svg { fill: currentColor; }
+
+/* Converter, Randomizer, Stopwatch */
+.conv-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 8px; margin-top: 12px;
+}
+.conv-tile {
+  padding: 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--card-2);
+}
+.conv-tile .val { font-family: var(--mono); font-size: 15px; font-weight: 600; word-break: break-all; }
+.conv-tile .lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.rand-result {
+  margin-top: 12px; padding: 18px 14px; text-align: center;
+  border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--card-2);
+  font-family: var(--mono); font-size: 28px; font-weight: 700; min-height: 68px;
+  display: flex; align-items: center; justify-content: center; word-break: break-word;
+}
+.sw-stage {
+  display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 12px 0;
+}
+.sw-display {
+  font-size: 36px; font-weight: 700; font-family: var(--mono);
+  font-variant-numeric: tabular-nums; letter-spacing: 0.02em;
+  padding: 14px 20px; border-radius: var(--radius-sm);
+  border: 1px solid var(--border); background: var(--card-2);
+  min-width: 220px; text-align: center;
+}
+.sw-display.running { border-color: var(--accent); color: var(--accent); }
+.sw-laps {
+  width: 100%; max-height: 240px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px;
+  margin-top: 8px;
+}
+.sw-lap {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 8px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--card-2); font-family: var(--mono); font-size: 13px;
+  font-variant-numeric: tabular-nums;
 }
 </style>
 </head>
@@ -729,6 +798,16 @@ details.more .more-body {
         <button class="subtab" data-tool="formulas">Формулы 8 кл.</button>
         <button class="subtab" data-tool="logic">Алгебра логики</button>
         <button class="subtab" data-tool="breath">Дыхание</button>
+        <button class="subtab" data-tool="conv">Конвертер</button>
+        <button class="subtab" data-tool="rand">Рандомайзер</button>
+        <button class="subtab" data-tool="sw">Секундомер</button>
+      </div>
+      <div class="tool-fav-bar">
+        <span class="small muted" id="toolFavHint">Закрепи нужную утилиту первой</span>
+        <button type="button" class="btn-fav" id="btnToggleToolFav" aria-pressed="false">
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span id="btnToggleToolFavText">В избранное</span>
+        </button>
       </div>
 
       <!-- СХЕМА (МИНИ-ИГРА) -->
@@ -1084,6 +1163,105 @@ details.more .more-body {
           <summary>Подробнее</summary>
           <div class="more-body">4-4-4-4 (квадратное дыхание): ровный ритм для спокойной концентрации. 4-7-8: длинный выдох, помогает сбросить напряжение перед сном.</div>
         </details>
+      </div>
+
+      <!-- КОНВЕРТЕР -->
+      <div class="tool-pane card" id="tool-conv">
+        <div class="card-head" style="flex-wrap:wrap">
+          <span class="card-title">Конвертер</span>
+          <div class="seg" id="convCatSeg" style="flex-wrap:wrap">
+            <button data-ccat="len" class="active">Длина</button>
+            <button data-ccat="mass">Масса</button>
+            <button data-ccat="speed">Скорость</button>
+            <button data-ccat="temp">Температура</button>
+            <button data-ccat="data">Данные</button>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="convVal">Значение</label>
+            <input id="convVal" type="number" step="any" inputmode="decimal" value="1">
+          </div>
+          <div class="field">
+            <label for="convFrom">Из</label>
+            <select id="convFrom"></select>
+          </div>
+        </div>
+        <div class="row mt-8">
+          <div class="field grow">
+            <label for="convTo">В</label>
+            <select id="convTo"></select>
+          </div>
+          <button type="button" class="btn" id="convSwap" style="margin-top:20px">Поменять</button>
+        </div>
+        <div class="rand-result" id="convMainRes" style="font-size:22px;min-height:56px">1</div>
+        <div class="conv-grid" id="convAllGrid"></div>
+        <details class="more">
+          <summary>Подробнее</summary>
+          <div class="more-body">Единицы данных считаются в двоичной системе: 1 КБ = 1024 Б, 1 МБ = 1024 КБ, 1 ГБ = 1024 МБ. Дюйм = 25,4 мм, фунт = 453,59237 г.</div>
+        </details>
+      </div>
+
+      <!-- РАНДОМАЙЗЕР -->
+      <div class="tool-pane card" id="tool-rand">
+        <div class="card-head" style="flex-wrap:wrap">
+          <span class="card-title">Рандомайзер</span>
+          <div class="seg" id="randModeSeg">
+            <button data-rmode="num" class="active">Число</button>
+            <button data-rmode="coin">Монетка</button>
+            <button data-rmode="dice">Кубик</button>
+            <button data-rmode="list">Список</button>
+          </div>
+        </div>
+        <div id="randPane-num">
+          <div class="grid-2">
+            <div class="field"><label for="randMin">От</label><input id="randMin" type="number" inputmode="numeric" value="1"></div>
+            <div class="field"><label for="randMax">До</label><input id="randMax" type="number" inputmode="numeric" value="100"></div>
+          </div>
+          <button type="button" class="btn btn-accent mt-8" id="btnRandNum" style="width:100%">Сгенерировать</button>
+        </div>
+        <div id="randPane-coin" class="hidden">
+          <div class="between">
+            <span class="small muted mono" id="randCoinStats">Орёл: 0 · Решка: 0</span>
+            <button type="button" class="btn btn-sm" id="btnCoinReset">Сброс</button>
+          </div>
+          <button type="button" class="btn btn-accent mt-8" id="btnRandCoin" style="width:100%">Подбросить монетку</button>
+        </div>
+        <div id="randPane-dice" class="hidden">
+          <div class="row">
+            <div class="seg grow" id="randDiceSeg">
+              <button data-dice="6" class="active" style="flex:1">d6</button>
+              <button data-dice="20" style="flex:1">d20</button>
+            </div>
+            <button type="button" class="btn btn-accent" id="btnRandDice">Бросить</button>
+          </div>
+        </div>
+        <div id="randPane-list" class="hidden">
+          <div class="field">
+            <label for="randListInput">Варианты (через запятую или с новой строки)</label>
+            <textarea id="randListInput" rows="4" placeholder="Например: вариант 1, вариант 2, вариант 3"></textarea>
+          </div>
+          <button type="button" class="btn btn-accent mt-8" id="btnRandList" style="width:100%">Выбрать случайный</button>
+        </div>
+        <div class="rand-result" id="randOut">—</div>
+        <div class="small muted mono mt-8" id="randHistory" style="min-height:18px"></div>
+      </div>
+
+      <!-- СЕКУНДОМЕР -->
+      <div class="tool-pane card" id="tool-sw">
+        <div class="card-head">
+          <span class="card-title">Секундомер</span>
+          <span class="small muted mono" id="swLapCount">Кругов: 0</span>
+        </div>
+        <div class="sw-stage">
+          <div class="sw-display" id="swDisplay">00:00.00</div>
+          <div class="row-wrap" style="justify-content:center">
+            <button type="button" class="btn btn-accent" id="swToggle" style="min-width:110px">Старт</button>
+            <button type="button" class="btn" id="swLap" disabled style="min-width:96px">Круг</button>
+            <button type="button" class="btn" id="swReset" disabled style="min-width:96px">Сброс</button>
+          </div>
+          <div class="sw-laps" id="swLaps"></div>
+        </div>
       </div>
     </section>
 
@@ -1450,6 +1628,9 @@ function createDefaultState() {
     weatherCache: {},
     lastView: 'home',
     activeTool: 'sound',
+    toolFavs: [],
+    convCat: 'len',
+    randList: '',
     spbCatFilter: 'all',
     refQuery: '',
     grades: '',
@@ -1494,6 +1675,7 @@ function loadState() {
       preExitDone: p.preExitDone || {},
       trophies: p.trophies || {},
       weatherCache: p.weatherCache || {},
+      toolFavs: Array.isArray(p.toolFavs) ? p.toolFavs.filter(x => typeof x === 'string') : [],
       spbItems: Array.isArray(p.spbItems) && p.spbItems.length ? p.spbItems : d.spbItems
     });
   } catch (e) {
@@ -2104,19 +2286,83 @@ $('spbAddForm').addEventListener('submit', e => {
 $('preExitToggle').addEventListener('click', () => $('preExitCat').classList.toggle('closed'));
 $('spbNotes').addEventListener('input', e => { state.spbNotes = e.target.value; saveState(); });
 
-/* ---------- Tools Tabs ---------- */
-let activeTool = state.activeTool || 'sound';
+/* ---------- Tools Tabs & Favorites ---------- */
+const TOOL_DEFS = [
+  { id: 'circuit', name: 'Схема' },
+  { id: 'sound', name: 'Звук' },
+  { id: 'calc3d', name: 'Калькулятор 3D' },
+  { id: 'note', name: 'Черновик' },
+  { id: 'pad', name: 'Геймпад' },
+  { id: 'grades', name: 'Оценки' },
+  { id: 'pomo', name: 'Помодоро' },
+  { id: 'pct', name: 'Проценты' },
+  { id: 'quad', name: 'Квадратные' },
+  { id: 'base', name: 'Системы' },
+  { id: 'formulas', name: 'Формулы 8 кл.' },
+  { id: 'logic', name: 'Алгебра логики' },
+  { id: 'breath', name: 'Дыхание' },
+  { id: 'conv', name: 'Конвертер' },
+  { id: 'rand', name: 'Рандомайзер' },
+  { id: 'sw', name: 'Секундомер' }
+];
+const STAR_SVG = '<svg class="fav-ic" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+let activeTool = TOOL_DEFS.some(t => t.id === state.activeTool) ? state.activeTool : 'sound';
+
+function isToolFav(id) {
+  return Array.isArray(state.toolFavs) && state.toolFavs.includes(id);
+}
+function renderToolTabs() {
+  const wrap = $('toolTabs');
+  const prevScroll = wrap.scrollLeft;
+  const favs = TOOL_DEFS.filter(t => isToolFav(t.id));
+  const rest = TOOL_DEFS.filter(t => !isToolFav(t.id));
+  const ordered = favs.concat(rest);
+  wrap.innerHTML = ordered.map(t => {
+    const on = t.id === activeTool;
+    const fav = isToolFav(t.id);
+    return `<button type="button" class="subtab${on ? ' active' : ''}" data-tool="${t.id}">${fav ? STAR_SVG : ''}<span>${esc(t.name)}</span></button>`;
+  }).join('');
+  wrap.scrollLeft = prevScroll;
+  wrap.querySelectorAll('button').forEach(b => b.addEventListener('click', () => setTool(b.dataset.tool)));
+  updateToolFavBtn();
+}
+function updateToolFavBtn() {
+  const btn = $('btnToggleToolFav');
+  const txt = $('btnToggleToolFavText');
+  const hint = $('toolFavHint');
+  const fav = isToolFav(activeTool);
+  btn.classList.toggle('is-fav', fav);
+  btn.setAttribute('aria-pressed', fav ? 'true' : 'false');
+  txt.textContent = fav ? 'В избранном' : 'В избранное';
+  const count = (state.toolFavs || []).length;
+  hint.textContent = count > 0 ? `Закреплено: ${count}` : 'Закрепи нужную утилиту первой';
+}
 function setTool(toolName, fromInit = false) {
+  if (!TOOL_DEFS.some(t => t.id === toolName)) toolName = 'sound';
   activeTool = toolName;
   state.activeTool = toolName;
   if (!fromInit) saveState();
-  qsa('#toolTabs button').forEach(x => x.classList.toggle('active', x.dataset.tool === activeTool));
+  renderToolTabs();
   qsa('.tool-pane').forEach(p => p.classList.toggle('active', p.id === `tool-${activeTool}`));
   if (activeTool === 'pad' && currentView === 'tools') startPadLoop();
   else stopPadLoop();
-  if (!fromInit) playClick();
+  if (!fromInit) {
+    if (window.scrollY > 80) window.scrollTo({ top: 0, behavior: 'auto' });
+    playClick();
+  }
 }
-qsa('#toolTabs button').forEach(b => b.addEventListener('click', () => setTool(b.dataset.tool)));
+$('btnToggleToolFav').addEventListener('click', () => {
+  if (!Array.isArray(state.toolFavs)) state.toolFavs = [];
+  const idx = state.toolFavs.indexOf(activeTool);
+  if (idx >= 0) {
+    state.toolFavs.splice(idx, 1);
+  } else {
+    state.toolFavs.push(activeTool);
+  }
+  saveState();
+  renderToolTabs();
+  playClick();
+});
 
 /* ---------- Sound Generator (Web Audio) ---------- */
 let sndCtx = null, sndGain = null, sndSrc = null, sndFilter = null, sndLfo = null, sndActive = '', sleepTimer = 0;
@@ -3530,6 +3776,256 @@ calcQuad();
 cirNewLevel();
 initPadGrid();
 genLogic();
+/* ---------- Converter ---------- */
+const CONV_DATA = {
+  len: {
+    name: 'Длина',
+    units: [
+      { id: 'mm', label: 'мм', toBase: v => v / 1000, fromBase: v => v * 1000 },
+      { id: 'cm', label: 'см', toBase: v => v / 100, fromBase: v => v * 100 },
+      { id: 'm',  label: 'м',  toBase: v => v, fromBase: v => v },
+      { id: 'km', label: 'км', toBase: v => v * 1000, fromBase: v => v / 1000 },
+      { id: 'in', label: 'дюймы', toBase: v => v * 0.0254, fromBase: v => v / 0.0254 }
+    ],
+    defFrom: 'mm', defTo: 'cm'
+  },
+  mass: {
+    name: 'Масса',
+    units: [
+      { id: 'g',  label: 'г', toBase: v => v / 1000, fromBase: v => v * 1000 },
+      { id: 'kg', label: 'кг', toBase: v => v, fromBase: v => v },
+      { id: 't',  label: 'т', toBase: v => v * 1000, fromBase: v => v / 1000 },
+      { id: 'lb', label: 'фунты', toBase: v => v * 0.45359237, fromBase: v => v / 0.45359237 }
+    ],
+    defFrom: 'g', defTo: 'kg'
+  },
+  speed: {
+    name: 'Скорость',
+    units: [
+      { id: 'ms',  label: 'м/с', toBase: v => v, fromBase: v => v },
+      { id: 'kmh', label: 'км/ч', toBase: v => v / 3.6, fromBase: v => v * 3.6 }
+    ],
+    defFrom: 'ms', defTo: 'kmh'
+  },
+  temp: {
+    name: 'Температура',
+    units: [
+      { id: 'c', label: '°C', toBase: v => v, fromBase: v => v },
+      { id: 'f', label: '°F', toBase: v => (v - 32) * 5 / 9, fromBase: v => v * 9 / 5 + 32 },
+      { id: 'k', label: 'K',  toBase: v => v - 273.15, fromBase: v => v + 273.15 }
+    ],
+    defFrom: 'c', defTo: 'f'
+  },
+  data: {
+    name: 'Данные',
+    units: [
+      { id: 'b',  label: 'Б',  toBase: v => v, fromBase: v => v },
+      { id: 'kb', label: 'КБ', toBase: v => v * 1024, fromBase: v => v / 1024 },
+      { id: 'mb', label: 'МБ', toBase: v => v * 1024 * 1024, fromBase: v => v / (1024 * 1024) },
+      { id: 'gb', label: 'ГБ', toBase: v => v * 1024 * 1024 * 1024, fromBase: v => v / (1024 * 1024 * 1024) }
+    ],
+    defFrom: 'mb', defTo: 'gb'
+  }
+};
+let convCat = CONV_DATA[state.convCat] ? state.convCat : 'len';
+function fmtConv(n) {
+  if (!Number.isFinite(n)) return '—';
+  const a = Math.abs(n);
+  if (a === 0) return '0';
+  if (a >= 1e9 || a < 1e-6) return n.toExponential(4).replace(/\.?0+e/, 'e');
+  return Number(n.toFixed(6)).toString();
+}
+function fillConvUnits(cat) {
+  const d = CONV_DATA[cat];
+  const opts = d.units.map(u => `<option value="${u.id}">${esc(u.label)}</option>`).join('');
+  $('convFrom').innerHTML = opts;
+  $('convTo').innerHTML = opts;
+  $('convFrom').value = d.defFrom;
+  $('convTo').value = d.defTo;
+  qsa('#convCatSeg button').forEach(b => b.classList.toggle('active', b.dataset.ccat === cat));
+}
+function renderConv() {
+  const d = CONV_DATA[convCat];
+  const val = parseFloat($('convVal').value);
+  const fromU = d.units.find(u => u.id === $('convFrom').value) || d.units[0];
+  const toU = d.units.find(u => u.id === $('convTo').value) || d.units[1] || d.units[0];
+  if (!Number.isFinite(val)) {
+    $('convMainRes').textContent = '—';
+    $('convAllGrid').innerHTML = '';
+    return;
+  }
+  const base = fromU.toBase(val);
+  $('convMainRes').textContent = `${fmtConv(toU.fromBase(base))} ${toU.label}`;
+  $('convAllGrid').innerHTML = d.units.map(u =>
+    `<div class="conv-tile"><div class="val">${fmtConv(u.fromBase(base))}</div><div class="lbl">${esc(u.label)}</div></div>`
+  ).join('');
+}
+qsa('#convCatSeg button').forEach(b => b.addEventListener('click', () => {
+  convCat = b.dataset.ccat;
+  state.convCat = convCat;
+  saveState();
+  fillConvUnits(convCat);
+  renderConv();
+  playClick();
+}));
+$('convVal').addEventListener('input', renderConv);
+$('convFrom').addEventListener('change', renderConv);
+$('convTo').addEventListener('change', renderConv);
+$('convSwap').addEventListener('click', () => {
+  const tmp = $('convFrom').value;
+  $('convFrom').value = $('convTo').value;
+  $('convTo').value = tmp;
+  renderConv();
+  playClick();
+});
+fillConvUnits(convCat);
+renderConv();
+
+/* ---------- Randomizer ---------- */
+let randMode = 'num';
+let randDiceSides = 6;
+let coinHeads = 0, coinTails = 0;
+let randHist = [];
+function secureRandInt(maxExclusive) {
+  if (window.crypto && window.crypto.getRandomValues && maxExclusive > 0) {
+    const arr = new Uint32Array(1);
+    const limit = Math.floor(0x100000000 / maxExclusive) * maxExclusive;
+    do { window.crypto.getRandomValues(arr); } while (arr[0] >= limit);
+    return arr[0] % maxExclusive;
+  }
+  return Math.floor(Math.random() * maxExclusive);
+}
+function showRandResult(val) {
+  $('randOut').textContent = String(val);
+  randHist.unshift(String(val));
+  if (randHist.length > 5) randHist.length = 5;
+  $('randHistory').textContent = 'Последние: ' + randHist.join(' · ');
+}
+function setRandMode(m) {
+  randMode = m;
+  qsa('#randModeSeg button').forEach(b => b.classList.toggle('active', b.dataset.rmode === m));
+  ['num', 'coin', 'dice', 'list'].forEach(id => $('randPane-' + id).classList.toggle('hidden', id !== m));
+}
+qsa('#randModeSeg button').forEach(b => b.addEventListener('click', () => { setRandMode(b.dataset.rmode); playClick(); }));
+$('randListInput').value = state.randList || '';
+$('randListInput').addEventListener('input', e => { state.randList = e.target.value; saveState(); });
+$('btnRandNum').addEventListener('click', () => {
+  let a = parseInt($('randMin').value, 10);
+  let b = parseInt($('randMax').value, 10);
+  if (!Number.isFinite(a)) a = 1;
+  if (!Number.isFinite(b)) b = 100;
+  if (a > b) { const t = a; a = b; b = t; }
+  const span = b - a + 1;
+  if (span <= 0 || span > 1e9) { showRandResult('Неверный диапазон'); return; }
+  showRandResult(a + secureRandInt(span));
+  playClick();
+});
+$('btnRandCoin').addEventListener('click', () => {
+  const isHead = secureRandInt(2) === 0;
+  if (isHead) coinHeads++; else coinTails++;
+  $('randCoinStats').textContent = `Орёл: ${coinHeads} · Решка: ${coinTails}`;
+  showRandResult(isHead ? 'Орёл' : 'Решка');
+  playClick();
+});
+$('btnCoinReset').addEventListener('click', () => {
+  coinHeads = 0; coinTails = 0;
+  $('randCoinStats').textContent = 'Орёл: 0 · Решка: 0';
+  playClick();
+});
+qsa('#randDiceSeg button').forEach(b => b.addEventListener('click', () => {
+  randDiceSides = parseInt(b.dataset.dice, 10) || 6;
+  qsa('#randDiceSeg button').forEach(x => x.classList.toggle('active', x === b));
+  playClick();
+}));
+$('btnRandDice').addEventListener('click', () => {
+  showRandResult(`${1 + secureRandInt(randDiceSides)} (d${randDiceSides})`);
+  playClick();
+});
+$('btnRandList').addEventListener('click', () => {
+  const items = $('randListInput').value.split(/[,\n]+/).map(s => s.trim()).filter(Boolean);
+  if (!items.length) { showRandResult('Добавь варианты'); return; }
+  showRandResult(items[secureRandInt(items.length)]);
+  playClick();
+});
+
+/* ---------- Stopwatch (performance.now) ---------- */
+let swRunning = false;
+let swStartTs = 0;
+let swAccumMs = 0;
+let swRafId = 0;
+let swLaps = [];
+function swElapsedMs() {
+  return swRunning ? swAccumMs + (performance.now() - swStartTs) : swAccumMs;
+}
+function fmtSw(ms) {
+  const totalCs = Math.floor(Math.max(0, ms) / 10);
+  const cs = totalCs % 100;
+  const totalSec = Math.floor(totalCs / 100);
+  const sec = totalSec % 60;
+  const min = Math.floor(totalSec / 60) % 60;
+  const hr = Math.floor(totalSec / 3600);
+  const pad = n => String(n).padStart(2, '0');
+  return hr > 0 ? `${hr}:${pad(min)}:${pad(sec)}.${pad(cs)}` : `${pad(min)}:${pad(sec)}.${pad(cs)}`;
+}
+function swTick() {
+  $('swDisplay').textContent = fmtSw(swElapsedMs());
+  if (swRunning) swRafId = requestAnimationFrame(swTick);
+}
+function swStopRaf() {
+  if (swRafId) { cancelAnimationFrame(swRafId); swRafId = 0; }
+}
+function renderSwLaps() {
+  $('swLapCount').textContent = `Кругов: ${swLaps.length}`;
+  const wrap = $('swLaps');
+  if (!swLaps.length) { wrap.innerHTML = ''; return; }
+  wrap.innerHTML = swLaps.slice().reverse().map(l =>
+    `<div class="sw-lap"><span>Круг ${l.n}</span><span class="muted">+${fmtSw(l.delta)}</span><span>${fmtSw(l.total)}</span></div>`
+  ).join('');
+}
+function updateSwButtons() {
+  const hasTime = swElapsedMs() > 0 || swLaps.length > 0;
+  $('swToggle').textContent = swRunning ? 'Пауза' : 'Старт';
+  $('swDisplay').classList.toggle('running', swRunning);
+  $('swLap').disabled = !swRunning && !hasTime;
+  $('swReset').disabled = !hasTime && !swRunning;
+}
+$('swToggle').addEventListener('click', () => {
+  if (swRunning) {
+    swAccumMs += performance.now() - swStartTs;
+    swRunning = false;
+    swStopRaf();
+    $('swDisplay').textContent = fmtSw(swAccumMs);
+  } else {
+    swStartTs = performance.now();
+    swRunning = true;
+    swStopRaf();
+    swRafId = requestAnimationFrame(swTick);
+  }
+  updateSwButtons();
+  playClick();
+});
+$('swLap').addEventListener('click', () => {
+  const total = swElapsedMs();
+  if (total <= 0) return;
+  const prevTotal = swLaps.length ? swLaps[swLaps.length - 1].total : 0;
+  swLaps.push({ n: swLaps.length + 1, total, delta: total - prevTotal });
+  renderSwLaps();
+  updateSwButtons();
+  playClick();
+});
+$('swReset').addEventListener('click', () => {
+  swRunning = false;
+  swStopRaf();
+  swAccumMs = 0;
+  swStartTs = 0;
+  swLaps = [];
+  $('swDisplay').textContent = '00:00.00';
+  renderSwLaps();
+  updateSwButtons();
+  playClick();
+});
+window.addEventListener('pagehide', swStopRaf);
+
 $('refSearch').value = state.refQuery || '';
 renderRef(state.refQuery || '');
 setTool(state.activeTool || 'sound', true);
