@@ -141,7 +141,7 @@ header.topbar {
 .btn-icon { width: 32px; height: 32px; padding: 0; }
 .btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
 
-main { padding: 14px; flex: 1; }
+main { padding: 14px 14px 20px; flex: 1; }
 .view { display: none; }
 .view.active { display: block; }
 
@@ -407,8 +407,7 @@ main { padding: 14px; flex: 1; }
 nav.bnav {
   position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
   height: calc(var(--nav-h) + env(safe-area-inset-bottom) + 24px);
-  padding-top: 8px;
-  padding-bottom: calc(16px + env(safe-area-inset-bottom));
+  padding-top: 8px; padding-bottom: calc(16px + env(safe-area-inset-bottom));
   background: var(--bg); border-top: 1px solid var(--border);
   display: flex; justify-content: center;
   transform: translateZ(0); -webkit-transform: translateZ(0);
@@ -605,12 +604,155 @@ main, #view-tools, .tool-pane { overflow-anchor: none; }
   background: var(--card-2); font-family: var(--mono); font-size: 13px;
   font-variant-numeric: tabular-nums;
 }
+
+/* Smooth view transitions */
+@keyframes viewFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.view.active { animation: viewFadeIn 170ms ease; }
+@media (prefers-reduced-motion: reduce) {
+  .view.active { animation: none; }
+}
+
+/* XP & Level bar */
+.xp-row { display: flex; align-items: center; gap: 10px; }
+.xp-badge {
+  font-family: var(--mono); font-size: 12px; font-weight: 700;
+  padding: 4px 8px; border-radius: var(--radius-sm);
+  border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent);
+  white-space: nowrap;
+}
+.xp-meta { font-family: var(--mono); font-size: 11px; color: var(--muted); white-space: nowrap; }
+
+/* Weekly activity bars (CSS) */
+.week-bars {
+  display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px;
+  align-items: end; height: 84px; margin-top: 10px;
+}
+.wbar-col {
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+  gap: 5px; height: 100%;
+}
+.wbar-track {
+  width: 100%; max-width: 28px; flex: 1;
+  background: var(--card-2); border: 1px solid var(--border); border-radius: 5px;
+  display: flex; align-items: flex-end; overflow: hidden;
+}
+.wbar-fill {
+  width: 100%; background: var(--muted); border-radius: 3px 3px 0 0;
+  min-height: 0; transition: height 180ms ease;
+}
+.wbar-col.today .wbar-fill { background: var(--accent); }
+.wbar-lbl { font-size: 11px; color: var(--muted); font-family: var(--mono); }
+.wbar-col.today .wbar-lbl { color: var(--accent); font-weight: 600; }
+
+/* Schedule card */
+details.sched-card > summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+  font-weight: 600; font-size: 14px; min-height: 32px;
+}
+details.sched-card > summary::-webkit-details-marker { display: none; }
+.sched-body { margin-top: 10px; }
+
+/* SW update banner */
+#swUpdateBanner {
+  position: fixed; left: 50%; transform: translateX(-50%);
+  bottom: calc(var(--nav-h) + 40px + env(safe-area-inset-bottom));
+  z-index: 90; width: min(360px, calc(100vw - 24px));
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px 12px; border-radius: var(--radius-sm);
+  background: var(--card); border: 1px solid var(--accent);
+}
+#swUpdateBanner.hidden { display: none !important; }
+
+/* Quick notes (Home) */
+.qn-list { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+.qn-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--card-2);
+}
+.qn-text {
+  flex: 1; min-width: 0; font-size: 13px; word-break: break-word;
+  cursor: pointer; text-align: left; color: var(--text);
+}
+.qn-actions { display: flex; align-items: center; gap: 4px; flex: 0 0 auto; }
+.qn-btn {
+  min-width: 38px; min-height: 38px; border-radius: var(--radius-sm);
+  border: 1px solid var(--border); background: var(--card); color: var(--text-2);
+  display: inline-flex; align-items: center; justify-content: center; font-size: 12px; padding: 0 8px;
+}
+.qn-btn:hover { border-color: var(--border-2); color: var(--text); }
+
+/* Now context card */
+.now-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.now-tag {
+  font-family: var(--mono); font-size: 11px; font-weight: 600;
+  color: var(--accent); padding: 3px 7px; border-radius: var(--radius-sm);
+  background: var(--accent-soft); border: 1px solid var(--accent);
+}
+
+/* Native tap feel (keep text/inputs/formulas selectable) */
+button, .subtab, nav.bnav, .seg, .brand, header.topbar, summary, .stat-tile, .trophy-bar, .live-chip {
+  user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+}
+.btn-fav:active, .qn-btn:active, .clear-btn:active, .live-chip:active, .hc-toggle:active {
+  transform: scale(0.97);
+}
+
+/* Live background timer chip in topbar */
+.live-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 32px; padding: 4px 10px; border-radius: 999px;
+  border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent);
+  font-family: var(--mono); font-size: 11px; font-weight: 600;
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.live-chip-dot {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex: 0 0 auto;
+}
+.live-chip.hidden { display: none !important; }
+
+/* Collapsible Home cards */
+.hc-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.hc-toggle {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 36px; min-height: 36px; border-radius: var(--radius-sm);
+  border: 1px solid var(--border); background: var(--card-2); color: var(--text-2);
+  flex: 0 0 auto;
+}
+.hc-toggle svg { width: 14px; height: 14px; transition: transform 150ms ease; }
+.home-card.is-collapsed .hc-body { display: none; }
+.home-card.is-collapsed .hc-toggle svg { transform: rotate(-90deg); }
+.hc-status { font-family: var(--mono); font-size: 11px; color: var(--muted); white-space: nowrap; }
+
+/* Input with clear X button */
+.input-clear-wrap { position: relative; display: flex; align-items: center; flex: 1; min-width: 0; }
+.input-clear-wrap > input { width: 100%; padding-right: 40px; }
+.input-clear-wrap > textarea { width: 100%; padding-right: 40px; }
+.clear-btn {
+  position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+  width: 34px; height: 34px; border-radius: var(--radius-sm);
+  display: inline-flex; align-items: center; justify-content: center;
+  color: var(--muted); background: transparent;
+}
+.clear-btn.ta-clear { top: 8px; transform: none; }
+.clear-btn:hover { color: var(--text); }
+.clear-btn.hidden { display: none !important; }
+.clear-btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 </style>
 </head>
 <body>
 <div class="app">
   <header class="topbar">
     <div class="brand"><span class="brand-dot"></span><span>Личный хаб</span></div>
+    <button type="button" class="live-chip hidden" id="liveTimerChip" aria-label="Открыть активный таймер">
+      <span class="live-chip-dot"></span>
+      <span id="liveTimerChipText">00:00</span>
+    </button>
     <div class="top-actions">
       <button class="btn btn-sm" id="btnThemeToggle" title="Переключить тему">
         <svg class="ic ic-sm" viewBox="0 0 24 24" id="themeIcon"></svg>
@@ -635,28 +777,112 @@ main, #view-tools, .tool-pane { overflow-anchor: none; }
         </div>
         <div class="between mt-8" style="flex-wrap:wrap">
           <div class="small muted" id="cdSub">28 декабря</div>
-          <div class="row">
+          <div class="row-wrap">
             <span class="streak-pill" id="streakPill"><span class="streak-dot"></span><span id="streakText">Серия: 0 дн.</span></span>
+            <span class="small muted mono" id="streakFreezeText">Заморозка: 1/1</span>
             <button class="btn btn-sm" id="btnBored">Мне скучно</button>
           </div>
         </div>
       </div>
 
+      <div class="card mt-12">
+        <div class="xp-row">
+          <span class="xp-badge" id="homeLevelBadge">Ур. 1</span>
+          <div class="progress grow"><i id="homeXpBar" style="width:0%"></i></div>
+          <span class="xp-meta" id="homeXpText">0 / 100 XP</span>
+        </div>
+      </div>
+
+      <div class="card mt-12 home-card" id="nowContextCard" data-hcard="now">
+        <div class="hc-head">
+          <div class="row" style="min-width:0">
+            <span class="now-tag" id="nowTag">Сейчас</span>
+            <span class="card-title" id="nowTitle" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Контекст</span>
+          </div>
+          <div class="row" style="flex:0 0 auto">
+            <button type="button" class="btn btn-sm" id="nowActionBtn" style="min-height:38px">Открыть</button>
+            <button type="button" class="hc-toggle" data-htoggle="now" aria-label="Свернуть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          </div>
+        </div>
+        <div class="hc-body">
+          <div class="small text-2 mt-8" id="nowBody"></div>
+        </div>
+      </div>
+
+      <div class="card mt-12 home-card" id="quickNoteCard" data-hcard="qnote">
+        <div class="hc-head">
+          <span class="card-title">Быстрая заметка</span>
+          <div class="row">
+            <span class="hc-status" id="qnCount">0</span>
+            <button type="button" class="hc-toggle" data-htoggle="qnote" aria-label="Свернуть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          </div>
+        </div>
+        <div class="hc-body mt-8">
+          <div class="row">
+            <div class="input-clear-wrap">
+              <input type="text" id="quickNoteInput" enterkeyhint="done" autocomplete="off" placeholder="Напиши мысль и нажми Enter..." style="min-height:44px">
+              <button type="button" class="clear-btn hidden" id="clearQuickNote" aria-label="Очистить"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+            </div>
+            <button type="button" class="btn btn-accent" id="btnQuickNoteAdd">Сохранить</button>
+          </div>
+          <div class="qn-list" id="quickNoteList"></div>
+        </div>
+      </div>
+
       <div class="focus-line mt-12" id="focusLine">Загрузка фокуса дня...</div>
 
-      <div class="card mt-12">
-        <div class="weather-strip">
+      <div class="card mt-12 home-card" id="weekCard" data-hcard="week">
+        <div class="hc-head">
+          <span class="card-title">Активность за неделю</span>
           <div class="row">
-            <div class="seg">
-              <button data-city="smolensk" class="active" id="wBtnSml">Смоленск</button>
-              <button data-city="spb" id="wBtnSpb">СПб</button>
-            </div>
-            <div>
-              <div style="font-weight:600" id="wTemp">--°C</div>
-              <div class="small muted" id="wDesc">Проверка погоды...</div>
-            </div>
+            <span class="hc-status" id="weekActTotal">0 действий</span>
+            <button type="button" class="hc-toggle" data-htoggle="week" aria-label="Свернуть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
           </div>
-          <button class="btn btn-sm" id="wRefresh">Обновить</button>
+        </div>
+        <div class="hc-body">
+          <div class="week-bars" id="weekBars"></div>
+        </div>
+      </div>
+
+      <details class="card mt-12 sched-card" id="scheduleCard">
+        <summary>
+          <span>Расписание</span>
+          <span class="small muted" id="schedDayLabel">ПН</span>
+        </summary>
+        <div class="sched-body">
+          <div class="seg" id="schedDaySeg" style="width:100%">
+            <button type="button" data-sday="1" style="flex:1">ПН</button>
+            <button type="button" data-sday="2" style="flex:1">ВТ</button>
+            <button type="button" data-sday="3" style="flex:1">СР</button>
+            <button type="button" data-sday="4" style="flex:1">ЧТ</button>
+            <button type="button" data-sday="5" style="flex:1">ПТ</button>
+          </div>
+          <textarea class="mt-8" id="schedText" rows="5" placeholder="Один урок на строку"></textarea>
+        </div>
+      </details>
+
+      <div class="card mt-12 home-card" id="weatherCard" data-hcard="weather">
+        <div class="hc-head">
+          <span class="card-title">Погода</span>
+          <div class="row">
+            <span class="hc-status" id="wCompact">--°C</span>
+            <button type="button" class="hc-toggle" data-htoggle="weather" aria-label="Свернуть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          </div>
+        </div>
+        <div class="hc-body mt-8">
+          <div class="weather-strip">
+            <div class="row">
+              <div class="seg">
+                <button data-city="smolensk" class="active" id="wBtnSml">Смоленск</button>
+                <button data-city="spb" id="wBtnSpb">СПб</button>
+              </div>
+              <div>
+                <div style="font-weight:600" id="wTemp">--°C</div>
+                <div class="small muted" id="wDesc">Проверка погоды...</div>
+              </div>
+            </div>
+            <button class="btn btn-sm" id="wRefresh">Обновить</button>
+          </div>
         </div>
       </div>
 
@@ -753,7 +979,7 @@ main, #view-tools, .tool-pane { overflow-anchor: none; }
         <div class="subtabs mt-8" id="spbCatFilter"></div>
         <form class="row mt-8" id="spbAddForm" style="flex-wrap:wrap">
           <select id="spbAddCat" style="flex:0 0 175px"></select>
-          <input type="text" id="spbAddText" placeholder="Добавить вещь..." class="grow">
+          <input type="text" id="spbAddText" enterkeyhint="done" autocomplete="off" placeholder="Добавить вещь..." class="grow">
           <button class="btn btn-accent" type="submit">Добавить</button>
         </form>
       </div>
@@ -792,7 +1018,7 @@ main, #view-tools, .tool-pane { overflow-anchor: none; }
         <button class="subtab" data-tool="note">Черновик</button>
         <button class="subtab" data-tool="pad">Геймпад</button>
         <button class="subtab" data-tool="grades">Оценки</button>
-        <button class="subtab" data-tool="pomo">Помодоро</button>
+        <button class="subtab" data-tool="pomo">Таймер учёбы</button>
         <button class="subtab" data-tool="pct">Проценты</button>
         <button class="subtab" data-tool="quad">Квадратные</button>
         <button class="subtab" data-tool="base">Системы</button>
@@ -879,12 +1105,12 @@ main, #view-tools, .tool-pane { overflow-anchor: none; }
           </div>
         </div>
         <div class="grid-2">
-          <div class="field"><label for="cWeight">Вес детали (г)</label><input type="number" id="cWeight" value="45" min="0" step="1"></div>
-          <div class="field"><label for="cSpool">Цена катушки 1 кг (руб.)</label><input type="number" id="cSpool" value="1400" min="0" step="50"></div>
-          <div class="field"><label for="cHours">Время печати (ч)</label><input type="number" id="cHours" value="2" min="0" step="0.1"></div>
-          <div class="field"><label for="cMins">Минуты</label><input type="number" id="cMins" value="30" min="0" max="59" step="1"></div>
-          <div class="field"><label for="cWatts">Средняя мощность A1 (Вт)</label><input type="number" id="cWatts" value="95" min="0" step="5"></div>
-          <div class="field"><label for="cRate">Тариф (руб./кВт·ч)</label><input type="number" id="cRate" value="5.5" min="0" step="0.1"></div>
+          <div class="field"><label for="cWeight">Вес детали (г)</label><input type="number" id="cWeight" inputmode="numeric" autocomplete="off" value="45" min="0" step="1"></div>
+          <div class="field"><label for="cSpool">Цена катушки 1 кг (руб.)</label><input type="number" id="cSpool" inputmode="numeric" autocomplete="off" value="1400" min="0" step="50"></div>
+          <div class="field"><label for="cHours">Время печати (ч)</label><input type="number" id="cHours" inputmode="decimal" autocomplete="off" value="2" min="0" step="0.1"></div>
+          <div class="field"><label for="cMins">Минуты</label><input type="number" id="cMins" inputmode="numeric" autocomplete="off" value="30" min="0" max="59" step="1"></div>
+          <div class="field"><label for="cWatts">Средняя мощность A1 (Вт)</label><input type="number" id="cWatts" inputmode="numeric" autocomplete="off" value="95" min="0" step="5"></div>
+          <div class="field"><label for="cRate">Тариф (руб./кВт·ч)</label><input type="number" id="cRate" inputmode="decimal" autocomplete="off" value="5.5" min="0" step="0.1"></div>
         </div>
         <div class="card mt-12" style="background:var(--card-2)">
           <div class="between"><span class="muted">Пластик</span><span class="mono" id="cPlastic">0.00 руб.</span></div>
@@ -947,7 +1173,7 @@ main, #view-tools, .tool-pane { overflow-anchor: none; }
         </div>
         <div class="field">
           <label for="grInput">Оценки (через пробел или подряд, например: 5 4 5 3 4)</label>
-          <input type="text" id="grInput" inputmode="numeric" placeholder="5 4 5 3 4">
+          <input type="text" id="grInput" inputmode="numeric" enterkeyhint="done" autocomplete="off" placeholder="5 4 5 3 4">
         </div>
         <div class="row-wrap mt-8">
           <button class="btn" data-gradd="5">+5</button>
@@ -962,7 +1188,7 @@ main, #view-tools, .tool-pane { overflow-anchor: none; }
             <button data-grth="0.5">0.50 (4.5)</button>
             <button data-grth="0.6">0.60 (4.6)</button>
           </div>
-          <input type="number" id="grCustomTh" min="0.1" max="0.95" step="0.05" style="width:76px;min-height:40px" title="Свой порог (например 0.55)">
+          <input type="number" id="grCustomTh" inputmode="decimal" autocomplete="off" min="0.1" max="0.95" step="0.05" style="width:76px;min-height:40px" title="Свой порог (например 0.55)">
         </div>
         <div class="card mt-12" style="background:var(--card-2)">
           <div class="between"><span class="muted">Средний балл</span><strong class="mono" style="font-size:20px" id="grAvg">--</strong></div>
@@ -1006,7 +1232,7 @@ main, #view-tools, .tool-pane { overflow-anchor: none; }
         <div class="field mt-8">
           <label for="bHex">HEX (16 — шестнадцатеричная)</label>
           <div class="row">
-            <input type="text" id="bHex" class="grow mono" placeholder="2A">
+            <input type="text" id="bHex" class="grow mono" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="2A">
             <button class="btn btn-sm" data-bcopy="bHex">Копировать</button>
           </div>
         </div>
@@ -1020,7 +1246,7 @@ main, #view-tools, .tool-pane { overflow-anchor: none; }
       <!-- ТАЙМЕР УЧЁБЫ (ПОМОДОРО) -->
       <div class="tool-pane card" id="tool-pomo">
         <div class="card-head">
-          <span class="card-title">Таймер учёбы (Помодоро)</span>
+          <span class="card-title">Таймер учёбы</span>
           <span class="small mono muted" id="pomoCycles">Циклов: 0</span>
         </div>
         <div class="row-wrap">
@@ -1053,8 +1279,8 @@ main, #view-tools, .tool-pane { overflow-anchor: none; }
           <button data-pmode="adj">Y ± X%</button>
         </div>
         <div class="grid-2 mt-12">
-          <div class="field"><label for="pctX" id="pctXLbl">X (%)</label><input type="number" id="pctX" value="15" step="any"></div>
-          <div class="field"><label for="pctY" id="pctYLbl">Y (число)</label><input type="number" id="pctY" value="200" step="any"></div>
+          <div class="field"><label for="pctX" id="pctXLbl">X (%)</label><input type="number" id="pctX" inputmode="decimal" autocomplete="off" value="15" step="any"></div>
+          <div class="field"><label for="pctY" id="pctYLbl">Y (число)</label><input type="number" id="pctY" inputmode="decimal" autocomplete="off" value="200" step="any"></div>
         </div>
         <div class="card mt-12" style="background:var(--card-2)">
           <div class="between"><span class="muted">Результат</span><strong class="mono" style="font-size:18px" id="pctRes">30</strong></div>
@@ -1072,9 +1298,9 @@ main, #view-tools, .tool-pane { overflow-anchor: none; }
           <span class="card-title">Квадратные уравнения (ax² + bx + c = 0)</span>
         </div>
         <div class="grid-3">
-          <div class="field"><label for="qA">a</label><input type="number" id="qA" value="1" step="any"></div>
-          <div class="field"><label for="qB">b</label><input type="number" id="qB" value="-5" step="any"></div>
-          <div class="field"><label for="qC">c</label><input type="number" id="qC" value="6" step="any"></div>
+          <div class="field"><label for="qA">a</label><input type="number" id="qA" inputmode="decimal" autocomplete="off" value="1" step="any"></div>
+          <div class="field"><label for="qB">b</label><input type="number" id="qB" inputmode="decimal" autocomplete="off" value="-5" step="any"></div>
+          <div class="field"><label for="qC">c</label><input type="number" id="qC" inputmode="decimal" autocomplete="off" value="6" step="any"></div>
         </div>
         <div class="card mt-12" style="background:var(--card-2)">
           <div class="between"><span class="muted">Дискриминант (D)</span><strong class="mono" id="qD">1</strong></div>
@@ -1240,12 +1466,18 @@ main, #view-tools, .tool-pane { overflow-anchor: none; }
         <div id="randPane-list" class="hidden">
           <div class="field">
             <label for="randListInput">Варианты (через запятую или с новой строки)</label>
-            <textarea id="randListInput" rows="4" placeholder="Например: вариант 1, вариант 2, вариант 3"></textarea>
+            <div class="input-clear-wrap">
+              <textarea id="randListInput" rows="4" autocomplete="off" placeholder="Например: вариант 1, вариант 2, вариант 3"></textarea>
+              <button type="button" class="clear-btn ta-clear hidden" id="clearRandList" aria-label="Очистить"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+            </div>
           </div>
           <button type="button" class="btn btn-accent mt-8" id="btnRandList" style="width:100%">Выбрать случайный</button>
         </div>
         <div class="rand-result" id="randOut">—</div>
-        <div class="small muted mono mt-8" id="randHistory" style="min-height:18px"></div>
+        <div class="between mt-8" style="gap:8px;flex-wrap:wrap">
+          <div class="small muted mono grow" id="randHistory" style="min-height:18px"></div>
+          <button type="button" class="btn btn-sm" id="btnRandReset">Сброс</button>
+        </div>
       </div>
 
       <!-- СЕКУНДОМЕР -->
@@ -1359,9 +1591,9 @@ main, #view-tools, .tool-pane { overflow-anchor: none; }
 
         <div class="s3d-editor hidden" id="s3dEditor">
           <span class="mono muted" id="edLabel">Объект</span>
-          <label class="row">X <input type="number" id="edX" step="0.5" style="width:58px;padding:4px 6px"></label>
-          <label class="row">Y <input type="number" id="edY" step="0.5" min="0" style="width:58px;padding:4px 6px"></label>
-          <label class="row">Z <input type="number" id="edZ" step="0.5" style="width:58px;padding:4px 6px"></label>
+          <label class="row">X <input type="number" id="edX" inputmode="decimal" autocomplete="off" step="0.5" style="width:58px;padding:4px 6px"></label>
+          <label class="row">Y <input type="number" id="edY" inputmode="decimal" autocomplete="off" step="0.5" min="0" style="width:58px;padding:4px 6px"></label>
+          <label class="row">Z <input type="number" id="edZ" inputmode="decimal" autocomplete="off" step="0.5" style="width:58px;padding:4px 6px"></label>
           <button class="btn btn-sm" id="edRot">Поворот +45°</button>
           <label class="row">Размер <input type="range" id="edScale" min="0.5" max="2.5" step="0.1" style="width:76px;padding:0"></label>
           <input type="color" id="edColor" title="Цвет" style="width:30px;height:28px;padding:1px">
@@ -1417,7 +1649,10 @@ main, #view-tools, .tool-pane { overflow-anchor: none; }
 
       <div class="card mt-12">
         <div class="card-head"><span class="card-title">Справочник</span></div>
-        <input type="search" id="refSearch" placeholder="Поиск: iPhone, DualSense, Bambu, ОФП, формулы..." style="width:100%">
+        <div class="input-clear-wrap">
+          <input type="search" id="refSearch" enterkeyhint="search" autocomplete="off" placeholder="Поиск: iPhone, DualSense, Bambu, ОФП, формулы..." style="width:100%">
+          <button type="button" class="clear-btn hidden" id="clearRefSearch" aria-label="Очистить"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+        </div>
         <div class="mt-12" id="refList"></div>
       </div>
     </section>
@@ -1465,6 +1700,10 @@ main, #view-tools, .tool-pane { overflow-anchor: none; }
 </div>
 
 <div id="toastWrap"></div>
+<div id="swUpdateBanner" class="hidden" role="status" aria-live="polite">
+  <span class="small" style="font-weight:500">Доступна новая версия</span>
+  <button type="button" class="btn btn-sm btn-accent" id="btnSwUpdate">Обновить</button>
+</div>
 <div id="undoBar" class="hidden" role="status" aria-live="polite">
   <div class="undo-inner">
     <span id="undoMsg" class="grow"></span>
@@ -1608,7 +1847,7 @@ const TROPHIES = [
   { id: 'circuit_5',     tier: 'silver', name: 'Инженер',          desc: 'Пройти 5 уровней в «Схеме».' },
   { id: 'circuit_5x5',   tier: 'gold',   name: 'Высокое напряжение', desc: 'Пройти уровень 5x5 в «Схеме».' },
   { id: 'grades_used',   tier: 'bronze', name: 'Аналитик',         desc: 'Посчитать средний балл в калькуляторе оценок.' },
-  { id: 'pomo_done',     tier: 'bronze', name: 'Фокус 15+',        desc: 'Завершить цикл Помодоро.' },
+  { id: 'pomo_done',     tier: 'bronze', name: 'Фокус 15+',        desc: 'Завершить цикл Таймера учёбы.' },
   { id: 'base_used',     tier: 'bronze', name: 'Мастер систем',    desc: 'Перевести число в конвертере систем счисления.' },
   { id: 'quad_used',     tier: 'bronze', name: 'Дискриминант',     desc: 'Решить квадратное уравнение.' },
   { id: 'anti_bored',    tier: 'bronze', name: 'Против скуки',     desc: 'Воспользоваться кнопкой «Мне скучно».' },
@@ -1639,6 +1878,13 @@ function createDefaultState() {
     pomoCycles: 0,
     streakDays: 0,
     streakLastDate: '',
+    streakFreezeUsedDate: '',
+    xp: 0,
+    weekActivity: {},
+    schedule: { 1: '', 2: '', 3: '', 4: '', 5: '' },
+    quickNotes: [],
+    quickNoteDraft: '',
+    homeCollapsed: {},
     circuitSize: 4,
     circuitSolved: 0,
     circuitBest: 0,
@@ -1677,6 +1923,11 @@ function loadState() {
       trophies: p.trophies || {},
       weatherCache: p.weatherCache || {},
       toolFavs: Array.isArray(p.toolFavs) ? p.toolFavs.filter(x => typeof x === 'string') : [],
+      weekActivity: p.weekActivity && typeof p.weekActivity === 'object' ? p.weekActivity : {},
+      schedule: p.schedule && typeof p.schedule === 'object' ? Object.assign({ 1: '', 2: '', 3: '', 4: '', 5: '' }, p.schedule) : { 1: '', 2: '', 3: '', 4: '', 5: '' },
+      quickNotes: Array.isArray(p.quickNotes) ? p.quickNotes : [],
+      quickNoteDraft: typeof p.quickNoteDraft === 'string' ? p.quickNoteDraft : '',
+      homeCollapsed: p.homeCollapsed && typeof p.homeCollapsed === 'object' ? p.homeCollapsed : {},
       spbItems: Array.isArray(p.spbItems) && p.spbItems.length ? p.spbItems : d.spbItems
     });
   } catch (e) {
@@ -1821,6 +2072,7 @@ function unlock(id) {
   const t = TROPHIES.find(x => x.id === id);
   if (!t) return;
   state.trophies[id] = Date.now();
+  if (typeof gainXp === 'function') gainXp(40, true);
   saveState();
   renderTrophySummary();
   playTrophyChime();
@@ -1909,6 +2161,34 @@ function setView(name, fromInit = false) {
 }
 qsa('[data-nav]').forEach(el => el.addEventListener('click', () => setView(el.dataset.nav)));
 
+const VIEW_ORDER = ['home', 'ofp', 'spb', 'tools', '3d', 'ref'];
+(function initSwipeNav() {
+  const mainEl = document.querySelector('main');
+  if (!mainEl) return;
+  let sx = 0, sy = 0, tracking = false;
+  const ignoreSelector = '#toolTabs, .subtabs, input, textarea, select, [type="range"], .seg, canvas, .modal-bg, .s3d-shell';
+  mainEl.addEventListener('touchstart', e => {
+    if (currentView === '3d' || e.touches.length !== 1) { tracking = false; return; }
+    if (e.target && e.target.closest && e.target.closest(ignoreSelector)) { tracking = false; return; }
+    sx = e.touches[0].clientX;
+    sy = e.touches[0].clientY;
+    tracking = true;
+  }, { passive: true });
+  mainEl.addEventListener('touchend', e => {
+    if (!tracking || !e.changedTouches.length) return;
+    tracking = false;
+    const dx = e.changedTouches[0].clientX - sx;
+    const dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
+    const idx = VIEW_ORDER.indexOf(currentView);
+    if (idx < 0) return;
+    const nextIdx = dx < 0 ? idx + 1 : idx - 1;
+    if (nextIdx >= 0 && nextIdx < VIEW_ORDER.length) {
+      setView(VIEW_ORDER[nextIdx]);
+    }
+  }, { passive: true });
+})();
+
 /* ---------- Home: Countdown, Weather, Focus ---------- */
 function nextAnnualDate(month, day) {
   const now = new Date();
@@ -1937,7 +2217,7 @@ $('btnBored').addEventListener('click', () => {
     () => { setView('tools'); setTool('logic'); genLogic(); toast('Алгебра логики', 'Короткий пример'); },
     () => { setView('tools'); setTool('breath'); toast('Дыхание', 'Сделай один спокойный цикл 4-4-4-4'); },
     () => { setView('3d'); toast('3D', 'Можно покрутить или достроить сцену'); },
-    () => { setView('tools'); setTool('pomo'); const b = document.querySelector('[data-pomo="15,3"]'); if (b) b.click(); toast('Помодоро 15/3', 'Быстрый спринт'); }
+    () => { setView('tools'); setTool('pomo'); const b = document.querySelector('[data-pomo="15,3"]'); if (b) b.click(); toast('Таймер учёбы 15/3', 'Быстрый спринт'); }
   ];
   picks[(Math.random() * picks.length) | 0]();
 });
@@ -2008,28 +2288,279 @@ function yesterdayKey() {
   const d = new Date(Date.now() - 86400000);
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
+function dateKeyDaysDiff(a, b) {
+  if (!a || !b) return 9999;
+  const [ya, ma, da] = a.split('-').map(Number);
+  const [yb, mb, db] = b.split('-').map(Number);
+  const ta = Date.UTC(ya, ma - 1, da);
+  const tb = Date.UTC(yb, mb - 1, db);
+  return Math.round((tb - ta) / 86400000);
+}
+function isFreezeReady() {
+  if (!state.streakFreezeUsedDate) return true;
+  return dateKeyDaysDiff(state.streakFreezeUsedDate, todayKey()) >= 7;
+}
+function xpInfo(totalXp) {
+  let rem = Math.max(0, Math.floor(totalXp || 0));
+  let level = 1;
+  let needed = 100;
+  while (rem >= needed) {
+    rem -= needed;
+    level++;
+    needed = 100 + (level - 1) * 50;
+  }
+  return { level, current: rem, needed, pct: Math.min(100, (rem / needed) * 100) };
+}
+function recordWeekActivity() {
+  const k = todayKey();
+  if (!state.weekActivity || typeof state.weekActivity !== 'object') state.weekActivity = {};
+  state.weekActivity[k] = (state.weekActivity[k] || 0) + 1;
+}
+function gainXp(amount, skipSave = false) {
+  if (!amount || amount <= 0) return;
+  state.xp = Math.max(0, (state.xp || 0) + amount);
+  if (!skipSave) {
+    saveState();
+    renderXpBar();
+  }
+}
+function renderXpBar() {
+  const elBadge = $('homeLevelBadge');
+  if (!elBadge) return;
+  const info = xpInfo(state.xp || 0);
+  elBadge.textContent = `Ур. ${info.level}`;
+  $('homeXpBar').style.width = `${info.pct.toFixed(1)}%`;
+  $('homeXpText').textContent = `${info.current} / ${info.needed} XP`;
+}
+function renderWeekBars() {
+  const wrap = $('weekBars');
+  if (!wrap) return;
+  const labels = ['ПН', 'ВТ', 'СР', 'ЧТ', 'ПТ', 'СБ', 'ВС'];
+  const now = new Date();
+  const dow = (now.getDay() + 6) % 7;
+  const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - dow);
+  const act = state.weekActivity || {};
+  const vals = [];
+  let total = 0;
+  const todayStr = todayKey();
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + i);
+    const k = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const v = act[k] || 0;
+    total += v;
+    vals.push({ lbl: labels[i], v, today: k === todayStr });
+  }
+  const maxV = Math.max(1, ...vals.map(x => x.v));
+  wrap.innerHTML = vals.map(x => {
+    const h = x.v > 0 ? Math.max(10, Math.round((x.v / maxV) * 100)) : 0;
+    return `<div class="wbar-col${x.today ? ' today' : ''}" title="${x.lbl}: ${x.v}"><div class="wbar-track"><div class="wbar-fill" style="height:${h}%"></div></div><span class="wbar-lbl">${x.lbl}</span></div>`;
+  }).join('');
+  $('weekActTotal').textContent = `${total} действ.`;
+}
+let nowActionFn = null;
+function renderNowContext() {
+  const card = $('nowContextCard');
+  if (!card) return;
+  const now = new Date();
+  const h = now.getHours();
+  const btn = $('nowActionBtn');
+  const tag = $('nowTag');
+  const title = $('nowTitle');
+  const body = $('nowBody');
+  const todayStr = todayKey();
+  const actToday = (state.weekActivity && state.weekActivity[todayStr]) || 0;
+  const ofpDayItems = (OFP_DATA[state.ofpDay] && OFP_DATA[state.ofpDay].items) || [];
+  const ofpDayDone = ofpDayItems.filter(i => state.ofpDone[i.id]).length;
+  const xp = xpInfo(state.xp || 0);
+
+  if (h >= 5 && h < 12) {
+    tag.textContent = 'Утро';
+    title.textContent = 'Сейчас: старт дня';
+    const w = state.weatherCache && state.weatherCache[state.weatherCity];
+    const wTxt = w && typeof w.temp === 'number' ? `Погода: ${Math.round(w.temp)}°C.` : 'Погода: нажми «Обновить» выше.';
+    const dow = now.getDay();
+    let schedTxt = '';
+    if (todayStr < '2026-12-26' && dow >= 1 && dow <= 5) {
+      const lessons = (state.schedule && state.schedule[dow]) || '';
+      const firstLine = lessons.split('\n').map(s => s.trim()).filter(Boolean)[0];
+      schedTxt = firstLine ? ` Первый урок: ${firstLine}.` : ' Расписание на сегодня можно заполнить ниже.';
+    }
+    body.textContent = `${wTxt}${schedTxt} Фокус дня готов.`;
+    btn.textContent = 'ОФП';
+    nowActionFn = () => setView('ofp');
+  } else if (h >= 12 && h < 17) {
+    tag.textContent = 'День';
+    title.textContent = 'Сейчас: фокус и учёба';
+    body.textContent = 'Удобное время для короткого спринта в «Таймере учёбы» (15/3 или 25/5).';
+    btn.textContent = 'Таймер учёбы';
+    nowActionFn = () => { setView('tools'); setTool('pomo'); };
+  } else if (h >= 17 && h < 23) {
+    tag.textContent = 'Вечер';
+    title.textContent = 'Сейчас: тренировка и итоги';
+    body.textContent = `День ${state.ofpDay}: ${ofpDayDone}/${ofpDayItems.length} · Ур. ${xp.level} (${xp.current}/${xp.needed} XP).`;
+    btn.textContent = 'Открыть ОФП';
+    nowActionFn = () => setView('ofp');
+  } else {
+    tag.textContent = 'Ночь';
+    title.textContent = 'Сейчас: тихий режим';
+    body.textContent = `Итог дня: действий — ${actToday}, серия — ${state.streakDays || 0} дн. Можно включить звуки сна.`;
+    btn.textContent = 'Звуки сна';
+    nowActionFn = () => { setView('tools'); setTool('sound'); };
+  }
+}
+$('nowActionBtn').addEventListener('click', () => {
+  if (typeof nowActionFn === 'function') nowActionFn();
+  playClick();
+});
+
+function renderQuickNotes() {
+  const wrap = $('quickNoteList');
+  if (!wrap) return;
+  const list = Array.isArray(state.quickNotes) ? state.quickNotes : [];
+  $('qnCount').textContent = String(list.length);
+  if (!list.length) {
+    wrap.innerHTML = '';
+    return;
+  }
+  wrap.innerHTML = list.slice(0, 12).map(n =>
+    `<div class="qn-item"><button type="button" class="qn-text" data-qncopy="${esc(n.id)}" title="Скопировать">${esc(n.text)}</button><div class="qn-actions"><button type="button" class="qn-btn" data-qncopy="${esc(n.id)}">Копия</button><button type="button" class="qn-btn" data-qndel="${esc(n.id)}" aria-label="Удалить">×</button></div></div>`
+  ).join('');
+  wrap.querySelectorAll('[data-qncopy]').forEach(el => el.addEventListener('click', () => {
+    const item = (state.quickNotes || []).find(x => x.id === el.dataset.qncopy);
+    if (!item) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(item.text).then(() => toast('Скопировано', 'Заметка в буфере')).catch(() => toast('Не удалось скопировать'));
+    } else {
+      toast('Буфер недоступен');
+    }
+    playClick();
+  }));
+  wrap.querySelectorAll('[data-qndel]').forEach(el => el.addEventListener('click', () => {
+    const id = el.dataset.qndel;
+    const prev = (state.quickNotes || []).slice();
+    state.quickNotes = prev.filter(x => x.id !== id);
+    saveState();
+    renderQuickNotes();
+    showUndo('Заметка удалена', () => {
+      state.quickNotes = prev;
+      saveState();
+      renderQuickNotes();
+    });
+    playClick();
+  }));
+}
+function syncClearBtn(inputId, btnId) {
+  const inp = $(inputId), btn = $(btnId);
+  if (!inp || !btn) return;
+  btn.classList.toggle('hidden', !(inp.value || '').length);
+}
+function addQuickNote() {
+  const inp = $('quickNoteInput');
+  const text = (inp.value || '').trim();
+  if (!text) return;
+  if (!Array.isArray(state.quickNotes)) state.quickNotes = [];
+  state.quickNotes.unshift({ id: 'qn_' + Date.now() + '_' + Math.floor(Math.random() * 1000), text, ts: Date.now() });
+  if (state.quickNotes.length > 30) state.quickNotes.length = 30;
+  inp.value = '';
+  state.quickNoteDraft = '';
+  syncClearBtn('quickNoteInput', 'clearQuickNote');
+  saveState();
+  renderQuickNotes();
+  inp.blur();
+  playClick();
+}
+$('btnQuickNoteAdd').addEventListener('click', addQuickNote);
+$('quickNoteInput').value = state.quickNoteDraft || '';
+$('quickNoteInput').addEventListener('input', e => {
+  state.quickNoteDraft = e.target.value;
+  syncClearBtn('quickNoteInput', 'clearQuickNote');
+  saveState();
+});
+$('quickNoteInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') { e.preventDefault(); addQuickNote(); }
+});
+$('clearQuickNote').addEventListener('click', () => {
+  $('quickNoteInput').value = '';
+  state.quickNoteDraft = '';
+  syncClearBtn('quickNoteInput', 'clearQuickNote');
+  saveState();
+  $('quickNoteInput').focus();
+  playClick();
+});
+syncClearBtn('quickNoteInput', 'clearQuickNote');
+
+function renderSchedule() {
+  const card = $('scheduleCard');
+  if (!card) return;
+  card.classList.toggle('hidden', todayKey() >= '2026-12-26');
+}
+let activeSchedDay = (() => {
+  const d = new Date().getDay();
+  return d >= 1 && d <= 5 ? d : 1;
+})();
+const SCHED_LABELS = { 1: 'ПН', 2: 'ВТ', 3: 'СР', 4: 'ЧТ', 5: 'ПТ' };
+function updateSchedDay(day) {
+  activeSchedDay = day;
+  $('schedDayLabel').textContent = SCHED_LABELS[day] || 'ПН';
+  qsa('#schedDaySeg button').forEach(b => b.classList.toggle('active', Number(b.dataset.sday) === day));
+  $('schedText').value = (state.schedule && state.schedule[day]) || '';
+}
+qsa('#schedDaySeg button').forEach(b => b.addEventListener('click', () => {
+  updateSchedDay(Number(b.dataset.sday));
+  playClick();
+}));
+$('schedText').addEventListener('input', e => {
+  if (!state.schedule || typeof state.schedule !== 'object') state.schedule = { 1: '', 2: '', 3: '', 4: '', 5: '' };
+  state.schedule[activeSchedDay] = e.target.value;
+  saveState();
+});
+updateSchedDay(activeSchedDay);
+
 function renderStreak() {
-  const t = todayKey(), y = yesterdayKey();
+  const t = todayKey();
   const activeToday = state.streakLastDate === t;
   let shown = state.streakDays || 0;
-  if (state.streakLastDate && state.streakLastDate !== t && state.streakLastDate !== y) shown = 0;
+  const diff = state.streakLastDate ? dateKeyDaysDiff(state.streakLastDate, t) : 9999;
+  if (state.streakLastDate && diff > 2) shown = 0;
+  else if (state.streakLastDate && diff === 2 && !isFreezeReady()) shown = 0;
   $('streakText').textContent = `Серия: ${shown} дн.`;
   $('streakPill').classList.toggle('active', activeToday);
+  const fEl = $('streakFreezeText');
+  if (fEl) fEl.textContent = `Заморозка: ${isFreezeReady() ? '1/1' : '0/1'}`;
 }
 function markStreakActivity() {
-  const t = todayKey(), y = yesterdayKey();
-  if (state.streakLastDate === t) return;
-  if (state.streakLastDate === y) state.streakDays = (state.streakDays || 0) + 1;
-  else state.streakDays = 1;
+  const t = todayKey();
+  recordWeekActivity();
+  if (state.streakLastDate === t) {
+    saveState();
+    renderWeekBars();
+    return;
+  }
+  const diff = state.streakLastDate ? dateKeyDaysDiff(state.streakLastDate, t) : 9999;
+  if (diff === 1) {
+    state.streakDays = (state.streakDays || 0) + 1;
+  } else if (diff === 2 && isFreezeReady()) {
+    state.streakDays = (state.streakDays || 0) + 1;
+    state.streakFreezeUsedDate = t;
+    toast('Заморозка серии применена', 'Пропущенный день не сбросил серию');
+  } else {
+    state.streakDays = 1;
+  }
   state.streakLastDate = t;
   saveState();
   renderStreak();
+  renderWeekBars();
   if (state.streakDays >= 3) unlock('streak_3');
   if (state.streakDays >= 7) unlock('streak_7');
 }
 
 function renderHomeStats() {
   renderStreak();
+  renderXpBar();
+  renderWeekBars();
+  renderSchedule();
+  renderNowContext();
+  renderQuickNotes();
   const ofpTotal = Object.values(OFP_DATA).reduce((s, d) => s + d.items.length, 0);
   const ofpDone = Object.values(OFP_DATA).reduce((s, d) => s + d.items.filter(i => state.ofpDone[i.id]).length, 0);
   $('homeOfp').textContent = `${ofpDone}/${ofpTotal}`;
@@ -2038,8 +2569,9 @@ function renderHomeStats() {
   const spbFlat = state.spbItems.flatMap(c => c.items);
   const spbTotal = spbFlat.length;
   const spbDone = spbFlat.filter(i => i.done).length;
-  $('homeSpb').textContent = `${spbDone}/${spbTotal}`;
-  $('homeSpbBar').style.width = `${spbTotal ? (spbDone / spbTotal) * 100 : 0}%`;
+  const spbPct = spbTotal ? Math.round((spbDone / spbTotal) * 100) : 0;
+  $('homeSpb').textContent = `${spbDone}/${spbTotal} (${spbPct}%)`;
+  $('homeSpbBar').style.width = `${spbPct}%`;
 
   renderTrophySummary();
 
@@ -2157,10 +2689,11 @@ function renderOfp() {
     renderHomeStats();
     if (e.target.checked) {
       unlock('ofp_first');
+      gainXp(10);
       markStreakActivity();
       if (state.ofpAuto60) startRestTimer(60);
       const allDay = info.items.every(i => state.ofpDone[i.id]);
-      if (allDay) { unlock('ofp_day_done'); burstConfetti(); }
+      if (allDay) { unlock('ofp_day_done'); gainXp(50); burstConfetti(); }
       const allWeek = Object.values(OFP_DATA).every(d => d.items.every(i => state.ofpDone[i.id]));
       if (allWeek) unlock('ofp_week_done');
     }
@@ -2238,6 +2771,7 @@ function renderSpb() {
     saveState(); renderSpb(); renderHomeStats();
     if (it.done) {
       unlock('spb_first');
+      gainXp(10);
       markStreakActivity();
       const f = state.spbItems.flatMap(x => x.items);
       const d = f.filter(x => x.done).length;
@@ -2295,7 +2829,7 @@ const TOOL_DEFS = [
   { id: 'note', name: 'Черновик' },
   { id: 'pad', name: 'Геймпад' },
   { id: 'grades', name: 'Оценки' },
-  { id: 'pomo', name: 'Помодоро' },
+  { id: 'pomo', name: 'Таймер учёбы' },
   { id: 'pct', name: 'Проценты' },
   { id: 'quad', name: 'Квадратные' },
   { id: 'base', name: 'Системы' },
@@ -2724,6 +3258,7 @@ $('pomoToggle').addEventListener('click', () => {
         state.pomoCycles = (state.pomoCycles || 0) + 1;
         saveState();
         unlock('pomo_done');
+        gainXp(25);
         markStreakActivity();
         toast('Сессия завершена', 'Время короткого отдыха');
         pIsWork = false; pLeft = pBreak * 60;
@@ -2949,6 +3484,7 @@ function cirRender(rebuild = false) {
         state.circuitSolved = (state.circuitSolved || 0) + 1;
         if (state.circuitSolved > (state.circuitBest || 0)) state.circuitBest = state.circuitSolved;
         saveState();
+        gainXp(30);
         markStreakActivity();
         unlock('circuit_first');
         if (state.circuitSolved >= 5) unlock('circuit_5');
@@ -3928,11 +4464,16 @@ $('btnRandCoin').addEventListener('click', () => {
   showRandResult(isHead ? 'Орёл' : 'Решка');
   playClick();
 });
-$('btnCoinReset').addEventListener('click', () => {
+function resetRandAll() {
   coinHeads = 0; coinTails = 0;
+  randHist = [];
   $('randCoinStats').textContent = 'Орёл: 0 · Решка: 0';
+  $('randOut').textContent = '—';
+  $('randHistory').textContent = '';
   playClick();
-});
+}
+$('btnCoinReset').addEventListener('click', resetRandAll);
+$('btnRandReset').addEventListener('click', resetRandAll);
 qsa('#randDiceSeg button').forEach(b => b.addEventListener('click', () => {
   randDiceSides = parseInt(b.dataset.dice, 10) || 6;
   qsa('#randDiceSeg button').forEach(x => x.classList.toggle('active', x === b));
@@ -4027,15 +4568,168 @@ $('swReset').addEventListener('click', () => {
 });
 window.addEventListener('pagehide', swStopRaf);
 
+// Collapsible Home cards (persisted in localStorage)
+function applyHomeCollapsed() {
+  const map = state.homeCollapsed || {};
+  qsa('.home-card[data-hcard]').forEach(el => {
+    el.classList.toggle('is-collapsed', !!map[el.dataset.hcard]);
+  });
+  const sc = $('scheduleCard');
+  if (sc && typeof map.sched === 'boolean') sc.open = !map.sched;
+}
+qsa('[data-htoggle]').forEach(btn => btn.addEventListener('click', () => {
+  const key = btn.dataset.htoggle;
+  if (!state.homeCollapsed || typeof state.homeCollapsed !== 'object') state.homeCollapsed = {};
+  state.homeCollapsed[key] = !state.homeCollapsed[key];
+  saveState();
+  applyHomeCollapsed();
+  playClick();
+}));
+const schedCardEl = $('scheduleCard');
+if (schedCardEl) {
+  schedCardEl.addEventListener('toggle', () => {
+    if (!state.homeCollapsed || typeof state.homeCollapsed !== 'object') state.homeCollapsed = {};
+    state.homeCollapsed.sched = !schedCardEl.open;
+    saveState();
+  });
+}
+applyHomeCollapsed();
+
+// Weather compact status sync
+const _wTempEl = $('wTemp');
+if (_wTempEl) {
+  const syncWCompact = () => {
+    const wc = $('wCompact');
+    if (wc && _wTempEl) wc.textContent = _wTempEl.textContent || '--°C';
+  };
+  new MutationObserver(syncWCompact).observe(_wTempEl, { childList: true, characterData: true, subtree: true });
+  syncWCompact();
+}
+
+// Clear buttons & blur-on-Enter
+$('clearRefSearch').addEventListener('click', () => {
+  $('refSearch').value = '';
+  state.refQuery = '';
+  saveState();
+  renderRef('');
+  syncClearBtn('refSearch', 'clearRefSearch');
+  $('refSearch').focus();
+  playClick();
+});
+$('refSearch').addEventListener('input', () => syncClearBtn('refSearch', 'clearRefSearch'));
+$('refSearch').addEventListener('keydown', e => {
+  if (e.key === 'Enter') { e.preventDefault(); $('refSearch').blur(); }
+});
+$('spbAddText').addEventListener('keydown', e => {
+  if (e.key === 'Enter') $('spbAddText').blur();
+});
+$('grInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') { e.preventDefault(); $('grInput').blur(); }
+});
+$('clearRandList').addEventListener('click', () => {
+  $('randListInput').value = '';
+  state.randList = '';
+  saveState();
+  syncClearBtn('randListInput', 'clearRandList');
+  $('randListInput').focus();
+  playClick();
+});
+$('randListInput').addEventListener('input', () => syncClearBtn('randListInput', 'clearRandList'));
+syncClearBtn('randListInput', 'clearRandList');
+
+// Live mini timer chip in header.topbar
+let liveChipTarget = null;
+function updateLiveTimerChip() {
+  const chip = $('liveTimerChip');
+  const txt = $('liveTimerChipText');
+  if (!chip || !txt) return;
+  let label = '';
+  let target = null;
+  if (typeof pInt !== 'undefined' && pInt !== 0) {
+    label = `${pIsWork ? 'Учёба' : 'Перерыв'} ${fmtSec(pLeft)}`;
+    target = 'pomo';
+  } else if (typeof restInt !== 'undefined' && restInt !== 0 && !restPaused) {
+    label = `Отдых ${fmtSec(restLeft)}`;
+    target = 'rest';
+  } else if (typeof swRunning !== 'undefined' && swRunning) {
+    const t = fmtSw(swElapsedMs());
+    label = `Сек ${t.slice(0, -3)}`;
+    target = 'sw';
+  }
+  if (label) {
+    txt.textContent = label;
+    liveChipTarget = target;
+    chip.classList.remove('hidden');
+  } else {
+    liveChipTarget = null;
+    chip.classList.add('hidden');
+  }
+}
+$('liveTimerChip').addEventListener('click', () => {
+  if (liveChipTarget === 'pomo') { setView('tools'); setTool('pomo'); }
+  else if (liveChipTarget === 'rest') { setView('ofp'); }
+  else if (liveChipTarget === 'sw') { setView('tools'); setTool('sw'); }
+  playClick();
+});
+setInterval(updateLiveTimerChip, 500);
+updateLiveTimerChip();
+
 $('refSearch').value = state.refQuery || '';
+syncClearBtn('refSearch', 'clearRefSearch');
 renderRef(state.refQuery || '');
-setTool(state.activeTool || 'sound', true);
-setView(state.lastView || 'home', true);
+function applyUrlHash(fromInit = false) {
+  const h = (location.hash || '').replace(/^#/, '').trim().toLowerCase();
+  if (!h) return false;
+  const viewMap = { home: 'home', ofp: 'ofp', piter: 'spb', spb: 'spb', tools: 'tools', '3d': '3d', ref: 'ref', info: 'ref' };
+  const toolMap = { study: 'pomo', pomo: 'pomo', sound: 'sound', conv: 'conv', rand: 'rand', sw: 'sw', calc3d: 'calc3d', note: 'note', grades: 'grades', pad: 'pad', circuit: 'circuit', breath: 'breath' };
+  if (toolMap[h]) {
+    setTool(toolMap[h], fromInit);
+    setView('tools', fromInit);
+    return true;
+  }
+  if (viewMap[h]) {
+    setView(viewMap[h], fromInit);
+    return true;
+  }
+  return false;
+}
+window.addEventListener('hashchange', () => applyUrlHash(false));
+if (!applyUrlHash(true)) {
+  setTool(state.activeTool || 'sound', true);
+  setView(state.lastView || 'home', true);
+}
 renderHomeStats();
 unlock('first_open');
 
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-  navigator.serviceWorker.register('./sw.js').catch(() => {});
+  let waitingSw = null;
+  let swRefreshing = false;
+  const showSwBanner = sw => {
+    waitingSw = sw;
+    const banner = $('swUpdateBanner');
+    if (banner) banner.classList.remove('hidden');
+  };
+  const btnSw = $('btnSwUpdate');
+  if (btnSw) {
+    btnSw.addEventListener('click', () => {
+      if (waitingSw) waitingSw.postMessage({ type: 'SKIP_WAITING' });
+    });
+  }
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (swRefreshing) return;
+    swRefreshing = true;
+    location.reload();
+  });
+  navigator.serviceWorker.register('./sw.js').then(reg => {
+    if (reg.waiting && navigator.serviceWorker.controller) showSwBanner(reg.waiting);
+    reg.addEventListener('updatefound', () => {
+      const nw = reg.installing;
+      if (!nw) return;
+      nw.addEventListener('statechange', () => {
+        if (nw.state === 'installed' && navigator.serviceWorker.controller) showSwBanner(nw);
+      });
+    });
+  }).catch(() => {});
 }
 })();
 </script>
