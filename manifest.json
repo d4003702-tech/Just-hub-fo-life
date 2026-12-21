@@ -1,0 +1,20 @@
+{
+  "name": "Личный хаб",
+  "short_name": "Личный хаб",
+  "description": "Быстрый офлайн-PWA: трекер ОФП, сборы в поездку, учебные инструменты, генератор шумов, мини-игра «Схема» и 3D-песочница.",
+  "lang": "ru",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#111317",
+  "theme_color": "#111317",
+  "icons": [
+    {
+      "src": "./icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
