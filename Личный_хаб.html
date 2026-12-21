@@ -1,0 +1,3542 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark" data-accent="blue">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111317" id="metaTheme">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Личный хаб</title>
+<style>
+:root {
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --radius: 10px;
+  --radius-sm: 7px;
+  --tr: 150ms ease;
+  --nav-h: 60px;
+}
+[data-theme="dark"] {
+  --bg: #111317;
+  --bg-elev: #16191f;
+  --card: #191c22;
+  --card-2: #20242c;
+  --border: #282d37;
+  --border-2: #343b48;
+  --text: #eceff4;
+  --text-2: #a9b1bd;
+  --muted: #768090;
+  --danger: #e05252;
+  --ok: #38a169;
+  --warn: #d69e2e;
+  --bronze: #c07a45;
+  --silver: #a8b2be;
+  --gold: #d4a63a;
+  --plat: #6aa9e9;
+  --canvas-bg: #14171d;
+}
+[data-theme="light"] {
+  --bg: #f4f5f7;
+  --bg-elev: #eceef2;
+  --card: #ffffff;
+  --card-2: #f0f2f5;
+  --border: #e1e4ea;
+  --border-2: #cdd2dc;
+  --text: #16181d;
+  --text-2: #484f5c;
+  --muted: #6c7482;
+  --danger: #c93b3b;
+  --ok: #1f824d;
+  --warn: #b7791f;
+  --bronze: #9e5d2c;
+  --silver: #697482;
+  --gold: #a97b14;
+  --plat: #2f6db8;
+  --canvas-bg: #e7ebf0;
+}
+[data-accent="blue"]   { --accent: #3b82f6; --accent-soft: rgba(59,130,246,.14); --accent-fg: #fff; }
+[data-accent="green"]  { --accent: #16a34a; --accent-soft: rgba(22,163,74,.14);  --accent-fg: #fff; }
+[data-accent="indigo"] { --accent: #6366f1; --accent-soft: rgba(99,102,241,.14); --accent-fg: #fff; }
+[data-accent="amber"]  { --accent: #d97706; --accent-soft: rgba(217,119,6,.15);  --accent-fg: #fff; }
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; padding: 0; height: 100%;
+  background: var(--bg); color: var(--text);
+  font-family: var(--font); font-size: 14px; line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+button, input, select, textarea {
+  font: inherit; color: inherit;
+}
+button, summary, label, input, select, textarea {
+  touch-action: manipulation;
+}
+button {
+  cursor: pointer; background: none; border: 0; padding: 0;
+  transition: background var(--tr), border-color var(--tr), color var(--tr), opacity var(--tr), transform 90ms ease;
+}
+.btn:active, .stat-tile:active, .trophy-bar:active, .subtab:active,
+.seg button:active, .bnav button:active, .cat-head:active, .timer-display:active {
+  transform: scale(0.97);
+}
+button:disabled { opacity: .45; cursor: not-allowed; }
+input, select, textarea {
+  background: var(--card-2); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 8px 10px;
+  outline: none; transition: border-color var(--tr);
+}
+input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+textarea { resize: vertical; width: 100%; }
+svg.ic {
+  width: 18px; height: 18px; display: block; flex: 0 0 auto;
+  fill: none; stroke: currentColor; stroke-width: 1.6;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+svg.ic-sm { width: 15px; height: 15px; }
+svg.ic-lg { width: 22px; height: 22px; }
+
+.app {
+  max-width: 980px; margin: 0 auto;
+  min-height: 100%;
+  display: flex; flex-direction: column;
+  padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 12px);
+}
+header.topbar {
+  position: sticky; top: 0; z-index: 30;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 14px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+.brand { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; letter-spacing: -.01em; }
+.brand-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.top-actions { display: flex; align-items: center; gap: 6px; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 44px; padding: 8px 13px; border-radius: var(--radius-sm);
+  border: 1px solid var(--border); background: var(--card);
+  font-size: 13px; font-weight: 500; color: var(--text);
+  white-space: nowrap;
+}
+.btn:hover { border-color: var(--border-2); background: var(--card-2); }
+.btn-accent { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.btn-accent:hover { opacity: .92; background: var(--accent); border-color: var(--accent); }
+.btn-danger { color: var(--danger); border-color: var(--border); }
+.btn-danger:hover { border-color: var(--danger); background: rgba(224,82,82,.08); }
+.btn-sm { min-height: 40px; padding: 6px 11px; font-size: 12px; }
+.btn-del-row {
+  min-width: 44px; min-height: 44px; border: 0; background: transparent;
+  color: var(--muted); font-size: 15px; border-radius: var(--radius-sm);
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.btn-del-row:hover { color: var(--danger); background: rgba(224,82,82,.08); }
+.btn-icon { width: 32px; height: 32px; padding: 0; }
+.btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+
+main { padding: 14px; flex: 1; }
+.view { display: none; }
+.view.active { display: block; }
+
+.card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 14px;
+}
+.card + .card { margin-top: 12px; }
+.card-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin-bottom: 10px;
+}
+.card-title { font-size: 14px; font-weight: 600; color: var(--text); }
+.muted { color: var(--muted); }
+.text-2 { color: var(--text-2); }
+.small { font-size: 12px; }
+.mono { font-family: var(--mono); }
+.row { display: flex; align-items: center; gap: 8px; }
+.row-wrap { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.grow { flex: 1; min-width: 0; }
+.mt-8 { margin-top: 8px; }
+.mt-12 { margin-top: 12px; }
+.mt-16 { margin-top: 16px; }
+.hidden { display: none !important; }
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 600px) {
+  .grid-3 { grid-template-columns: 1fr; }
+}
+
+.seg {
+  display: inline-flex; padding: 2px; gap: 2px;
+  background: var(--card-2); border: 1px solid var(--border); border-radius: var(--radius-sm);
+}
+.seg button {
+  min-height: 38px; padding: 6px 12px; font-size: 12px; font-weight: 500;
+  border-radius: 5px; color: var(--text-2);
+}
+.seg button.active { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+
+.progress {
+  height: 6px; width: 100%; border-radius: 99px;
+  background: var(--card-2); overflow: hidden;
+}
+.progress > i {
+  display: block; height: 100%; background: var(--accent);
+  transition: width 180ms ease;
+}
+
+/* Home */
+.countdown-val { font-size: 28px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.stat-tile {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 12px; text-align: left;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.stat-tile:hover { border-color: var(--border-2); background: var(--card-2); }
+.stat-num { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.focus-line {
+  padding: 10px 12px; border-left: 3px solid var(--accent);
+  background: var(--card); border-top: 1px solid var(--border);
+  border-right: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 13px;
+}
+.weather-strip {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+}
+.trophy-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  width: 100%; min-height: 48px; padding: 12px 14px;
+  background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+}
+.trophy-bar:hover { border-color: var(--border-2); background: var(--card-2); }
+
+/* Checkboxes */
+.check-list { display: flex; flex-direction: column; }
+.check-item {
+  display: flex; align-items: center; gap: 10px;
+  min-height: 48px; padding: 6px 4px; border-bottom: 1px solid var(--border);
+}
+.check-item:last-child { border-bottom: 0; }
+.check-item input[type="checkbox"] {
+  appearance: none; -webkit-appearance: none;
+  width: 22px; height: 22px; flex: 0 0 22px; padding: 0;
+  border: 1.5px solid var(--border-2); border-radius: 6px;
+  background: var(--card); cursor: pointer; position: relative;
+}
+.check-item input[type="checkbox"]:checked {
+  background: var(--accent); border-color: var(--accent);
+}
+.check-item input[type="checkbox"]:checked::after {
+  content: ""; position: absolute; left: 5px; top: 2px;
+  left: 6px; top: 3px; width: 6px; height: 10px; border: solid var(--accent-fg);
+  border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+.check-item.done .item-label { color: var(--muted); text-decoration: line-through; }
+.item-label { flex: 1; min-width: 0; cursor: pointer; }
+.item-meta { font-size: 12px; color: var(--muted); white-space: nowrap; }
+
+/* Collapsible */
+.cat {
+  border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--card); overflow: hidden;
+}
+.cat + .cat { margin-top: 8px; }
+.cat-head {
+  width: 100%; min-height: 46px; display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 13px; text-align: left; font-weight: 600; font-size: 13px;
+}
+.cat-head:hover { background: var(--card-2); }
+.cat-body { padding: 0 12px 6px; border-top: 1px solid var(--border); }
+.cat.closed .cat-body { display: none; }
+.cat.closed .chev { transform: rotate(-90deg); }
+.chev { transition: transform var(--tr); }
+
+/* Timer */
+.timer-box {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+}
+.timer-display {
+  font-size: 28px; font-weight: 700; font-family: var(--mono);
+  font-variant-numeric: tabular-nums; cursor: pointer; user-select: none;
+  padding: 4px 10px; border-radius: var(--radius-sm);
+  border: 1px solid var(--border); background: var(--card-2);
+}
+.timer-display.running { border-color: var(--accent); color: var(--accent); }
+
+/* Tools subtabs */
+.subtabs {
+  display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px;
+  scrollbar-width: none;
+}
+.subtabs::-webkit-scrollbar { display: none; }
+.subtab {
+  min-height: 42px; padding: 8px 13px; border-radius: var(--radius-sm);
+  border: 1px solid var(--border); background: var(--card);
+  font-size: 12px; font-weight: 500; white-space: nowrap; color: var(--text-2);
+}
+.subtab.active { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.tool-pane { display: none; margin-top: 10px; }
+.tool-pane.active { display: block; }
+
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field label { font-size: 12px; color: var(--muted); }
+
+/* Gamepad */
+.pad-sticks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.stick-wrap {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 10px; border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--card-2);
+}
+.stick-canvas { width: 120px; height: 120px; display: block; }
+.pad-btns { display: grid; grid-template-columns: repeat(auto-fill, minmax(68px, 1fr)); gap: 6px; margin-top: 10px; }
+.pad-btn {
+  padding: 6px 4px; text-align: center; font-size: 11px; font-family: var(--mono);
+  border: 1px solid var(--border); border-radius: 6px; background: var(--card-2); color: var(--muted);
+}
+.pad-btn.on { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.trig-bar { height: 8px; border-radius: 99px; background: var(--card); border: 1px solid var(--border); overflow: hidden; }
+.trig-bar > i { display: block; height: 100%; background: var(--accent); width: 0%; }
+
+/* Breath */
+.breath-stage {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 20px 10px; gap: 12px;
+}
+.breath-ring {
+  width: 132px; height: 132px; border-radius: 50%;
+  border: 4px solid var(--border-2);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: var(--card-2);
+  transition: transform 900ms ease, border-color 300ms ease;
+}
+.breath-ring.inhale { transform: scale(1.16); border-color: var(--accent); }
+.breath-ring.hold { transform: scale(1.16); border-color: var(--warn); }
+.breath-ring.exhale { transform: scale(0.92); border-color: var(--ok); }
+.breath-phase { font-size: 14px; font-weight: 600; }
+.breath-sec { font-size: 24px; font-family: var(--mono); font-weight: 700; }
+
+/* 3D Sandbox */
+.s3d-shell {
+  display: flex; flex-direction: column; gap: 8px;
+  position: relative;
+}
+.s3d-shell.wide {
+  position: fixed; inset: 0; z-index: 60;
+  background: var(--bg); padding: 10px;
+  height: 100dvh;
+}
+.s3d-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  position: relative;
+}
+.s3d-canvas-wrap {
+  position: relative; width: 100%; height: min(58vh, 480px);
+  border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--canvas-bg); overflow: hidden;
+  touch-action: none;
+}
+.s3d-shell.wide .s3d-canvas-wrap {
+  flex: 1; height: auto; min-height: 220px;
+}
+#s3dCanvas { width: 100%; height: 100%; display: block; cursor: grab; }
+#s3dCanvas:active { cursor: grabbing; }
+.s3d-menu {
+  position: absolute; top: 40px; right: 0; z-index: 15;
+  width: 260px; max-width: calc(100vw - 24px);
+  background: var(--card); border: 1px solid var(--border-2);
+  border-radius: var(--radius); padding: 10px;
+  display: flex; flex-direction: column; gap: 9px;
+}
+.s3d-menu-lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.s3d-menu-row { display: flex; flex-wrap: wrap; gap: 5px; }
+.s3d-bottom {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px;
+}
+.s3d-editor {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+  padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--card);
+  font-size: 12px;
+}
+.s3d-hint {
+  position: absolute; left: 10px; bottom: 8px;
+  font-size: 11px; color: var(--muted); pointer-events: none;
+  background: var(--bg); opacity: .82; padding: 2px 6px; border-radius: 4px;
+}
+.swatch {
+  width: 22px; height: 22px; border-radius: 50%;
+  border: 2px solid transparent; padding: 0;
+}
+.swatch.active { border-color: var(--text); }
+.accent-dot {
+  width: 22px; height: 22px; border-radius: 50%; border: 2px solid transparent;
+}
+.accent-dot.active { border-color: var(--text); }
+
+/* Trophies */
+.trophy-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; }
+.trophy-item {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px; border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--card);
+}
+.trophy-item.locked { opacity: .55; }
+.trophy-tier {
+  width: 34px; height: 34px; border-radius: 8px; flex: 0 0 34px;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--border); background: var(--card-2);
+}
+.tier-bronze { color: var(--bronze); }
+.tier-silver { color: var(--silver); }
+.tier-gold   { color: var(--gold); }
+.tier-plat   { color: var(--plat); }
+
+/* Bottom nav */
+nav.bnav {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+  height: calc(var(--nav-h) + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--bg); border-top: 1px solid var(--border);
+  display: flex; justify-content: center;
+}
+.bnav-inner {
+  width: 100%; max-width: 980px;
+  display: grid; grid-template-columns: repeat(6, 1fr);
+}
+.bnav button {
+  min-height: 48px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  font-size: 11px; color: var(--muted); font-weight: 500;
+}
+.bnav button.active { color: var(--accent); }
+
+/* Modals & Toasts */
+.modal-bg {
+  position: fixed; inset: 0; z-index: 80;
+  background: rgba(0,0,0,.55);
+  display: flex; align-items: center; justify-content: center; padding: 14px;
+}
+.modal {
+  width: 100%; max-width: 640px; max-height: 85dvh;
+  background: var(--card); border: 1px solid var(--border-2);
+  border-radius: var(--radius); display: flex; flex-direction: column; overflow: hidden;
+}
+.modal-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 14px; border-bottom: 1px solid var(--border); font-weight: 600;
+}
+.modal-body { padding: 14px; overflow-y: auto; }
+.modal-foot {
+  padding: 10px 14px; border-top: 1px solid var(--border);
+  display: flex; justify-content: flex-end; gap: 8px;
+}
+#toastWrap {
+  position: fixed; top: 12px; left: 50%; transform: translateX(-50%);
+  z-index: 100; display: flex; flex-direction: column; gap: 6px;
+  pointer-events: none; width: min(360px, calc(100vw - 24px));
+}
+.toast {
+  pointer-events: auto;
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px; border-radius: var(--radius-sm);
+  background: var(--card); border: 1px solid var(--border-2);
+  font-size: 13px;
+}
+#confettiCanvas {
+  position: fixed; inset: 0; z-index: 95;
+  pointer-events: none; display: none;
+}
+.ref-item {
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--card); padding: 11px 12px;
+}
+.ref-item + .ref-item { margin-top: 8px; }
+.ref-item h4 { margin: 0 0 4px; font-size: 13px; font-weight: 600; }
+.ref-item p, .ref-item ul { margin: 0; font-size: 13px; color: var(--text-2); }
+.ref-item ul { padding-left: 18px; }
+.kbd {
+  display: inline-block; padding: 1px 5px; font-size: 11px;
+  font-family: var(--mono); border: 1px solid var(--border-2);
+  border-radius: 4px; background: var(--card-2); color: var(--text);
+}
+/* Disclosure toggles (Подробнее) */
+details.more {
+  margin-top: 10px; border-top: 1px solid var(--border); padding-top: 8px;
+}
+details.more summary {
+  cursor: pointer; list-style: none; font-size: 12px; font-weight: 500;
+  color: var(--muted); min-height: 36px; display: inline-flex; align-items: center; gap: 5px;
+  user-select: none;
+}
+details.more summary::-webkit-details-marker { display: none; }
+details.more summary::before { content: "+"; font-family: var(--mono); color: var(--accent); font-weight: 700; }
+details.more[open] summary::before { content: "-"; }
+details.more .more-body {
+  font-size: 12px; color: var(--text-2); line-height: 1.5; padding: 4px 0 2px;
+}
+/* Bottom Undo Toast */
+#undoBar {
+  position: fixed; left: 50%; transform: translateX(-50%);
+  bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 12px);
+  z-index: 98; width: min(440px, calc(100vw - 24px));
+  background: var(--card); border: 1px solid var(--border-2);
+  border-radius: var(--radius-sm); overflow: hidden;
+  display: flex; flex-direction: column;
+}
+.undo-inner {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 6px 8px 6px 12px; font-size: 13px;
+}
+.undo-prog { height: 3px; width: 100%; background: var(--card-2); }
+.undo-prog > i { display: block; height: 100%; width: 100%; background: var(--accent); transform-origin: left; }
+/* Streak pill */
+.streak-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; color: var(--muted); padding: 4px 9px;
+  border: 1px solid var(--border); border-radius: 99px;
+  background: var(--card-2);
+}
+.streak-dot {
+  width: 7px; height: 7px; border-radius: 50%; background: var(--muted);
+}
+.streak-pill.active { color: var(--text); border-color: var(--border-2); }
+.streak-pill.active .streak-dot { background: var(--accent); }
+/* Circuit puzzle (Схема) */
+.cir-grid {
+  display: grid; gap: 5px; max-width: 340px; margin: 12px auto 0;
+}
+.cir-cell {
+  aspect-ratio: 1 / 1; min-height: 48px;
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--card-2); padding: 0;
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+.cir-cell.lit { border-color: var(--accent); background: var(--accent-soft); }
+.cir-cell.src { border-color: var(--accent); }
+.cir-cell.tgt.lit { border-color: var(--ok); }
+.cir-cell svg {
+  width: 100%; height: 100%; display: block;
+  transition: transform 140ms ease;
+}
+.cir-cell:active { transform: scale(0.95); }
+/* 3D paused overlay */
+.s3d-paused {
+  position: absolute; inset: 0; z-index: 12;
+  display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 8px;
+  background: var(--canvas-bg);
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><span class="brand-dot"></span><span>Личный хаб</span></div>
+    <div class="top-actions">
+      <button class="btn btn-sm" id="btnThemeToggle" title="Переключить тему">
+        <svg class="ic ic-sm" viewBox="0 0 24 24" id="themeIcon"></svg>
+        <span id="themeLabel">Тёмная</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ГЛАВНАЯ -->
+    <section class="view active" id="view-home">
+      <div class="card">
+        <div class="between">
+          <div>
+            <div class="small muted" id="cdLabel">До поездки в Питер</div>
+            <div class="countdown-val" id="cdVal">-- дн -- ч</div>
+          </div>
+          <div class="seg" role="tablist" aria-label="Цель отсчёта">
+            <button data-cd="spb" class="active" id="cdBtnSpb">Питер 28.12</button>
+            <button data-cd="bday" id="cdBtnBday">ДР 20.01</button>
+          </div>
+        </div>
+        <div class="between mt-8" style="flex-wrap:wrap">
+          <div class="small muted" id="cdSub">28 декабря</div>
+          <div class="row">
+            <span class="streak-pill" id="streakPill"><span class="streak-dot"></span><span id="streakText">Серия: 0 дн.</span></span>
+            <button class="btn btn-sm" id="btnBored">Мне скучно</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="focus-line mt-12" id="focusLine">Загрузка фокуса дня...</div>
+
+      <div class="card mt-12">
+        <div class="weather-strip">
+          <div class="row">
+            <div class="seg">
+              <button data-city="smolensk" class="active" id="wBtnSml">Смоленск</button>
+              <button data-city="spb" id="wBtnSpb">СПб</button>
+            </div>
+            <div>
+              <div style="font-weight:600" id="wTemp">--°C</div>
+              <div class="small muted" id="wDesc">Проверка погоды...</div>
+            </div>
+          </div>
+          <button class="btn btn-sm" id="wRefresh">Обновить</button>
+        </div>
+      </div>
+
+      <div class="grid-3 mt-12">
+        <button class="stat-tile" data-nav="ofp">
+          <span class="small muted">ОФП (неделя)</span>
+          <span class="stat-num" id="homeOfp">0/0</span>
+          <div class="progress"><i id="homeOfpBar" style="width:0%"></i></div>
+        </button>
+        <button class="stat-tile" data-nav="spb">
+          <span class="small muted">Сборы в Питер</span>
+          <span class="stat-num" id="homeSpb">0/0</span>
+          <div class="progress"><i id="homeSpbBar" style="width:0%"></i></div>
+        </button>
+        <button class="stat-tile" id="homeTrophyTile">
+          <span class="small muted">Кубки</span>
+          <span class="stat-num" id="homeTrophy">0/28</span>
+          <div class="progress"><i id="homeTrophyBar" style="width:0%"></i></div>
+        </button>
+      </div>
+
+      <button class="trophy-bar mt-12" id="btnOpenTrophies">
+        <span class="row">
+          <svg class="ic tier-gold" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg>
+          <span style="font-weight:600" id="trophyBarText">Кубки 0/28</span>
+        </span>
+        <span class="small muted">Открыть список</span>
+      </button>
+    </section>
+
+    <!-- ОФП -->
+    <section class="view" id="view-ofp">
+      <div class="card">
+        <div class="between" style="flex-wrap:wrap">
+          <div class="seg" id="ofpDayTabs">
+            <button data-day="A" class="active">День А</button>
+            <button data-day="B">День Б</button>
+            <button data-day="C">День В</button>
+          </div>
+          <button class="btn btn-sm btn-danger" id="btnOfpReset">Сброс недели</button>
+        </div>
+        <div class="small muted mt-8" id="ofpDayDesc">База, корпус, взрывная сила</div>
+        <div class="progress mt-8"><i id="ofpDayBar" style="width:0%"></i></div>
+        <details class="more">
+          <summary>Подробнее</summary>
+          <div class="more-body">Двойной тап по цифрам таймера ставит паузу или продолжает отсчёт. Кнопка «Авто 60с» включает отдых после каждой отметки. Удалённые упражнения можно вернуть кнопкой «Отменить» внизу экрана.</div>
+        </details>
+      </div>
+
+      <div class="card mt-12">
+        <div class="timer-box">
+          <div>
+            <div class="small muted">Таймер отдыха</div>
+            <div class="row-wrap mt-8">
+              <button class="btn btn-sm" data-rest="30">30с</button>
+              <button class="btn btn-sm" data-rest="45">45с</button>
+              <button class="btn btn-sm active" data-rest="60">60с</button>
+              <button class="btn btn-sm" data-rest="90">90с</button>
+              <button class="btn btn-sm" data-rest="120">120с</button>
+              <label class="row small text-2" style="cursor:pointer;margin-left:4px">
+                <input type="checkbox" id="ofpAuto60"> Авто 60с
+              </label>
+            </div>
+          </div>
+          <div class="row">
+            <div class="timer-display" id="ofpTimer" title="Двойной тап для паузы/продолжения">01:00</div>
+            <button class="btn btn-sm" id="ofpTimerStop">Стоп</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mt-12">
+        <div class="card-head">
+          <span class="card-title" id="ofpListTitle">День А</span>
+          <span class="small muted" id="ofpListCount">0/0</span>
+        </div>
+        <div class="check-list" id="ofpList"></div>
+      </div>
+    </section>
+
+    <!-- ПИТЕР 28.12 -->
+    <section class="view" id="view-spb">
+      <div class="card">
+        <div class="between" style="flex-wrap:wrap">
+          <div>
+            <div class="card-title">Сборы в Питер (28.12)</div>
+            <div class="small muted" id="spbProgressText">0 из 0 отмечено</div>
+          </div>
+          <label class="row small text-2" style="cursor:pointer">
+            <input type="checkbox" id="spbHideDone"> Скрыть отмеченные
+          </label>
+        </div>
+        <div class="progress mt-8"><i id="spbBar" style="width:0%"></i></div>
+        <div class="subtabs mt-8" id="spbCatFilter"></div>
+        <form class="row mt-8" id="spbAddForm" style="flex-wrap:wrap">
+          <select id="spbAddCat" style="flex:0 0 175px"></select>
+          <input type="text" id="spbAddText" placeholder="Добавить вещь..." class="grow">
+          <button class="btn btn-accent" type="submit">Добавить</button>
+        </form>
+      </div>
+
+      <div id="spbCats" class="mt-12"></div>
+
+      <div class="cat mt-12 closed" id="preExitCat">
+        <button class="cat-head" type="button" id="preExitToggle">
+          <span>За 10 минут до выхода</span>
+          <svg class="ic ic-sm chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="cat-body">
+          <div class="check-list" id="preExitList"></div>
+        </div>
+      </div>
+
+      <div class="card mt-12">
+        <div class="card-head">
+          <span class="card-title">Офлайн-заметки к поездке</span>
+          <span class="small muted">автосохранение</span>
+        </div>
+        <textarea id="spbNotes" rows="4" placeholder="Адреса, номер поезда, вагон, место, что докупить..."></textarea>
+        <details class="more">
+          <summary>Подробнее</summary>
+          <div class="more-body">Фильтр категорий сверху и скрытие отмеченных сохраняются автоматически. Перед выходом проверь блок Bambu Lab A1: обесточить принтер и убрать филамент в пакет с силикагелем.</div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ИНСТРУМЕНТЫ -->
+    <section class="view" id="view-tools">
+      <div class="subtabs" id="toolTabs">
+        <button class="subtab" data-tool="circuit">Схема</button>
+        <button class="subtab active" data-tool="sound">Звук</button>
+        <button class="subtab" data-tool="calc3d">Калькулятор 3D</button>
+        <button class="subtab" data-tool="note">Черновик</button>
+        <button class="subtab" data-tool="pad">Геймпад</button>
+        <button class="subtab" data-tool="grades">Оценки</button>
+        <button class="subtab" data-tool="pomo">Помодоро</button>
+        <button class="subtab" data-tool="pct">Проценты</button>
+        <button class="subtab" data-tool="quad">Квадратные</button>
+        <button class="subtab" data-tool="base">Системы</button>
+        <button class="subtab" data-tool="formulas">Формулы 8 кл.</button>
+        <button class="subtab" data-tool="logic">Алгебра логики</button>
+        <button class="subtab" data-tool="breath">Дыхание</button>
+      </div>
+
+      <!-- СХЕМА (МИНИ-ИГРА) -->
+      <div class="tool-pane card" id="tool-circuit">
+        <div class="card-head" style="flex-wrap:wrap">
+          <div>
+            <span class="card-title">Схема</span>
+            <span class="small mono muted" style="margin-left:6px" id="cirMeta">Уровень 1 · Ходы: 0</span>
+          </div>
+          <div class="row">
+            <div class="seg" id="cirSizeSeg">
+              <button data-csize="4" class="active">4x4</button>
+              <button data-csize="5">5x5</button>
+            </div>
+            <button class="btn btn-sm" id="cirNew">Новая</button>
+          </div>
+        </div>
+        <div class="between small muted">
+          <span id="cirStatus">Поворачивай плитки, чтобы запитать все узлы</span>
+          <span class="mono" id="cirRecord">Рекорд: 0</span>
+        </div>
+        <div class="cir-grid" id="cirGrid"></div>
+        <details class="more">
+          <summary>Подробнее</summary>
+          <div class="more-body">Источник сигнала отмечен квадратом в углу. Каждый тап поворачивает плитку на 90°. Поле строится из случайного остовного дерева, поэтому любой уровень гарантированно решаем. Цель — запитать все круглые узлы цветом акцента.</div>
+        </details>
+      </div>
+
+      <!-- ЗВУК -->
+      <div class="tool-pane active card" id="tool-sound">
+        <div class="card-head">
+          <span class="card-title">Фоновый звук (Web Audio)</span>
+          <button class="btn btn-sm" id="sndMuteBtn">Выключить</button>
+        </div>
+        <div class="row-wrap" id="sndButtons">
+          <button class="btn" data-snd="rain">Дождь</button>
+          <button class="btn" data-snd="train">Поезд</button>
+          <button class="btn" data-snd="brown">Коричневый</button>
+          <button class="btn" data-snd="pink">Розовый</button>
+          <button class="btn" data-snd="white">Белый</button>
+        </div>
+        <div class="grid-2 mt-12">
+          <div class="field">
+            <label for="sndVol">Громкость: <span id="sndVolVal">40%</span></label>
+            <input type="range" id="sndVol" min="0" max="100" value="40">
+          </div>
+          <div class="field">
+            <label>Таймер сна</label>
+            <div class="row-wrap">
+              <button class="btn btn-sm" data-sleep="15">15 мин</button>
+              <button class="btn btn-sm" data-sleep="30">30 мин</button>
+              <button class="btn btn-sm" data-sleep="60">60 мин</button>
+              <button class="btn btn-sm" data-sleep="0">Сброс</button>
+            </div>
+          </div>
+        </div>
+        <div class="small muted mt-8" id="sndStatus">Остановлено</div>
+      </div>
+
+      <!-- КАЛЬКУЛЯТОР 3D -->
+      <div class="tool-pane card" id="tool-calc3d">
+        <div class="card-head">
+          <span class="card-title">Калькулятор печати (Bambu Lab A1)</span>
+          <div class="row">
+            <button class="btn btn-sm" data-mat="PLA">PLA</button>
+            <button class="btn btn-sm" data-mat="PETG">PETG</button>
+            <button class="btn btn-sm" data-mat="TPU">TPU</button>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label for="cWeight">Вес детали (г)</label><input type="number" id="cWeight" value="45" min="0" step="1"></div>
+          <div class="field"><label for="cSpool">Цена катушки 1 кг (руб.)</label><input type="number" id="cSpool" value="1400" min="0" step="50"></div>
+          <div class="field"><label for="cHours">Время печати (ч)</label><input type="number" id="cHours" value="2" min="0" step="0.1"></div>
+          <div class="field"><label for="cMins">Минуты</label><input type="number" id="cMins" value="30" min="0" max="59" step="1"></div>
+          <div class="field"><label for="cWatts">Средняя мощность A1 (Вт)</label><input type="number" id="cWatts" value="95" min="0" step="5"></div>
+          <div class="field"><label for="cRate">Тариф (руб./кВт·ч)</label><input type="number" id="cRate" value="5.5" min="0" step="0.1"></div>
+        </div>
+        <div class="card mt-12" style="background:var(--card-2)">
+          <div class="between"><span class="muted">Пластик</span><span class="mono" id="cPlastic">0.00 руб.</span></div>
+          <div class="between mt-8"><span class="muted">Электричество</span><span class="mono" id="cElec">0.00 руб.</span></div>
+          <div class="between mt-8" style="border-top:1px solid var(--border);padding-top:8px">
+            <strong>Итого себестоимость</strong>
+            <strong class="mono" id="cTotal">0.00 руб.</strong>
+          </div>
+        </div>
+        <details class="more">
+          <summary>Подробнее</summary>
+          <div class="more-body">Формула: пластик = (вес / 1000) * цена катушки; электричество = (Вт / 1000) * часы * тариф. Для Bambu Lab A1 среднее потребление обычно 90-105 Вт (PLA чуть ниже, PETG выше).</div>
+        </details>
+      </div>
+
+      <!-- ЧЕРНОВИК -->
+      <div class="tool-pane card" id="tool-note">
+        <div class="card-head">
+          <span class="card-title">Черновик</span>
+          <div class="row-wrap">
+            <label class="row small text-2" style="cursor:pointer">
+              <input type="checkbox" id="noteAuto24"> Сброс через 24ч
+            </label>
+            <button class="btn btn-sm" id="noteCopy">Копировать</button>
+            <button class="btn btn-sm btn-danger" id="noteClear">Очистить</button>
+          </div>
+        </div>
+        <textarea id="noteText" rows="9" placeholder="Быстрые мысли, команды, сниппеты..."></textarea>
+        <div class="small muted mt-8" id="noteMeta">Пусто</div>
+      </div>
+
+      <!-- ГЕЙМПАД -->
+      <div class="tool-pane card" id="tool-pad">
+        <div class="card-head">
+          <span class="card-title">Тестер геймпада (DualSense BT)</span>
+          <span class="small muted" id="padStatus">Не подключён</span>
+        </div>
+        <div class="pad-sticks">
+          <div class="stick-wrap">
+            <canvas class="stick-canvas" id="padL" width="120" height="120"></canvas>
+            <div class="small mono" id="padLVal">L: 0.00, 0.00</div>
+          </div>
+          <div class="stick-wrap">
+            <canvas class="stick-canvas" id="padR" width="120" height="120"></canvas>
+            <div class="small mono" id="padRVal">R: 0.00, 0.00</div>
+          </div>
+        </div>
+        <div class="grid-2 mt-12">
+          <div class="field"><label>L2: <span id="padL2Val">0%</span></label><div class="trig-bar"><i id="padL2Bar"></i></div></div>
+          <div class="field"><label>R2: <span id="padR2Val">0%</span></label><div class="trig-bar"><i id="padR2Bar"></i></div></div>
+        </div>
+        <div class="pad-btns" id="padBtns"></div>
+      </div>
+
+      <!-- КАЛЬКУЛЯТОР ОЦЕНОК -->
+      <div class="tool-pane card" id="tool-grades">
+        <div class="card-head">
+          <span class="card-title">Калькулятор оценок</span>
+          <button class="btn btn-sm btn-danger" id="grClear">Очистить</button>
+        </div>
+        <div class="field">
+          <label for="grInput">Оценки (через пробел или подряд, например: 5 4 5 3 4)</label>
+          <input type="text" id="grInput" inputmode="numeric" placeholder="5 4 5 3 4">
+        </div>
+        <div class="row-wrap mt-8">
+          <button class="btn" data-gradd="5">+5</button>
+          <button class="btn" data-gradd="4">+4</button>
+          <button class="btn" data-gradd="3">+3</button>
+          <button class="btn" data-gradd="2">+2</button>
+          <button class="btn" id="grUndo">Назад</button>
+        </div>
+        <div class="row-wrap mt-12">
+          <span class="small muted">Порог округления:</span>
+          <div class="seg" id="grThreshSeg">
+            <button data-grth="0.5">0.50 (4.5)</button>
+            <button data-grth="0.6">0.60 (4.6)</button>
+          </div>
+          <input type="number" id="grCustomTh" min="0.1" max="0.95" step="0.05" style="width:76px;min-height:40px" title="Свой порог (например 0.55)">
+        </div>
+        <div class="card mt-12" style="background:var(--card-2)">
+          <div class="between"><span class="muted">Средний балл</span><strong class="mono" style="font-size:20px" id="grAvg">--</strong></div>
+          <div class="between mt-8"><span class="muted">Итоговая оценка</span><strong class="mono" id="grFinal">--</strong></div>
+          <div class="between mt-8"><span class="muted">Количество оценок</span><span class="mono" id="grCount">0</span></div>
+          <div style="border-top:1px solid var(--border);margin-top:8px;padding-top:8px" class="small text-2" id="grAdvice">Введите или нажмите оценки выше.</div>
+        </div>
+        <details class="more">
+          <summary>Подробнее</summary>
+          <div class="more-body">Порог 0.50 округляет 3.50 в 4 и 4.50 в 5; порог 0.60 — 3.60 в 4 и 4.60 в 5. Расчёт нужных оценок подряд: минимальное k, при котором (сумма + k * оценка) / (n + k) >= нужного порога.</div>
+        </details>
+      </div>
+
+      <!-- КОНВЕРТЕР СИСТЕМ СЧИСЛЕНИЯ -->
+      <div class="tool-pane card" id="tool-base">
+        <div class="card-head">
+          <span class="card-title">Системы счисления (2 / 8 / 10 / 16)</span>
+          <button class="btn btn-sm" id="baseClear">Сброс</button>
+        </div>
+        <div class="field">
+          <label for="bDec">DEC (10 — десятичная)</label>
+          <div class="row">
+            <input type="text" id="bDec" class="grow mono" inputmode="numeric" placeholder="42">
+            <button class="btn btn-sm" data-bcopy="bDec">Копировать</button>
+          </div>
+        </div>
+        <div class="field mt-8">
+          <label for="bBin">BIN (2 — двоичная)</label>
+          <div class="row">
+            <input type="text" id="bBin" class="grow mono" inputmode="numeric" placeholder="101010">
+            <button class="btn btn-sm" data-bcopy="bBin">Копировать</button>
+          </div>
+        </div>
+        <div class="field mt-8">
+          <label for="bOct">OCT (8 — восьмеричная)</label>
+          <div class="row">
+            <input type="text" id="bOct" class="grow mono" inputmode="numeric" placeholder="52">
+            <button class="btn btn-sm" data-bcopy="bOct">Копировать</button>
+          </div>
+        </div>
+        <div class="field mt-8">
+          <label for="bHex">HEX (16 — шестнадцатеричная)</label>
+          <div class="row">
+            <input type="text" id="bHex" class="grow mono" placeholder="2A">
+            <button class="btn btn-sm" data-bcopy="bHex">Копировать</button>
+          </div>
+        </div>
+        <div class="small muted mt-8" id="baseMsg">Введите число в любое поле для мгновенного перевода.</div>
+        <details class="more">
+          <summary>Подробнее</summary>
+          <div class="more-body">Поддерживаются целые неотрицательные числа вплоть до больших значений (BigInt). Для быстрого перевода HEX -> BIN заменяй каждую шестнадцатеричную цифру четвёркой бит (тетрадой).</div>
+        </details>
+      </div>
+
+      <!-- ТАЙМЕР УЧЁБЫ (ПОМОДОРО) -->
+      <div class="tool-pane card" id="tool-pomo">
+        <div class="card-head">
+          <span class="card-title">Таймер учёбы (Помодоро)</span>
+          <span class="small mono muted" id="pomoCycles">Циклов: 0</span>
+        </div>
+        <div class="row-wrap">
+          <button class="btn btn-sm active" data-pomo="25,5">25 / 5</button>
+          <button class="btn btn-sm" data-pomo="45,10">45 / 10</button>
+          <button class="btn btn-sm" data-pomo="15,3">15 / 3</button>
+        </div>
+        <div class="card mt-12" style="background:var(--card-2);text-align:center">
+          <div class="small muted" id="pomoPhase">Работа</div>
+          <div class="mono" style="font-size:34px;font-weight:700;margin:4px 0" id="pomoDisplay">25:00</div>
+        </div>
+        <div class="row-wrap mt-12">
+          <button class="btn btn-accent grow" id="pomoToggle">Старт</button>
+          <button class="btn" id="pomoReset">Сброс</button>
+        </div>
+        <details class="more">
+          <summary>Подробнее</summary>
+          <div class="more-body">По окончании фазы прозвучит тихий сигнал Web Audio, после чего автоматически переключится фаза (Работа / Отдых). Счётчик завершённых циклов сохраняется в localStorage.</div>
+        </details>
+      </div>
+
+      <!-- КАЛЬКУЛЯТОР ПРОЦЕНТОВ -->
+      <div class="tool-pane card" id="tool-pct">
+        <div class="card-head">
+          <span class="card-title">Калькулятор процентов</span>
+        </div>
+        <div class="seg" id="pctModes" style="display:flex;flex-wrap:wrap">
+          <button data-pmode="of" class="active">X% от Y</button>
+          <button data-pmode="ratio">X от Y в %</button>
+          <button data-pmode="adj">Y ± X%</button>
+        </div>
+        <div class="grid-2 mt-12">
+          <div class="field"><label for="pctX" id="pctXLbl">X (%)</label><input type="number" id="pctX" value="15" step="any"></div>
+          <div class="field"><label for="pctY" id="pctYLbl">Y (число)</label><input type="number" id="pctY" value="200" step="any"></div>
+        </div>
+        <div class="card mt-12" style="background:var(--card-2)">
+          <div class="between"><span class="muted">Результат</span><strong class="mono" style="font-size:18px" id="pctRes">30</strong></div>
+          <div class="small muted mt-8" id="pctSub"></div>
+        </div>
+        <details class="more">
+          <summary>Подробнее</summary>
+          <div class="more-body">Режимы: X% от Y = (X/100)*Y; доля X от Y = (X/Y)*100%; изменение Y на ±X% показывает сразу оба варианта (прибавление и скидку).</div>
+        </details>
+      </div>
+
+      <!-- КВАДРАТНЫЕ УРАВНЕНИЯ -->
+      <div class="tool-pane card" id="tool-quad">
+        <div class="card-head">
+          <span class="card-title">Квадратные уравнения (ax² + bx + c = 0)</span>
+        </div>
+        <div class="grid-3">
+          <div class="field"><label for="qA">a</label><input type="number" id="qA" value="1" step="any"></div>
+          <div class="field"><label for="qB">b</label><input type="number" id="qB" value="-5" step="any"></div>
+          <div class="field"><label for="qC">c</label><input type="number" id="qC" value="6" step="any"></div>
+        </div>
+        <div class="card mt-12" style="background:var(--card-2)">
+          <div class="between"><span class="muted">Дискриминант (D)</span><strong class="mono" id="qD">1</strong></div>
+          <div class="between mt-8"><span class="muted">Корни</span><strong class="mono" id="qRoots">x1 = 3, x2 = 2</strong></div>
+          <div class="small text-2 mt-8 mono" style="line-height:1.6" id="qSteps"></div>
+        </div>
+        <details class="more">
+          <summary>Подробнее</summary>
+          <div class="more-body">Если a = 0, уравнение решается как линейное (bx + c = 0). При D &gt; 0 два вещественных корня, при D = 0 один корень, при D &lt; 0 вещественных корней нет.</div>
+        </details>
+      </div>
+
+      <!-- МИНИ-СПРАВОЧНИК ФОРМУЛ (8 КЛАСС) -->
+      <div class="tool-pane card" id="tool-formulas">
+        <div class="card-head">
+          <span class="card-title">Формулы (8 класс)</span>
+        </div>
+        <div class="cat">
+          <button class="cat-head" type="button" data-ftog><span>Алгебра</span><svg class="ic ic-sm chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="cat-body small text-2" style="padding:10px 13px;line-height:1.65">
+            <div><span class="mono">(a + b)² = a² + 2ab + b²</span></div>
+            <div><span class="mono">(a - b)² = a² - 2ab + b²</span></div>
+            <div><span class="mono">a² - b² = (a - b)(a + b)</span></div>
+            <div><span class="mono">D = b² - 4ac; x = (-b ± sqrt(D)) / 2a</span></div>
+            <div>Теорема Виета (a = 1): <span class="mono">x1 + x2 = -b; x1 * x2 = c</span></div>
+          </div>
+        </div>
+        <div class="cat closed">
+          <button class="cat-head" type="button" data-ftog><span>Физика</span><svg class="ic ic-sm chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="cat-body small text-2" style="padding:10px 13px;line-height:1.65">
+            <div>Закон Ома: <span class="mono">I = U / R</span></div>
+            <div>Мощность тока: <span class="mono">P = U * I = I² * R = U² / R</span></div>
+            <div>Работа тока: <span class="mono">A = U * I * t = P * t</span></div>
+            <div>Количество теплоты: <span class="mono">Q = c * m * Δt</span></div>
+            <div>Плотность: <span class="mono">ρ = m / V</span></div>
+          </div>
+        </div>
+        <div class="cat closed">
+          <button class="cat-head" type="button" data-ftog><span>Информатика</span><svg class="ic ic-sm chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="cat-body small text-2" style="padding:10px 13px;line-height:1.65">
+            <div>Мощность алфавита: <span class="mono">N = 2^i</span></div>
+            <div>Объём текста: <span class="mono">I = K * i</span> (бит)</div>
+            <div>Объём изображения: <span class="mono">I = W * H * i</span> (бит)</div>
+            <div>Приоритет логики: <span class="mono">скобки &gt; NOT &gt; AND &gt; OR</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- АЛГЕБРА ЛОГИКИ -->
+      <div class="tool-pane card" id="tool-logic">
+        <div class="card-head">
+          <span class="card-title">Тренажёр: NOT / AND / OR</span>
+          <span class="small mono muted" id="logicScore">Счёт: 0 / 0 (серия 0)</span>
+        </div>
+        <div class="card" style="background:var(--card-2);text-align:center">
+          <div class="small muted" id="logicVars">A = 0, B = 1</div>
+          <div class="mono" style="font-size:20px;font-weight:700;margin-top:6px" id="logicExpr">NOT A AND B</div>
+        </div>
+        <div class="grid-2 mt-12">
+          <button class="btn" id="logicAns0" style="padding:12px;font-weight:600">0 (Ложь)</button>
+          <button class="btn" id="logicAns1" style="padding:12px;font-weight:600">1 (Истина)</button>
+        </div>
+        <div class="small mt-12" id="logicFeedback"></div>
+        <button class="btn btn-sm mt-8" id="logicNext">Следующий пример</button>
+      </div>
+
+      <!-- ДЫХАНИЕ -->
+      <div class="tool-pane card" id="tool-breath">
+        <div class="card-head">
+          <span class="card-title">Спокойное дыхание</span>
+          <div class="seg" id="breathModes">
+            <button data-bmode="4444" class="active">4-4-4-4</button>
+            <button data-bmode="478">4-7-8</button>
+          </div>
+        </div>
+        <div class="breath-stage">
+          <div class="breath-ring" id="breathRing">
+            <span class="breath-phase" id="breathPhase">Готово</span>
+            <span class="breath-sec" id="breathSec">--</span>
+          </div>
+          <div class="row">
+            <button class="btn btn-accent" id="breathToggle">Старт</button>
+            <span class="small muted" id="breathCycles">Циклов: 0</span>
+          </div>
+        </div>
+        <details class="more">
+          <summary>Подробнее</summary>
+          <div class="more-body">4-4-4-4 (квадратное дыхание): ровный ритм для спокойной концентрации. 4-7-8: длинный выдох, помогает сбросить напряжение перед сном.</div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 3D ПЕСОЧНИЦА -->
+    <section class="view" id="view-3d">
+      <div class="s3d-shell" id="s3dShell">
+        <div class="s3d-top">
+          <div class="row">
+            <strong style="font-size:15px">3D</strong>
+            <span class="small mono muted" id="s3dCount">0/250</span>
+          </div>
+          <div class="row">
+            <button class="btn btn-sm" id="s3dWideBtn">Шире</button>
+            <button class="btn btn-sm" id="s3dMenuBtn">Меню</button>
+          </div>
+          <div class="s3d-menu hidden" id="s3dMenu">
+            <div>
+              <div class="s3d-menu-lbl">Пресеты</div>
+              <div class="s3d-menu-row mt-8">
+                <button class="btn btn-sm" data-preset="island">Остров</button>
+                <button class="btn btn-sm" data-preset="city">Город</button>
+                <button class="btn btn-sm" data-preset="base">База</button>
+                <button class="btn btn-sm" data-preset="many">100+</button>
+              </div>
+            </div>
+            <div>
+              <div class="s3d-menu-lbl">Освещение</div>
+              <div class="s3d-menu-row mt-8">
+                <button class="btn btn-sm active" data-light="day">День</button>
+                <button class="btn btn-sm" data-light="sunset">Закат</button>
+                <button class="btn btn-sm" data-light="night">Ночь</button>
+              </div>
+            </div>
+            <div>
+              <div class="s3d-menu-lbl">Поверхность</div>
+              <div class="s3d-menu-row mt-8">
+                <button class="btn btn-sm active" data-ground="grass">Трава</button>
+                <button class="btn btn-sm" data-ground="dirt">Земля</button>
+                <button class="btn btn-sm" data-ground="snow">Снег</button>
+              </div>
+            </div>
+            <div>
+              <div class="s3d-menu-lbl">Погода</div>
+              <div class="s3d-menu-row mt-8">
+                <button class="btn btn-sm active" data-weather="auto">Авто</button>
+                <button class="btn btn-sm" data-weather="clear">Ясно</button>
+                <button class="btn btn-sm" data-weather="rain">Дождь</button>
+                <button class="btn btn-sm" data-weather="snow">Снег</button>
+              </div>
+            </div>
+            <div style="border-top:1px solid var(--border);padding-top:8px" class="s3d-menu-row">
+              <button class="btn btn-sm" id="s3dResetView">Сброс вида</button>
+              <button class="btn btn-sm" id="s3dExportObj">Экспорт .obj</button>
+              <button class="btn btn-sm" id="s3dSave">Сохранить</button>
+              <button class="btn btn-sm" id="s3dLoad">Загрузить</button>
+              <button class="btn btn-sm btn-danger" id="s3dClear">Очистить</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="s3d-canvas-wrap" id="s3dWrap">
+          <canvas id="s3dCanvas"></canvas>
+          <div class="s3d-hint">Камера: перетаскивание</div>
+          <div class="s3d-paused hidden" id="s3dPaused">
+            <div class="small muted">3D-рендер на паузе</div>
+            <button class="btn btn-accent" id="s3dResumeBtn">Запустить 3D</button>
+          </div>
+        </div>
+
+        <div class="s3d-bottom">
+          <div class="row-wrap" id="s3dTools">
+            <button class="btn btn-sm active" data-s3dtool="select">Выбрать</button>
+            <button class="btn btn-sm" data-s3dtool="place">Ставить</button>
+            <button class="btn btn-sm" data-s3dtool="brush">Кисть</button>
+            <button class="btn btn-sm" data-s3dtool="paint">Цвет</button>
+            <button class="btn btn-sm" data-s3dtool="delete">Удалить</button>
+          </div>
+          <div class="row">
+            <select id="s3dShape" title="Форма" style="padding:5px 8px;font-size:12px">
+              <option value="box">Куб</option>
+              <option value="tall">Башня</option>
+              <option value="slab">Плита</option>
+              <option value="house">Дом</option>
+              <option value="tree">Дерево</option>
+              <option value="rock">Камень</option>
+              <option value="lamp">Фонарь</option>
+            </select>
+            <button class="btn btn-sm" id="s3dUndo" title="Отменить">Назад</button>
+            <button class="btn btn-sm" id="s3dRedo" title="Повторить">Вперёд</button>
+          </div>
+        </div>
+
+        <div class="row-wrap" id="s3dPalette"></div>
+
+        <div class="s3d-editor hidden" id="s3dEditor">
+          <span class="mono muted" id="edLabel">Объект</span>
+          <label class="row">X <input type="number" id="edX" step="0.5" style="width:58px;padding:4px 6px"></label>
+          <label class="row">Y <input type="number" id="edY" step="0.5" min="0" style="width:58px;padding:4px 6px"></label>
+          <label class="row">Z <input type="number" id="edZ" step="0.5" style="width:58px;padding:4px 6px"></label>
+          <button class="btn btn-sm" id="edRot">Поворот +45°</button>
+          <label class="row">Размер <input type="range" id="edScale" min="0.5" max="2.5" step="0.1" style="width:76px;padding:0"></label>
+          <input type="color" id="edColor" title="Цвет" style="width:30px;height:28px;padding:1px">
+          <button class="btn btn-sm" id="edDup">Дубль</button>
+          <button class="btn btn-sm btn-danger" id="edDel">Удалить</button>
+        </div>
+        <details class="more">
+          <summary>Подробнее</summary>
+          <div class="more-body">Цикл рендера работает только при открытой вкладке 3D. Горячие клавиши: Ctrl+Z / Ctrl+Y (назад/вперёд), R (поворот на 45°), Delete (удалить выбранный), Esc (свернуть экран «Шире» или закрыть меню).</div>
+        </details>
+      </div>
+    </section>
+
+    <!-- СПРАВОЧНИК И НАСТРОЙКИ -->
+    <section class="view" id="view-ref">
+      <div class="card">
+        <div class="card-head"><span class="card-title">Оформление и интерфейс</span></div>
+        <div class="between" style="flex-wrap:wrap;gap:10px">
+          <div class="row">
+            <span class="small muted">Тема:</span>
+            <div class="seg" id="setThemeSeg">
+              <button data-settheme="dark">Тёмная</button>
+              <button data-settheme="light">Светлая</button>
+            </div>
+          </div>
+          <div class="row">
+            <span class="small muted">Акцент:</span>
+            <div class="row" id="accentDots">
+              <button class="accent-dot" data-setaccent="blue" style="background:#3b82f6" title="Синий"></button>
+              <button class="accent-dot" data-setaccent="green" style="background:#16a34a" title="Зелёный"></button>
+              <button class="accent-dot" data-setaccent="indigo" style="background:#6366f1" title="Индиго"></button>
+              <button class="accent-dot" data-setaccent="amber" style="background:#d97706" title="Янтарный"></button>
+            </div>
+          </div>
+          <label class="row small text-2" style="cursor:pointer">
+            <input type="checkbox" id="setUiSound"> Звук кликов UI
+          </label>
+        </div>
+      </div>
+
+      <div class="card mt-12">
+        <div class="card-head"><span class="card-title">Бэкап и офлайн PWA</span></div>
+        <div class="row-wrap">
+          <button class="btn btn-sm" id="btnExportJson">Экспорт JSON</button>
+          <button class="btn btn-sm" id="btnImportJson">Импорт JSON</button>
+          <input type="file" id="importJsonFile" accept="application/json,.json" class="hidden">
+          <button class="btn btn-sm" id="btnDlManifest">Скачать manifest.json</button>
+          <button class="btn btn-sm" id="btnDlIcon">Скачать icon.png</button>
+          <button class="btn btn-sm" id="btnDlSw">Скачать sw.js</button>
+        </div>
+        <div class="small muted mt-8">Сервис-воркер: <span class="mono">personal-hub-v11</span>. Все данные хранятся локально в браузере.</div>
+      </div>
+
+      <div class="card mt-12">
+        <div class="card-head"><span class="card-title">Справочник</span></div>
+        <input type="search" id="refSearch" placeholder="Поиск: iPhone, DualSense, Bambu, ОФП, формулы..." style="width:100%">
+        <div class="mt-12" id="refList"></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bnav" aria-label="Навигация">
+    <div class="bnav-inner" id="bottomNav">
+      <button data-nav="home" class="active"><svg class="ic" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Главная</span></button>
+      <button data-nav="ofp"><svg class="ic" viewBox="0 0 24 24"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg><span>ОФП</span></button>
+      <button data-nav="spb"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M4 12h16"/></svg><span>Питер</span></button>
+      <button data-nav="tools"><svg class="ic" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-2.5z"/></svg><span>Утилиты</span></button>
+      <button data-nav="3d"><svg class="ic" viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7zM12 22V12M21 7l-9 5L3 7"/></svg><span>3D</span></button>
+      <button data-nav="ref"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5zM6.5 19H20"/></svg><span>Инфо</span></button>
+    </div>
+  </nav>
+</div>
+
+<!-- Модальное окно кубков -->
+<div class="modal-bg hidden" id="trophyModal">
+  <div class="modal">
+    <div class="modal-head">
+      <span id="trophyModalTitle">Кубки (0/28)</span>
+      <button class="btn btn-sm" id="trophyModalClose">Закрыть</button>
+    </div>
+    <div class="modal-body">
+      <div class="trophy-grid" id="trophyGrid"></div>
+      <details class="more">
+        <summary>Подробнее</summary>
+        <div class="more-body">Кубки открываются автоматически по мере использования разделов: Бронза (базовые шаги), Серебро (этапы), Золото (закрытие недели ОФП или 100% сборов), Платина (все остальные 27 кубков).</div>
+      </details>
+    </div>
+  </div>
+</div>
+
+<!-- Универсальное подтверждение -->
+<div class="modal-bg hidden" id="confirmModal">
+  <div class="modal" style="max-width:380px">
+    <div class="modal-head"><span id="confirmTitle">Подтверждение</span></div>
+    <div class="modal-body" id="confirmBody"></div>
+    <div class="modal-foot">
+      <button class="btn btn-sm" id="confirmCancel">Отмена</button>
+      <button class="btn btn-sm btn-danger" id="confirmOk">Подтвердить</button>
+    </div>
+  </div>
+</div>
+
+<div id="toastWrap"></div>
+<div id="undoBar" class="hidden" role="status" aria-live="polite">
+  <div class="undo-inner">
+    <span id="undoMsg" class="grow"></span>
+    <button class="btn btn-sm btn-accent" id="undoBtn">Отменить</button>
+  </div>
+  <div class="undo-prog"><i id="undoProg"></i></div>
+</div>
+<canvas id="confettiCanvas"></canvas>
+
+<script>
+(() => {
+'use strict';
+
+const STORE_KEY = 'personal_hub_v8_state';
+const MAX_3D = 250;
+
+const $ = id => document.getElementById(id);
+const qsa = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+/* ---------- Defaults ---------- */
+const OFP_DATA = {
+  A: {
+    desc: 'База: ноги, отжимания, корпус',
+    items: [
+      { id: 'a1', t: 'Разминка суставов и лёгкий бег на месте', m: '5 мин' },
+      { id: 'a2', t: 'Приседания (темп 3-1-1)', m: '3 x 15' },
+      { id: 'a3', t: 'Отжимания от пола', m: '3 x 12-15' },
+      { id: 'a4', t: 'Выпады на каждую ногу', m: '3 x 10' },
+      { id: 'a5', t: 'Планка классическая', m: '3 x 45с' },
+      { id: 'a6', t: 'Растяжка плеч и ног', m: '3 мин' }
+    ]
+  },
+  B: {
+    desc: 'Спина, баланс и выносливость',
+    items: [
+      { id: 'b1', t: 'Разминка + вращения плеч', m: '5 мин' },
+      { id: 'b2', t: 'Подтягивания / австралийские тяги', m: '3 x 8-10' },
+      { id: 'b3', t: 'Лодочка (гиперэкстензия на полу)', m: '3 x 15' },
+      { id: 'b4', t: 'Отжимания узким хватом', m: '3 x 10' },
+      { id: 'b5', t: 'Боковая планка (обе стороны)', m: '2 x 35с' },
+      { id: 'b6', t: 'Скручивания на пресс', m: '3 x 18' }
+    ]
+  },
+  C: {
+    desc: 'Взрывная сила, плечевой пояс, заминка',
+    items: [
+      { id: 'c1', t: 'Разминка + прыжки джампинг-джек', m: '5 мин' },
+      { id: 'c2', t: 'Выпрыгивания из полуприседа', m: '3 x 10' },
+      { id: 'c3', t: 'Бёрпи в ровном темпе', m: '3 x 8' },
+      { id: 'c4', t: 'Скалолаз (mountain climbers)', m: '3 x 30с' },
+      { id: 'c5', t: 'Стульчик у стены', m: '2 x 45с' },
+      { id: 'c6', t: 'Дыхание и заминка', m: '3 мин' }
+    ]
+  }
+};
+
+const SPB_DEFAULT_CATS = [
+  { id: 'bambu', name: 'Bambu Lab A1 (до отъезда)', items: [
+    'Обесточить принтер и вынуть вилку',
+    'Выгрузить филамент или убрать в пакет с силикагелем',
+    'Очистить пластину PEI',
+    'Проверить, что печать не поставлена в очередь'
+  ]},
+  { id: 'docs', name: 'Документы и деньги', items: [
+    'Паспорт / свидетельство о рождении',
+    'Билет на поезд (скан + офлайн в телефоне)',
+    'Полис ОМС',
+    'Банковская карта + немного наличных'
+  ]},
+  { id: 'tech', name: 'Техника и питание', items: [
+    'iPhone 15 + кабель USB-C и адаптер',
+    'Повербанк (заряжен на 100%)',
+    'DualSense (проверить заряд и BT)',
+    'Delta: проверить ROM и сохранения',
+    'Наушники + кабель/кейс',
+    'Запасной короткий кабель USB-C'
+  ]},
+  { id: 'clothes', name: 'Зимняя одежда', items: [
+    'Тёплая куртка / парка',
+    'Термобельё',
+    'Толстовка / свитер',
+    'Тёплые штаны / джинсы',
+    'Шапка, шарф и перчатки',
+    'Носки (тёплые + обычные, 4 пары)',
+    'Сменная футболка / бельё',
+    'Обувь по погоде (влагозащита)'
+  ]},
+  { id: 'hygiene', name: 'Гигиена и аптечка', items: [
+    'Зубная щётка и паста',
+    'Дезодорант',
+    'Влажные и сухие салфетки',
+    'Бальзам для губ',
+    'Пластырь, обезболивающее, от горла'
+  ]},
+  { id: 'train', name: 'В поезд (рюкзак)', items: [
+    'Бутылка воды',
+    'Перекус в дорогу',
+    'Маска для сна / беруши (по желанию)',
+    'Удобные носки или тапочки',
+    'Зарядить телефон до 100%'
+  ]}
+];
+
+const PRE_EXIT_DEFAULT = [
+  'Закрыть окна и проверить свет',
+  'Вынести мусор',
+  'Выключить ПК и принтер Bambu Lab A1',
+  'Взять паспорт, билет, ключи, телефон и карту',
+  'Надеть повербанк и наушники в рюкзак'
+];
+
+const REF_ITEMS = [
+  { t: 'iPhone 15', tags: 'iphone ios батарея зарядка usb-c камера', body: '<ul><li>Разъём USB-C: поддерживается зарядка до 20-27 Вт и подключение флешек.</li><li>Оптимизация заряда: лимит 80% в Настройки -> Аккумулятор -> Зарядка.</li><li>Скриншот: Боковая + Громкость вверх. Экстренный сброс: Гр+, Гр-, удерживать Боковую.</li></ul>' },
+  { t: 'DualSense + Delta (iOS)', tags: 'dualsense геймпад bt bluetooth delta эмулятор', body: '<ul><li>Режим сопряжения DualSense: удерживать Create + PS до быстрого мигания синим.</li><li>На iPhone подключить в Bluetooth, затем проверить стики и курки во вкладке Утилиты -> Геймпад.</li><li>В Delta включить резервное копирование сохранений (Sync) до поездки.</li></ul>' },
+  { t: 'Bambu Lab A1', tags: 'bambu a1 3d печать pla petg tpu пластина', body: '<ul><li>PLA: сопло 210-220°C, стол 55-65°C. Хорош для визуала и быстрых деталей.</li><li>PETG: сопло 240-255°C, стол 70-80°C. Прочнее, не плывёт от тепла, лучше под винты.</li><li>TPU: 220-235°C, низкая скорость, сушить перед печатью.</li><li>Перед отъездом: выгрузить нить, закрыть в пакет с силикагелем, выдернуть питание.</li></ul>' },
+  { t: 'ОФП и отдых', tags: 'офп тренировка отдых таймер день а б в', body: '<ul><li>Базовый отдых между подходами: 60-90 секунд; на сложных подходах 120 секунд.</li><li>Двойной тап по цифрам таймера ставит паузу или продолжает отсчёт.</li><li>Кнопка Авто 60с запускает таймер сразу при отметке упражнения.</li></ul>' },
+  { t: 'Формулы (алгебра и логика)', tags: 'формулы алгебра логика not and or де морган квадрат', body: '<ul><li>ФСУ: (a+b)² = a² + 2ab + b², (a-b)² = a² - 2ab + b², a²-b² = (a-b)(a+b).</li><li>Дискриминант: D = b² - 4ac, корни: (-b ± sqrt(D)) / (2a).</li><li>Де Морган: NOT (A AND B) = NOT A OR NOT B; NOT (A OR B) = NOT A AND NOT B.</li><li>Приоритет логики: скобки -> NOT -> AND -> OR.</li></ul>' },
+  { t: 'Жесты и горячие клавиши (3D)', tags: 'жесты клавиши 3d песочница undo redo', body: '<ul><li>Перетаскивание мышью/пальцем: вращение камеры (инструмент Выбрать или вне объекта).</li><li>Колёсико / щипок: масштаб.</li><li><span class="kbd">Ctrl+Z</span> / <span class="kbd">Ctrl+Y</span>: отмена и повтор в 3D.</li><li><span class="kbd">Delete</span>: удалить выбранный объект. <span class="kbd">R</span>: поворот на 45°.</li></ul>' },
+  { t: 'Установка как PWA', tags: 'pwa офлайн manifest sw.js iphone safari', body: '<ul><li>Скачай manifest.json, icon.png и sw.js из блока выше в одну папку с index.html.</li><li>Размести папку на HTTPS (или localhost). На iPhone в Safari: Поделиться -> На экран Домой.</li><li>Версия кэша сервис-воркера: <span class="mono">personal-hub-v11</span>.</li></ul>' }
+];
+
+const TROPHIES = [
+  { id: 'first_open',    tier: 'bronze', name: 'Первый вход',      desc: 'Открыть Личный хаб.' },
+  { id: 'theme_switch',  tier: 'bronze', name: 'По вкусу',         desc: 'Переключить тему или цвет акцента.' },
+  { id: 'weather_sync',  tier: 'bronze', name: 'Сводка с неба',    desc: 'Загрузить погоду для Смоленска или СПб.' },
+  { id: 'ofp_first',     tier: 'bronze', name: 'Первая отметка',   desc: 'Отметить любое упражнение в ОФП.' },
+  { id: 'ofp_day_done',  tier: 'silver', name: 'День закрыт',      desc: 'Выполнить все упражнения в одном из дней А/Б/В.' },
+  { id: 'ofp_week_done', tier: 'gold',   name: 'Полная неделя',    desc: 'Закрыть все три дня ОФП (А, Б и В).' },
+  { id: 'timer_done',    tier: 'bronze', name: 'Передышка',        desc: 'Дождаться окончания таймера отдыха.' },
+  { id: 'spb_first',     tier: 'bronze', name: 'На старт',         desc: 'Отметить первую вещь в сборах в Питер.' },
+  { id: 'spb_half',      tier: 'silver', name: 'Половина сумки',   desc: 'Собрать минимум 50% вещей в Питер.' },
+  { id: 'spb_full',      tier: 'gold',   name: 'Готов к поезду',   desc: 'Отметить 100% вещей в списке в Питер.' },
+  { id: 'spb_custom',    tier: 'bronze', name: 'Свой пункт',       desc: 'Добавить свою вещь в список сборов.' },
+  { id: 'snd_play',      tier: 'bronze', name: 'Фоновый режим',    desc: 'Включить любой генератор звука.' },
+  { id: 'calc_used',     tier: 'bronze', name: 'Точный расчёт',    desc: 'Выбрать пресет материала в калькуляторе 3D.' },
+  { id: 'logic_streak5', tier: 'silver', name: 'Чистая логика',    desc: 'Дать 5 верных ответов подряд в алгебре логики.' },
+  { id: 'breath_cycle',  tier: 'bronze', name: 'Ровное дыхание',   desc: 'Завершить 1 цикл дыхания.' },
+  { id: 's3d_build',     tier: 'silver', name: 'Строитель',        desc: 'Поставить минимум 15 объектов в 3D-песочнице.' },
+  { id: 's3d_export',    tier: 'bronze', name: 'В файл',           desc: 'Экспортировать сцену в .obj.' },
+  { id: 'circuit_first', tier: 'bronze', name: 'Замкнул цепь',     desc: 'Пройти первый уровень в «Схеме».' },
+  { id: 'circuit_5',     tier: 'silver', name: 'Инженер',          desc: 'Пройти 5 уровней в «Схеме».' },
+  { id: 'circuit_5x5',   tier: 'gold',   name: 'Высокое напряжение', desc: 'Пройти уровень 5x5 в «Схеме».' },
+  { id: 'grades_used',   tier: 'bronze', name: 'Аналитик',         desc: 'Посчитать средний балл в калькуляторе оценок.' },
+  { id: 'pomo_done',     tier: 'bronze', name: 'Фокус 15+',        desc: 'Завершить цикл Помодоро.' },
+  { id: 'base_used',     tier: 'bronze', name: 'Мастер систем',    desc: 'Перевести число в конвертере систем счисления.' },
+  { id: 'quad_used',     tier: 'bronze', name: 'Дискриминант',     desc: 'Решить квадратное уравнение.' },
+  { id: 'anti_bored',    tier: 'bronze', name: 'Против скуки',     desc: 'Воспользоваться кнопкой «Мне скучно».' },
+  { id: 'streak_3',      tier: 'silver', name: 'Три дня подряд',   desc: 'Серия активности 3 дня.' },
+  { id: 'streak_7',      tier: 'gold',   name: 'Неделя в деле',    desc: 'Серия активности 7 дней.' },
+  { id: 'platinum',      tier: 'plat',   name: 'Платина хаба',     desc: 'Открыть все остальные 27 кубков.' }
+];
+
+const PALETTE = ['#d9534f','#e09132','#d8b740','#5ba35a','#3d91c9','#5d6cd6','#9b6ec2','#c4c8d0','#6e7782','#3f4650'];
+
+function createDefaultState() {
+  return {
+    theme: 'dark',
+    accent: 'blue',
+    uiSound: false,
+    cdTarget: 'spb',
+    weatherCity: 'smolensk',
+    weatherCache: {},
+    lastView: 'home',
+    activeTool: 'sound',
+    spbCatFilter: 'all',
+    refQuery: '',
+    grades: '',
+    gradeThresh: 0.5,
+    pomoCycles: 0,
+    streakDays: 0,
+    streakLastDate: '',
+    circuitSize: 4,
+    circuitSolved: 0,
+    circuitBest: 0,
+    ofpDay: 'A',
+    ofpDone: {},
+    ofpHidden: {},
+    ofpAuto60: false,
+    spbItems: SPB_DEFAULT_CATS.map(c => ({
+      id: c.id,
+      name: c.name,
+      open: c.id === 'bambu' || c.id === 'docs',
+      items: c.items.map((t, i) => ({ id: `${c.id}_${i}`, t, done: false }))
+    })),
+    spbHideDone: false,
+    spbNotes: '',
+    preExitDone: {},
+    noteText: '',
+    noteTs: 0,
+    noteAuto24: false,
+    trophies: {},
+    s3dScene: null
+  };
+}
+
+let state = loadState();
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (!raw) return createDefaultState();
+    const p = JSON.parse(raw);
+    const d = createDefaultState();
+    return Object.assign(d, p, {
+      ofpDone: p.ofpDone || {},
+      ofpHidden: p.ofpHidden || {},
+      preExitDone: p.preExitDone || {},
+      trophies: p.trophies || {},
+      weatherCache: p.weatherCache || {},
+      spbItems: Array.isArray(p.spbItems) && p.spbItems.length ? p.spbItems : d.spbItems
+    });
+  } catch (e) {
+    return createDefaultState();
+  }
+}
+function saveState() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+/* ---------- Audio (lazy Web Audio) ---------- */
+let uiCtx = null;
+function getCtx() {
+  if (!uiCtx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (AC) uiCtx = new AC();
+  }
+  if (uiCtx && uiCtx.state === 'suspended') {
+    uiCtx.resume().catch(() => {});
+  }
+  return uiCtx;
+}
+function playBeep(freq = 660, dur = 0.12, gainVal = 0.06) {
+  const ctx = getCtx(); if (!ctx) return;
+  const o = ctx.createOscillator();
+  const g = ctx.createGain();
+  o.type = 'sine'; o.frequency.value = freq;
+  g.gain.setValueAtTime(gainVal, ctx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + dur);
+  o.connect(g); g.connect(ctx.destination);
+  o.start(); o.stop(ctx.currentTime + dur);
+}
+function playClick() {
+  if (!state.uiSound) return;
+  playBeep(520, 0.03, 0.02);
+}
+function playTrophyChime() {
+  playBeep(784, 0.14, 0.055);
+  setTimeout(() => playBeep(1046, 0.24, 0.055), 95);
+}
+
+/* ---------- Toast & Confetti ---------- */
+function toast(title, sub = '', tier = '') {
+  const wrap = $('toastWrap');
+  const el = document.createElement('div');
+  el.className = 'toast';
+  const icColor = tier ? `tier-${tier}` : '';
+  el.innerHTML = `<svg class="ic ic-sm ${icColor}" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/></svg><div class="grow"><div style="font-weight:600">${esc(title)}</div>${sub ? `<div class="small muted">${esc(sub)}</div>` : ''}</div>`;
+  wrap.appendChild(el);
+  setTimeout(() => {
+    el.style.opacity = '0';
+    setTimeout(() => el.remove(), 180);
+  }, 3000);
+}
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+}
+
+let confRaf = 0;
+function burstConfetti() {
+  const cv = $('confettiCanvas');
+  const ctx = cv.getContext('2d');
+  cv.width = window.innerWidth; cv.height = window.innerHeight;
+  cv.style.display = 'block';
+  const colors = ['#3b82f6','#16a34a','#d4a63a','#e05252','#a8b2be'];
+  const parts = Array.from({ length: 40 }, () => ({
+    x: cv.width * (0.25 + Math.random() * 0.5),
+    y: 40,
+    vx: (Math.random() - 0.5) * 6,
+    vy: Math.random() * 3 + 2,
+    s: 4 + Math.random() * 4,
+    c: colors[(Math.random() * colors.length) | 0],
+    life: 1
+  }));
+  cancelAnimationFrame(confRaf);
+  function tick() {
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    let alive = false;
+    for (const p of parts) {
+      if (p.life <= 0) continue;
+      alive = true;
+      p.x += p.vx; p.y += p.vy; p.vy += 0.14; p.life -= 0.018;
+      ctx.globalAlpha = Math.max(0, p.life);
+      ctx.fillStyle = p.c;
+      ctx.fillRect(p.x, p.y, p.s, p.s * 0.7);
+    }
+    ctx.globalAlpha = 1;
+    if (alive) confRaf = requestAnimationFrame(tick);
+    else cv.style.display = 'none';
+  }
+  confRaf = requestAnimationFrame(tick);
+}
+
+/* ---------- Undo Toast (replaces confirm) ---------- */
+let undoTimer = 0, undoFn = null;
+function hideUndo() {
+  if (undoTimer) { clearTimeout(undoTimer); undoTimer = 0; }
+  undoFn = null;
+  $('undoBar').classList.add('hidden');
+}
+function showUndo(msg, fn, ms = 4500) {
+  hideUndo();
+  undoFn = fn;
+  $('undoMsg').textContent = msg;
+  const bar = $('undoProg');
+  bar.style.transition = 'none';
+  bar.style.transform = 'scaleX(1)';
+  $('undoBar').classList.remove('hidden');
+  void bar.offsetWidth;
+  bar.style.transition = `transform ${ms}ms linear`;
+  bar.style.transform = 'scaleX(0)';
+  undoTimer = setTimeout(hideUndo, ms);
+}
+$('undoBtn').addEventListener('click', () => {
+  const fn = undoFn;
+  hideUndo();
+  if (fn) { fn(); playClick(); toast('Отменено'); }
+});
+
+/* ---------- Confirm Modal ---------- */
+let confirmCb = null;
+function openConfirm(title, body, cb) {
+  $('confirmTitle').textContent = title;
+  $('confirmBody').textContent = body;
+  confirmCb = cb;
+  $('confirmModal').classList.remove('hidden');
+}
+$('confirmCancel').addEventListener('click', () => { $('confirmModal').classList.add('hidden'); confirmCb = null; });
+$('confirmOk').addEventListener('click', () => {
+  const fn = confirmCb;
+  $('confirmModal').classList.add('hidden');
+  confirmCb = null;
+  if (fn) fn();
+});
+
+/* ---------- Trophies ---------- */
+function unlockedCount() {
+  return TROPHIES.filter(t => state.trophies[t.id]).length;
+}
+function unlock(id) {
+  if (state.trophies[id]) return;
+  const t = TROPHIES.find(x => x.id === id);
+  if (!t) return;
+  state.trophies[id] = Date.now();
+  saveState();
+  renderTrophySummary();
+  playTrophyChime();
+  toast(`Кубок: ${t.name}`, t.desc, t.tier);
+  if (t.tier === 'gold' || t.tier === 'plat') burstConfetti();
+  if (id !== 'platinum') {
+    const rest = TROPHIES.filter(x => x.id !== 'platinum' && !state.trophies[x.id]).length;
+    if (rest === 0) unlock('platinum');
+  }
+}
+function renderTrophySummary() {
+  const n = unlockedCount();
+  $('homeTrophy').textContent = `${n}/28`;
+  $('homeTrophyBar').style.width = `${(n / 28) * 100}%`;
+  $('trophyBarText').textContent = `Кубки ${n}/28`;
+  $('trophyModalTitle').textContent = `Кубки (${n}/28)`;
+}
+function renderTrophyGrid() {
+  const grid = $('trophyGrid');
+  grid.innerHTML = TROPHIES.map(t => {
+    const on = !!state.trophies[t.id];
+    const lbl = { bronze: 'Бронза', silver: 'Серебро', gold: 'Золото', plat: 'Платина' }[t.tier];
+    return `<div class="trophy-item ${on ? '' : 'locked'}">
+      <div class="trophy-tier tier-${t.tier}">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg>
+      </div>
+      <div class="grow">
+        <div style="font-weight:600;font-size:13px">${esc(t.name)}</div>
+        <div class="small muted">${lbl} - ${esc(t.desc)}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+$('btnOpenTrophies').addEventListener('click', () => { renderTrophyGrid(); $('trophyModal').classList.remove('hidden'); playClick(); });
+$('homeTrophyTile').addEventListener('click', () => { renderTrophyGrid(); $('trophyModal').classList.remove('hidden'); playClick(); });
+$('trophyModalClose').addEventListener('click', () => $('trophyModal').classList.add('hidden'));
+$('trophyModal').addEventListener('click', e => { if (e.target === $('trophyModal')) $('trophyModal').classList.add('hidden'); });
+
+/* ---------- Theme & Accent ---------- */
+function applyTheme() {
+  document.documentElement.setAttribute('data-theme', state.theme);
+  document.documentElement.setAttribute('data-accent', state.accent);
+  const dark = state.theme === 'dark';
+  $('themeLabel').textContent = dark ? 'Тёмная' : 'Светлая';
+  $('themeIcon').innerHTML = dark
+    ? '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>'
+    : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+  $('metaTheme').setAttribute('content', dark ? '#111317' : '#f4f5f7');
+  qsa('#setThemeSeg button').forEach(b => b.classList.toggle('active', b.dataset.settheme === state.theme));
+  qsa('#accentDots button').forEach(b => b.classList.toggle('active', b.dataset.setaccent === state.accent));
+  $('setUiSound').checked = !!state.uiSound;
+  if (typeof s3d !== 'undefined' && s3d.active) s3d.draw();
+}
+$('btnThemeToggle').addEventListener('click', () => {
+  state.theme = state.theme === 'dark' ? 'light' : 'dark';
+  saveState(); applyTheme(); unlock('theme_switch'); playClick();
+});
+qsa('#setThemeSeg button').forEach(b => b.addEventListener('click', () => {
+  state.theme = b.dataset.settheme; saveState(); applyTheme(); unlock('theme_switch'); playClick();
+}));
+qsa('#accentDots button').forEach(b => b.addEventListener('click', () => {
+  state.accent = b.dataset.setaccent; saveState(); applyTheme(); unlock('theme_switch'); playClick();
+}));
+$('setUiSound').addEventListener('change', e => {
+  state.uiSound = e.target.checked; saveState(); playClick();
+});
+
+/* ---------- Navigation ---------- */
+let currentView = 'home';
+function setView(name, fromInit = false) {
+  currentView = name;
+  state.lastView = name;
+  if (!fromInit) saveState();
+  qsa('.view').forEach(v => v.classList.toggle('active', v.id === `view-${name}`));
+  qsa('#bottomNav button').forEach(b => b.classList.toggle('active', b.dataset.nav === name));
+  if (name === '3d') {
+    if (fromInit) s3d.showPaused();
+    else s3d.start();
+  } else {
+    s3d.stop();
+  }
+  if (name === 'tools' && activeTool === 'pad') startPadLoop();
+  else stopPadLoop();
+  if (name === 'home') renderHomeStats();
+  if (!fromInit) playClick();
+}
+qsa('[data-nav]').forEach(el => el.addEventListener('click', () => setView(el.dataset.nav)));
+
+/* ---------- Home: Countdown, Weather, Focus ---------- */
+function nextAnnualDate(month, day) {
+  const now = new Date();
+  let t = new Date(now.getFullYear(), month - 1, day, 0, 0, 0);
+  if (t.getTime() <= now.getTime()) t = new Date(now.getFullYear() + 1, month - 1, day, 0, 0, 0);
+  return t;
+}
+function renderCountdown() {
+  const isSpb = state.cdTarget === 'spb';
+  const target = isSpb ? nextAnnualDate(12, 28) : nextAnnualDate(1, 20);
+  const diff = Math.max(0, target.getTime() - Date.now());
+  const days = Math.floor(diff / 86400000);
+  const hours = Math.floor((diff % 86400000) / 3600000);
+  $('cdLabel').textContent = isSpb ? 'До поездки в Питер' : 'До дня рождения';
+  $('cdVal').textContent = `${days} дн ${hours} ч`;
+  $('cdSub').textContent = `${isSpb ? '28 декабря' : '20 января'} ${target.getFullYear()}`;
+  $('cdBtnSpb').classList.toggle('active', isSpb);
+  $('cdBtnBday').classList.toggle('active', !isSpb);
+}
+$('cdBtnSpb').addEventListener('click', () => { state.cdTarget = 'spb'; saveState(); renderCountdown(); playClick(); });
+$('cdBtnBday').addEventListener('click', () => { state.cdTarget = 'bday'; saveState(); renderCountdown(); playClick(); });
+$('btnBored').addEventListener('click', () => {
+  unlock('anti_bored');
+  const picks = [
+    () => { setView('tools'); setTool('circuit'); cirNewLevel(); toast('Схема', 'Попробуй замкнуть контур'); },
+    () => { setView('tools'); setTool('logic'); genLogic(); toast('Алгебра логики', 'Короткий пример'); },
+    () => { setView('tools'); setTool('breath'); toast('Дыхание', 'Сделай один спокойный цикл 4-4-4-4'); },
+    () => { setView('3d'); toast('3D', 'Можно покрутить или достроить сцену'); },
+    () => { setView('tools'); setTool('pomo'); const b = document.querySelector('[data-pomo="15,3"]'); if (b) b.click(); toast('Помодоро 15/3', 'Быстрый спринт'); }
+  ];
+  picks[(Math.random() * picks.length) | 0]();
+});
+
+const CITIES = {
+  smolensk: { name: 'Смоленск', lat: 54.7818, lon: 32.0401 },
+  spb:      { name: 'СПб',      lat: 59.9311, lon: 30.3609 }
+};
+function wmoText(code) {
+  if (code === 0) return 'Ясно';
+  if (code <= 3) return 'Облачно';
+  if (code <= 48) return 'Туман';
+  if (code <= 67) return 'Дождь';
+  if (code <= 77) return 'Снег';
+  if (code <= 82) return 'Ливень';
+  if (code <= 86) return 'Снегопад';
+  return 'Гроза';
+}
+function renderWeatherFromCache(cityKey, note = '') {
+  const c = state.weatherCache[cityKey];
+  if (!c) {
+    $('wTemp').textContent = '--°C';
+    $('wDesc').textContent = note || 'Нет данных (офлайн)';
+    return;
+  }
+  const ageMin = Math.round((Date.now() - c.ts) / 60000);
+  $('wTemp').textContent = `${c.temp > 0 ? '+' : ''}${Math.round(c.temp)}°C`;
+  $('wDesc').textContent = `${CITIES[cityKey].name}: ${wmoText(c.code)}, ветер ${Math.round(c.wind)} м/с` + (note ? ` (${note})` : (ageMin > 0 ? ` · ${ageMin} мин назад` : ''));
+}
+async function fetchWeather(cityKey, force = false) {
+  const cached = state.weatherCache[cityKey];
+  if (!force && cached && Date.now() - cached.ts < 15 * 60000) {
+    renderWeatherFromCache(cityKey);
+    return;
+  }
+  renderWeatherFromCache(cityKey, 'обновление...');
+  const { lat, lon } = CITIES[cityKey];
+  try {
+    const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code,wind_speed_10m&wind_speed_unit=ms`);
+    if (!res.ok) throw new Error('http');
+    const data = await res.json();
+    const cur = data.current;
+    state.weatherCache[cityKey] = { temp: cur.temperature_2m, code: cur.weather_code, wind: cur.wind_speed_10m, ts: Date.now() };
+    saveState();
+    renderWeatherFromCache(cityKey);
+    unlock('weather_sync');
+  } catch (e) {
+    renderWeatherFromCache(cityKey, cached ? 'офлайн-кэш' : 'нет связи');
+  }
+}
+$('wBtnSml').addEventListener('click', () => {
+  state.weatherCity = 'smolensk'; saveState();
+  $('wBtnSml').classList.add('active'); $('wBtnSpb').classList.remove('active');
+  fetchWeather('smolensk'); playClick();
+});
+$('wBtnSpb').addEventListener('click', () => {
+  state.weatherCity = 'spb'; saveState();
+  $('wBtnSpb').classList.add('active'); $('wBtnSml').classList.remove('active');
+  fetchWeather('spb'); playClick();
+});
+$('wRefresh').addEventListener('click', () => { fetchWeather(state.weatherCity, true); playClick(); });
+
+function todayKey() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+function yesterdayKey() {
+  const d = new Date(Date.now() - 86400000);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+function renderStreak() {
+  const t = todayKey(), y = yesterdayKey();
+  const activeToday = state.streakLastDate === t;
+  let shown = state.streakDays || 0;
+  if (state.streakLastDate && state.streakLastDate !== t && state.streakLastDate !== y) shown = 0;
+  $('streakText').textContent = `Серия: ${shown} дн.`;
+  $('streakPill').classList.toggle('active', activeToday);
+}
+function markStreakActivity() {
+  const t = todayKey(), y = yesterdayKey();
+  if (state.streakLastDate === t) return;
+  if (state.streakLastDate === y) state.streakDays = (state.streakDays || 0) + 1;
+  else state.streakDays = 1;
+  state.streakLastDate = t;
+  saveState();
+  renderStreak();
+  if (state.streakDays >= 3) unlock('streak_3');
+  if (state.streakDays >= 7) unlock('streak_7');
+}
+
+function renderHomeStats() {
+  renderStreak();
+  const ofpTotal = Object.values(OFP_DATA).reduce((s, d) => s + d.items.length, 0);
+  const ofpDone = Object.values(OFP_DATA).reduce((s, d) => s + d.items.filter(i => state.ofpDone[i.id]).length, 0);
+  $('homeOfp').textContent = `${ofpDone}/${ofpTotal}`;
+  $('homeOfpBar').style.width = `${ofpTotal ? (ofpDone / ofpTotal) * 100 : 0}%`;
+
+  const spbFlat = state.spbItems.flatMap(c => c.items);
+  const spbTotal = spbFlat.length;
+  const spbDone = spbFlat.filter(i => i.done).length;
+  $('homeSpb').textContent = `${spbDone}/${spbTotal}`;
+  $('homeSpbBar').style.width = `${spbTotal ? (spbDone / spbTotal) * 100 : 0}%`;
+
+  renderTrophySummary();
+
+  let focus = 'Отличный день, чтобы спокойно закрыть базовые дела.';
+  if (spbTotal > 0 && spbDone < spbTotal) {
+    const left = spbTotal - spbDone;
+    const isSpbClose = (nextAnnualDate(12, 28).getTime() - Date.now()) / 86400000 < 10;
+    if (isSpbClose) focus = `Фокус дня: до Питера осталось немного, в списке не отмечено пунктов: ${left}.`;
+    else if (ofpDone < ofpTotal) focus = `Фокус дня: выполни день ${state.ofpDay} в ОФП (${ofpDone}/${ofpTotal} за неделю).`;
+  } else if (ofpDone < ofpTotal) {
+    focus = `Фокус дня: сборы закрыты, осталось добить ОФП (${ofpDone}/${ofpTotal}).`;
+  } else {
+    focus = 'Фокус дня: ОФП и сборы полностью закрыты. Можно отдохнуть или покрутить 3D.';
+  }
+  $('focusLine').textContent = focus;
+}
+
+/* ---------- OFP ---------- */
+let restSec = 60, restLeft = 60, restInt = 0, restPaused = false;
+function fmtSec(s) {
+  const m = Math.floor(s / 60), r = s % 60;
+  return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+}
+function updateTimerUI() {
+  const el = $('ofpTimer');
+  el.textContent = fmtSec(restLeft);
+  el.classList.toggle('running', restInt !== 0 && !restPaused);
+}
+function stopRestTimer(resetToBase = true) {
+  if (restInt) { clearInterval(restInt); restInt = 0; }
+  restPaused = false;
+  if (resetToBase) restLeft = restSec;
+  updateTimerUI();
+}
+function startRestTimer(sec) {
+  stopRestTimer(false);
+  restSec = sec; restLeft = sec; restPaused = false;
+  qsa('[data-rest]').forEach(b => b.classList.toggle('active', Number(b.dataset.rest) === sec));
+  updateTimerUI();
+  restInt = setInterval(() => {
+    if (restPaused) return;
+    restLeft -= 1;
+    if (restLeft <= 0) {
+      restLeft = 0;
+      stopRestTimer(false);
+      playBeep(740, 0.16, 0.08);
+      setTimeout(() => playBeep(880, 0.2, 0.08), 180);
+      if (navigator.vibrate) try { navigator.vibrate([120, 80, 120]); } catch (e) {}
+      toast('Отдых окончен', 'Можно начинать следующий подход');
+      unlock('timer_done');
+      return;
+    }
+    updateTimerUI();
+  }, 1000);
+}
+qsa('[data-rest]').forEach(b => b.addEventListener('click', () => { startRestTimer(Number(b.dataset.rest)); playClick(); }));
+$('ofpTimerStop').addEventListener('click', () => { stopRestTimer(true); playClick(); });
+let lastTap = 0;
+$('ofpTimer').addEventListener('click', () => {
+  const now = Date.now();
+  if (now - lastTap < 350) {
+    if (!restInt && restLeft > 0) startRestTimer(restLeft);
+    else { restPaused = !restPaused; updateTimerUI(); }
+  }
+  lastTap = now;
+});
+$('ofpAuto60').addEventListener('change', e => { state.ofpAuto60 = e.target.checked; saveState(); });
+
+function renderOfp() {
+  const day = state.ofpDay;
+  const info = OFP_DATA[day];
+  qsa('#ofpDayTabs button').forEach(b => b.classList.toggle('active', b.dataset.day === day));
+  $('ofpDayDesc').textContent = info.desc;
+  $('ofpListTitle').textContent = `День ${day}`;
+  $('ofpAuto60').checked = !!state.ofpAuto60;
+
+  const doneCount = info.items.filter(i => state.ofpDone[i.id]).length;
+  $('ofpListCount').textContent = `${doneCount}/${info.items.length}`;
+  $('ofpDayBar').style.width = `${(doneCount / info.items.length) * 100}%`;
+
+  const vis = info.items.filter(i => !state.ofpHidden[i.id]);
+  const doneVis = vis.filter(i => state.ofpDone[i.id]).length;
+  $('ofpListCount').textContent = `${doneVis}/${vis.length}`;
+  $('ofpDayBar').style.width = `${vis.length ? (doneVis / vis.length) * 100 : 0}%`;
+
+  const list = $('ofpList');
+  list.innerHTML = vis.length ? vis.map(it => {
+    const ch = !!state.ofpDone[it.id];
+    return `<div class="check-item ${ch ? 'done' : ''}">
+      <input type="checkbox" id="ofp_${it.id}" data-ofpid="${it.id}" ${ch ? 'checked' : ''}>
+      <label class="item-label" for="ofp_${it.id}">${esc(it.t)}</label>
+      <span class="item-meta mono">${esc(it.m)}</span>
+      <button class="btn-del-row" data-ofpdel="${it.id}" title="Убрать упражнение" aria-label="Убрать упражнение">x</button>
+    </div>`;
+  }).join('') : '<div class="small muted" style="padding:10px 4px">Список пуст</div>';
+
+  qsa('[data-ofpdel]', list).forEach(btn => btn.addEventListener('click', () => {
+    const id = btn.dataset.ofpdel;
+    const prevDone = !!state.ofpDone[id];
+    state.ofpHidden[id] = true;
+    delete state.ofpDone[id];
+    saveState(); renderOfp(); renderHomeStats(); playClick();
+    showUndo('Упражнение убрано', () => {
+      delete state.ofpHidden[id];
+      if (prevDone) state.ofpDone[id] = true;
+      saveState(); renderOfp(); renderHomeStats();
+    });
+  }));
+
+  qsa('[data-ofpid]', list).forEach(cb => cb.addEventListener('change', e => {
+    const id = e.target.dataset.ofpid;
+    state.ofpDone[id] = e.target.checked;
+    saveState();
+    renderOfp();
+    renderHomeStats();
+    if (e.target.checked) {
+      unlock('ofp_first');
+      markStreakActivity();
+      if (state.ofpAuto60) startRestTimer(60);
+      const allDay = info.items.every(i => state.ofpDone[i.id]);
+      if (allDay) { unlock('ofp_day_done'); burstConfetti(); }
+      const allWeek = Object.values(OFP_DATA).every(d => d.items.every(i => state.ofpDone[i.id]));
+      if (allWeek) unlock('ofp_week_done');
+    }
+    playClick();
+  }));
+}
+qsa('#ofpDayTabs button').forEach(b => b.addEventListener('click', () => {
+  state.ofpDay = b.dataset.day; saveState(); renderOfp(); playClick();
+}));
+$('btnOfpReset').addEventListener('click', () => {
+  const prevDone = Object.assign({}, state.ofpDone);
+  const prevHidden = Object.assign({}, state.ofpHidden);
+  state.ofpDone = {};
+  state.ofpHidden = {};
+  saveState(); renderOfp(); renderHomeStats(); playClick();
+  showUndo('Неделя ОФП сброшена', () => {
+    state.ofpDone = prevDone;
+    state.ofpHidden = prevHidden;
+    saveState(); renderOfp(); renderHomeStats();
+  });
+});
+
+/* ---------- SPB Packing ---------- */
+function renderSpb() {
+  const catSel = $('spbAddCat');
+  if (!catSel.options.length) {
+    catSel.innerHTML = state.spbItems.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');
+  }
+  $('spbHideDone').checked = !!state.spbHideDone;
+  $('spbNotes').value = state.spbNotes || '';
+
+  const all = state.spbItems.flatMap(c => c.items);
+  const done = all.filter(i => i.done).length;
+  $('spbProgressText').textContent = `${done} из ${all.length} отмечено`;
+  $('spbBar').style.width = `${all.length ? (done / all.length) * 100 : 0}%`;
+
+  const fBar = $('spbCatFilter');
+  fBar.innerHTML = `<button class="subtab ${state.spbCatFilter === 'all' ? 'active' : ''}" data-spbf="all">Все</button>` +
+    state.spbItems.map(c => `<button class="subtab ${state.spbCatFilter === c.id ? 'active' : ''}" data-spbf="${esc(c.id)}">${esc(c.name.split(' (')[0])}</button>`).join('');
+  qsa('[data-spbf]', fBar).forEach(b => b.addEventListener('click', () => {
+    state.spbCatFilter = b.dataset.spbf; saveState(); renderSpb(); playClick();
+  }));
+
+  const catsToShow = state.spbCatFilter === 'all' ? state.spbItems : state.spbItems.filter(c => c.id === state.spbCatFilter);
+  const wrap = $('spbCats');
+  wrap.innerHTML = catsToShow.map(c => {
+    const cDone = c.items.filter(i => i.done).length;
+    const vis = state.spbHideDone ? c.items.filter(i => !i.done) : c.items;
+    return `<div class="cat ${c.open ? '' : 'closed'}" data-catid="${esc(c.id)}">
+      <button class="cat-head" type="button" data-cattog="${esc(c.id)}">
+        <span>${esc(c.name)} <span class="muted small mono" style="font-weight:400">${cDone}/${c.items.length}</span></span>
+        <svg class="ic ic-sm chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="cat-body">
+        <div class="check-list">
+          ${vis.length ? vis.map(it => `<div class="check-item ${it.done ? 'done' : ''}">
+            <input type="checkbox" id="spb_${esc(it.id)}" data-spbid="${esc(it.id)}" data-spbc="${esc(c.id)}" ${it.done ? 'checked' : ''}>
+            <label class="item-label" for="spb_${esc(it.id)}">${esc(it.t)}</label>
+            <button class="btn-del-row" data-spbdel="${esc(it.id)}" data-spbc="${esc(c.id)}" title="Удалить" aria-label="Удалить">x</button>
+          </div>`).join('') : '<div class="small muted" style="padding:8px 4px">Всё отмечено</div>'}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  qsa('[data-cattog]', wrap).forEach(b => b.addEventListener('click', () => {
+    const c = state.spbItems.find(x => x.id === b.dataset.cattog);
+    if (c) { c.open = !c.open; saveState(); renderSpb(); }
+  }));
+  qsa('[data-spbid]', wrap).forEach(cb => cb.addEventListener('change', e => {
+    const c = state.spbItems.find(x => x.id === e.target.dataset.spbc);
+    const it = c && c.items.find(x => x.id === e.target.dataset.spbid);
+    if (!it) return;
+    it.done = e.target.checked;
+    saveState(); renderSpb(); renderHomeStats();
+    if (it.done) {
+      unlock('spb_first');
+      markStreakActivity();
+      const f = state.spbItems.flatMap(x => x.items);
+      const d = f.filter(x => x.done).length;
+      if (d >= Math.ceil(f.length / 2)) unlock('spb_half');
+      if (d === f.length && f.length > 0) { unlock('spb_full'); burstConfetti(); }
+    }
+    playClick();
+  }));
+  qsa('[data-spbdel]', wrap).forEach(btn => btn.addEventListener('click', () => {
+    const c = state.spbItems.find(x => x.id === btn.dataset.spbc);
+    if (!c) return;
+    const idx = c.items.findIndex(x => x.id === btn.dataset.spbdel);
+    if (idx < 0) return;
+    const removed = c.items[idx];
+    c.items.splice(idx, 1);
+    saveState(); renderSpb(); renderHomeStats(); playClick();
+    showUndo('Пункт удалён', () => {
+      c.items.splice(Math.min(idx, c.items.length), 0, removed);
+      saveState(); renderSpb(); renderHomeStats();
+    });
+  }));
+
+  // Pre-exit checklist
+  $('preExitList').innerHTML = PRE_EXIT_DEFAULT.map((t, i) => {
+    const ch = !!state.preExitDone[i];
+    return `<div class="check-item ${ch ? 'done' : ''}">
+      <input type="checkbox" id="pe_${i}" data-pe="${i}" ${ch ? 'checked' : ''}>
+      <label class="item-label" for="pe_${i}">${esc(t)}</label>
+    </div>`;
+  }).join('');
+  qsa('[data-pe]').forEach(cb => cb.addEventListener('change', e => {
+    state.preExitDone[e.target.dataset.pe] = e.target.checked;
+    saveState(); renderSpb(); playClick();
+  }));
+}
+$('spbHideDone').addEventListener('change', e => { state.spbHideDone = e.target.checked; saveState(); renderSpb(); });
+$('spbAddForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const text = $('spbAddText').value.trim();
+  if (!text) return;
+  const c = state.spbItems.find(x => x.id === $('spbAddCat').value) || state.spbItems[0];
+  c.items.push({ id: `u_${Date.now()}`, t: text, done: false });
+  c.open = true;
+  $('spbAddText').value = '';
+  saveState(); renderSpb(); renderHomeStats(); unlock('spb_custom'); playClick();
+});
+$('preExitToggle').addEventListener('click', () => $('preExitCat').classList.toggle('closed'));
+$('spbNotes').addEventListener('input', e => { state.spbNotes = e.target.value; saveState(); });
+
+/* ---------- Tools Tabs ---------- */
+let activeTool = state.activeTool || 'sound';
+function setTool(toolName, fromInit = false) {
+  activeTool = toolName;
+  state.activeTool = toolName;
+  if (!fromInit) saveState();
+  qsa('#toolTabs button').forEach(x => x.classList.toggle('active', x.dataset.tool === activeTool));
+  qsa('.tool-pane').forEach(p => p.classList.toggle('active', p.id === `tool-${activeTool}`));
+  if (activeTool === 'pad' && currentView === 'tools') startPadLoop();
+  else stopPadLoop();
+  if (!fromInit) playClick();
+}
+qsa('#toolTabs button').forEach(b => b.addEventListener('click', () => setTool(b.dataset.tool)));
+
+/* ---------- Sound Generator (Web Audio) ---------- */
+let sndCtx = null, sndGain = null, sndSrc = null, sndFilter = null, sndLfo = null, sndActive = '', sleepTimer = 0;
+function stopSound() {
+  if (sndSrc) { try { sndSrc.stop(); } catch (e) {} sndSrc.disconnect(); sndSrc = null; }
+  if (sndLfo) { try { sndLfo.stop(); } catch (e) {} sndLfo.disconnect(); sndLfo = null; }
+  if (sndFilter) { sndFilter.disconnect(); sndFilter = null; }
+  sndActive = '';
+  qsa('#sndButtons button').forEach(b => b.classList.remove('active'));
+  $('sndStatus').textContent = 'Остановлено';
+}
+function playSound(type) {
+  if (sndActive === type) { stopSound(); return; }
+  stopSound();
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) { $('sndStatus').textContent = 'Web Audio не поддерживается'; return; }
+  if (!sndCtx) {
+    sndCtx = new AC();
+    sndGain = sndCtx.createGain();
+    sndGain.connect(sndCtx.destination);
+  }
+  if (sndCtx.state === 'suspended') sndCtx.resume().catch(() => {});
+  const len = sndCtx.sampleRate * 3;
+  const buf = sndCtx.createBuffer(1, len, sndCtx.sampleRate);
+  const data = buf.getChannelData(0);
+  if (type === 'white' || type === 'rain') {
+    for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+  } else if (type === 'pink') {
+    let b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0;
+    for (let i = 0; i < len; i++) {
+      const w = Math.random() * 2 - 1;
+      b0 = 0.99886*b0 + w*0.0555179; b1 = 0.99332*b1 + w*0.0750759;
+      b2 = 0.96900*b2 + w*0.1538520; b3 = 0.86650*b3 + w*0.3104856;
+      b4 = 0.55000*b4 + w*0.5329522; b5 = -0.7616*b5 - w*0.0168980;
+      data[i] = (b0+b1+b2+b3+b4+b5+b6+w*0.5362) * 0.11;
+      b6 = w * 0.115926;
+    }
+  } else {
+    let last = 0;
+    for (let i = 0; i < len; i++) {
+      const w = Math.random() * 2 - 1;
+      last = (last + 0.02 * w) / 1.02;
+      data[i] = last * 3.2;
+    }
+  }
+  sndSrc = sndCtx.createBufferSource();
+  sndSrc.buffer = buf; sndSrc.loop = true;
+  sndFilter = sndCtx.createBiquadFilter();
+  if (type === 'rain') { sndFilter.type = 'bandpass'; sndFilter.frequency.value = 1100; sndFilter.Q.value = 0.55; }
+  else if (type === 'train') {
+    sndFilter.type = 'lowpass'; sndFilter.frequency.value = 260;
+    const mod = sndCtx.createGain();
+    mod.gain.value = 0.6;
+    sndLfo = sndCtx.createOscillator();
+    sndLfo.type = 'square'; sndLfo.frequency.value = 1.8;
+    const lfoG = sndCtx.createGain(); lfoG.gain.value = 0.25;
+    sndLfo.connect(lfoG); lfoG.connect(mod.gain); sndLfo.start();
+    sndSrc.connect(sndFilter); sndFilter.connect(mod); mod.connect(sndGain);
+  } else {
+    sndFilter.type = 'lowpass'; sndFilter.frequency.value = type === 'white' ? 4800 : 1200;
+  }
+  if (type !== 'train') { sndSrc.connect(sndFilter); sndFilter.connect(sndGain); }
+  const vol = Number($('sndVol').value) / 100;
+  sndGain.gain.value = vol * 0.35;
+  sndSrc.start();
+  sndActive = type;
+  qsa('#sndButtons button').forEach(b => b.classList.toggle('active', b.dataset.snd === type));
+  const names = { rain: 'Дождь', train: 'Поезд', brown: 'Коричневый шум', pink: 'Розовый шум', white: 'Белый шум' };
+  $('sndStatus').textContent = `Играет: ${names[type]}`;
+  unlock('snd_play');
+}
+qsa('#sndButtons button').forEach(b => b.addEventListener('click', () => playSound(b.dataset.snd)));
+$('sndMuteBtn').addEventListener('click', () => { stopSound(); if (sleepTimer) { clearTimeout(sleepTimer); sleepTimer = 0; } });
+$('sndVol').addEventListener('input', e => {
+  const v = Number(e.target.value);
+  $('sndVolVal').textContent = `${v}%`;
+  if (sndGain) sndGain.gain.value = (v / 100) * 0.35;
+});
+qsa('[data-sleep]').forEach(b => b.addEventListener('click', () => {
+  if (sleepTimer) { clearTimeout(sleepTimer); sleepTimer = 0; }
+  const min = Number(b.dataset.sleep);
+  if (!min) { toast('Таймер сна сброшен'); return; }
+  sleepTimer = setTimeout(() => { stopSound(); toast('Звук остановлен по таймеру'); sleepTimer = 0; }, min * 60000);
+  toast(`Таймер сна: ${min} мин`);
+}));
+
+/* ---------- 3D Print Calculator ---------- */
+const MAT_PRESETS = {
+  PLA:  { spool: 1300, watts: 90 },
+  PETG: { spool: 1500, watts: 105 },
+  TPU:  { spool: 2200, watts: 95 }
+};
+function calc3d() {
+  const w = Math.max(0, Number($('cWeight').value) || 0);
+  const sp = Math.max(0, Number($('cSpool').value) || 0);
+  const h = Math.max(0, Number($('cHours').value) || 0) + Math.max(0, Number($('cMins').value) || 0) / 60;
+  const watts = Math.max(0, Number($('cWatts').value) || 0);
+  const rate = Math.max(0, Number($('cRate').value) || 0);
+  const plastic = (w / 1000) * sp;
+  const elec = (watts / 1000) * h * rate;
+  $('cPlastic').textContent = `${plastic.toFixed(2)} руб.`;
+  $('cElec').textContent = `${elec.toFixed(2)} руб.`;
+  $('cTotal').textContent = `${(plastic + elec).toFixed(2)} руб.`;
+}
+['cWeight','cSpool','cHours','cMins','cWatts','cRate'].forEach(id => $(id).addEventListener('input', calc3d));
+qsa('[data-mat]').forEach(b => b.addEventListener('click', () => {
+  const p = MAT_PRESETS[b.dataset.mat];
+  $('cSpool').value = p.spool; $('cWatts').value = p.watts;
+  qsa('[data-mat]').forEach(x => x.classList.toggle('active', x === b));
+  calc3d(); unlock('calc_used'); playClick();
+}));
+
+/* ---------- Scratchpad ---------- */
+function checkNoteAuto() {
+  if (state.noteAuto24 && state.noteTs && Date.now() - state.noteTs > 86400000) {
+    state.noteText = ''; state.noteTs = 0; saveState();
+  }
+}
+function renderNote() {
+  checkNoteAuto();
+  $('noteText').value = state.noteText || '';
+  $('noteAuto24').checked = !!state.noteAuto24;
+  $('noteMeta').textContent = state.noteText ? `Символов: ${state.noteText.length}` : 'Пусто';
+}
+$('noteText').addEventListener('input', e => {
+  state.noteText = e.target.value; state.noteTs = Date.now(); saveState();
+  $('noteMeta').textContent = state.noteText ? `Символов: ${state.noteText.length}` : 'Пусто';
+});
+$('noteAuto24').addEventListener('change', e => { state.noteAuto24 = e.target.checked; saveState(); });
+$('noteClear').addEventListener('click', () => {
+  const prevTxt = state.noteText || '';
+  const prevTs = state.noteTs || 0;
+  if (!prevTxt) return;
+  state.noteText = ''; state.noteTs = 0; saveState(); renderNote(); playClick();
+  showUndo('Черновик очищен', () => {
+    state.noteText = prevTxt; state.noteTs = prevTs; saveState(); renderNote();
+  });
+});
+$('noteCopy').addEventListener('click', () => {
+  const txt = $('noteText').value;
+  if (!txt) return;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => toast('Скопировано')).catch(() => fallbackCopy(txt));
+  } else fallbackCopy(txt);
+});
+function fallbackCopy(txt) {
+  const ta = document.createElement('textarea');
+  ta.value = txt; document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); toast('Скопировано'); } catch (e) {}
+  ta.remove();
+}
+
+/* ---------- Gamepad Tester ---------- */
+let padRaf = 0;
+const PAD_NAMES = ['A/X','B/O','X/Sq','Y/Tr','L1','R1','L2','R2','Shr','Opt','L3','R3','Up','Dn','Lt','Rt','PS','Pad'];
+function drawStick(cv, x, y) {
+  const ctx = cv.getContext('2d');
+  const w = cv.width, h = cv.height, cx = w / 2, cy = h / 2, r = w * 0.42;
+  ctx.clearRect(0, 0, w, h);
+  ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--border-2').trim();
+  ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx - r, cy); ctx.lineTo(cx + r, cy); ctx.moveTo(cx, cy - r); ctx.lineTo(cx, cy + r); ctx.stroke();
+  ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
+  ctx.beginPath(); ctx.arc(cx + x * r * 0.85, cy + y * r * 0.85, 8, 0, Math.PI * 2); ctx.fill();
+}
+function initPadGrid() {
+  $('padBtns').innerHTML = PAD_NAMES.map((n, i) => `<div class="pad-btn" id="pbtn_${i}">${n}</div>`).join('');
+  drawStick($('padL'), 0, 0);
+  drawStick($('padR'), 0, 0);
+}
+function padTick() {
+  const pads = navigator.getGamepads ? navigator.getGamepads() : [];
+  const p = Array.from(pads).find(Boolean);
+  if (p) {
+    $('padStatus').textContent = p.id.slice(0, 32);
+    const lx = Math.abs(p.axes[0] || 0) < 0.04 ? 0 : p.axes[0];
+    const ly = Math.abs(p.axes[1] || 0) < 0.04 ? 0 : p.axes[1];
+    const rx = Math.abs(p.axes[2] || 0) < 0.04 ? 0 : p.axes[2];
+    const ry = Math.abs(p.axes[3] || 0) < 0.04 ? 0 : p.axes[3];
+    drawStick($('padL'), lx, ly); drawStick($('padR'), rx, ry);
+    $('padLVal').textContent = `L: ${lx.toFixed(2)}, ${ly.toFixed(2)}`;
+    $('padRVal').textContent = `R: ${rx.toFixed(2)}, ${ry.toFixed(2)}`;
+    const l2 = p.buttons[6] ? p.buttons[6].value : 0;
+    const r2 = p.buttons[7] ? p.buttons[7].value : 0;
+    $('padL2Val').textContent = `${Math.round(l2 * 100)}%`; $('padL2Bar').style.width = `${l2 * 100}%`;
+    $('padR2Val').textContent = `${Math.round(r2 * 100)}%`; $('padR2Bar').style.width = `${r2 * 100}%`;
+    for (let i = 0; i < PAD_NAMES.length; i++) {
+      const el = $(`pbtn_${i}`);
+      if (el) el.classList.toggle('on', !!(p.buttons[i] && p.buttons[i].pressed));
+    }
+  } else {
+    $('padStatus').textContent = 'Нажми кнопку на геймпаде';
+  }
+  padRaf = requestAnimationFrame(padTick);
+}
+function startPadLoop() { if (!padRaf) padRaf = requestAnimationFrame(padTick); }
+function stopPadLoop() { if (padRaf) { cancelAnimationFrame(padRaf); padRaf = 0; } }
+
+/* ---------- Grade Calculator ---------- */
+function parseGrades(raw) {
+  const matches = String(raw || '').match(/[2-5]/g);
+  return matches ? matches.map(Number) : [];
+}
+function neededCount(sum, n, targetAvg, addVal) {
+  if (sum / n >= targetAvg) return 0;
+  if (addVal <= targetAvg) return Infinity;
+  return Math.max(0, Math.ceil((targetAvg * n - sum) / (addVal - targetAvg) - 1e-9));
+}
+function renderGrades() {
+  const raw = state.grades || '';
+  if ($('grInput').value !== raw) $('grInput').value = raw;
+  const th = Math.min(0.95, Math.max(0.1, Number(state.gradeThresh) || 0.5));
+  qsa('#grThreshSeg button').forEach(b => b.classList.toggle('active', Math.abs(Number(b.dataset.grth) - th) < 0.001));
+  if (document.activeElement !== $('grCustomTh')) $('grCustomTh').value = th.toFixed(2);
+
+  const list = parseGrades(raw);
+  $('grCount').textContent = String(list.length);
+  if (!list.length) {
+    $('grAvg').textContent = '--';
+    $('grFinal').textContent = '--';
+    $('grAdvice').textContent = 'Введите или нажмите оценки выше.';
+    return;
+  }
+  const sum = list.reduce((a, b) => a + b, 0);
+  const avg = sum / list.length;
+  const whole = Math.floor(avg);
+  const frac = avg - whole;
+  const finalG = Math.min(5, Math.max(2, frac >= th - 1e-9 ? whole + 1 : whole));
+  $('grAvg').textContent = avg.toFixed(2);
+  $('grFinal').textContent = String(finalG);
+  unlock('grades_used');
+
+  const t4 = 3 + th;
+  const t5 = 4 + th;
+  const lines = [];
+  if (avg >= t5 - 1e-9) {
+    lines.push(`Уже хватает на 5 (порог ${t5.toFixed(2)}).`);
+  } else {
+    const need5for5 = neededCount(sum, list.length, t5, 5);
+    lines.push(`До 5 (${t5.toFixed(2)}): нужно ${need5for5} пятёрок подряд.`);
+  }
+  if (avg < t4 - 1e-9) {
+    const need4for4 = neededCount(sum, list.length, t4, 4);
+    const need5for4 = neededCount(sum, list.length, t4, 5);
+    lines.push(`До 4 (${t4.toFixed(2)}): нужно ${need4for4} четвёрок или ${need5for4} пятёрок подряд.`);
+  }
+  $('grAdvice').textContent = lines.join(' ');
+}
+$('grInput').addEventListener('input', e => {
+  state.grades = e.target.value;
+  saveState(); renderGrades();
+});
+qsa('[data-gradd]').forEach(b => b.addEventListener('click', () => {
+  const cur = parseGrades(state.grades);
+  cur.push(Number(b.dataset.gradd));
+  state.grades = cur.join(' ');
+  saveState(); renderGrades(); playClick();
+}));
+$('grUndo').addEventListener('click', () => {
+  const cur = parseGrades(state.grades);
+  if (!cur.length) return;
+  cur.pop();
+  state.grades = cur.join(' ');
+  saveState(); renderGrades(); playClick();
+});
+$('grClear').addEventListener('click', () => {
+  const prev = state.grades || '';
+  if (!prev) return;
+  state.grades = '';
+  saveState(); renderGrades(); playClick();
+  showUndo('Оценки очищены', () => { state.grades = prev; saveState(); renderGrades(); });
+});
+qsa('#grThreshSeg button').forEach(b => b.addEventListener('click', () => {
+  state.gradeThresh = Number(b.dataset.grth);
+  saveState(); renderGrades(); playClick();
+}));
+$('grCustomTh').addEventListener('input', e => {
+  const v = parseFloat(e.target.value);
+  if (isNaN(v) || v < 0.1 || v > 0.95) return;
+  state.gradeThresh = v;
+  saveState(); renderGrades();
+});
+
+/* ---------- Base Converter (DEC / BIN / OCT / HEX) ---------- */
+function parseBigIntBase(str, base) {
+  const s = str.trim().replace(/[\s_]/g, '').toUpperCase();
+  if (!s) return null;
+  const reMap = { 2: /^[01]+$/, 8: /^[0-7]+$/, 10: /^[0-9]+$/, 16: /^[0-9A-F]+$/ };
+  if (!reMap[base].test(s)) return false;
+  if (base === 10) return BigInt(s);
+  if (base === 2) return BigInt('0b' + s);
+  if (base === 8) return BigInt('0o' + s);
+  return BigInt('0x' + s);
+}
+function updateBases(sourceId, base) {
+  const val = parseBigIntBase($(sourceId).value, base);
+  if (val === null) {
+    ['bDec','bBin','bOct','bHex'].forEach(id => { if (id !== sourceId) $(id).value = ''; });
+    $('baseMsg').textContent = 'Введите число в любое поле для мгновенного перевода.';
+    return;
+  }
+  if (val === false) {
+    $('baseMsg').textContent = `Недопустимые символы для основания ${base}.`;
+    return;
+  }
+  if (sourceId !== 'bDec') $('bDec').value = val.toString(10);
+  if (sourceId !== 'bBin') $('bBin').value = val.toString(2);
+  if (sourceId !== 'bOct') $('bOct').value = val.toString(8);
+  if (sourceId !== 'bHex') $('bHex').value = val.toString(16).toUpperCase();
+  $('baseMsg').textContent = `Бит: ${val.toString(2).length}`;
+  unlock('base_used');
+}
+$('bDec').addEventListener('input', () => updateBases('bDec', 10));
+$('bBin').addEventListener('input', () => updateBases('bBin', 2));
+$('bOct').addEventListener('input', () => updateBases('bOct', 8));
+$('bHex').addEventListener('input', () => updateBases('bHex', 16));
+$('baseClear').addEventListener('click', () => {
+  ['bDec','bBin','bOct','bHex'].forEach(id => $(id).value = '');
+  $('baseMsg').textContent = 'Введите число в любое поле для мгновенного перевода.';
+  playClick();
+});
+qsa('[data-bcopy]').forEach(b => b.addEventListener('click', () => {
+  const txt = $(b.dataset.bcopy).value.trim();
+  if (!txt) return;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => toast('Скопировано')).catch(() => fallbackCopy(txt));
+  } else fallbackCopy(txt);
+}));
+
+/* ---------- Study Timer (Pomodoro) ---------- */
+let pWork = 25, pBreak = 5, pIsWork = true, pLeft = 25 * 60, pInt = 0;
+function renderPomo() {
+  $('pomoPhase').textContent = pIsWork ? 'Работа' : 'Отдых';
+  $('pomoDisplay').textContent = fmtSec(pLeft);
+  $('pomoToggle').textContent = pInt ? 'Пауза' : 'Старт';
+  $('pomoCycles').textContent = `Циклов: ${state.pomoCycles || 0}`;
+}
+function stopPomo() {
+  if (pInt) { clearInterval(pInt); pInt = 0; }
+  renderPomo();
+}
+qsa('[data-pomo]').forEach(b => b.addEventListener('click', () => {
+  const [wk, br] = b.dataset.pomo.split(',').map(Number);
+  pWork = wk; pBreak = br; pIsWork = true; pLeft = wk * 60;
+  stopPomo();
+  qsa('[data-pomo]').forEach(x => x.classList.toggle('active', x === b));
+  playClick();
+}));
+$('pomoToggle').addEventListener('click', () => {
+  if (pInt) { stopPomo(); playClick(); return; }
+  pInt = setInterval(() => {
+    pLeft -= 1;
+    if (pLeft <= 0) {
+      playBeep(700, 0.16, 0.06);
+      setTimeout(() => playBeep(920, 0.2, 0.06), 180);
+      if (pIsWork) {
+        state.pomoCycles = (state.pomoCycles || 0) + 1;
+        saveState();
+        unlock('pomo_done');
+        markStreakActivity();
+        toast('Сессия завершена', 'Время короткого отдыха');
+        pIsWork = false; pLeft = pBreak * 60;
+      } else {
+        toast('Отдых окончен', 'Можно возвращаться к учёбе');
+        pIsWork = true; pLeft = pWork * 60;
+      }
+    }
+    renderPomo();
+  }, 1000);
+  renderPomo(); playClick();
+});
+$('pomoReset').addEventListener('click', () => {
+  stopPomo(); pIsWork = true; pLeft = pWork * 60; renderPomo(); playClick();
+});
+
+/* ---------- Percent Calculator ---------- */
+let pctMode = 'of';
+function calcPct() {
+  const x = parseFloat($('pctX').value);
+  const y = parseFloat($('pctY').value);
+  if (isNaN(x) || isNaN(y)) { $('pctRes').textContent = '--'; $('pctSub').textContent = ''; return; }
+  if (pctMode === 'of') {
+    $('pctXLbl').textContent = 'X (%)'; $('pctYLbl').textContent = 'Y (число)';
+    const res = (x / 100) * y;
+    $('pctRes').textContent = Number(res.toFixed(4)).toString();
+    $('pctSub').textContent = `${x}% от ${y}`;
+  } else if (pctMode === 'ratio') {
+    $('pctXLbl').textContent = 'X (часть)'; $('pctYLbl').textContent = 'Y (целое)';
+    if (y === 0) { $('pctRes').textContent = '--'; $('pctSub').textContent = 'Деление на 0'; return; }
+    const res = (x / y) * 100;
+    $('pctRes').textContent = `${Number(res.toFixed(2))}%`;
+    $('pctSub').textContent = `${x} составляет ${Number(res.toFixed(2))}% от ${y}`;
+  } else {
+    $('pctXLbl').textContent = 'X (%)'; $('pctYLbl').textContent = 'Y (число)';
+    const plus = y * (1 + x / 100);
+    const minus = y * (1 - x / 100);
+    $('pctRes').textContent = `+${Number(plus.toFixed(2))} / ${Number(minus.toFixed(2))}`;
+    $('pctSub').textContent = `${y} + ${x}% = ${Number(plus.toFixed(2))}; ${y} - ${x}% = ${Number(minus.toFixed(2))}`;
+  }
+}
+qsa('#pctModes button').forEach(b => b.addEventListener('click', () => {
+  pctMode = b.dataset.pmode;
+  qsa('#pctModes button').forEach(x => x.classList.toggle('active', x === b));
+  calcPct(); playClick();
+}));
+$('pctX').addEventListener('input', calcPct);
+$('pctY').addEventListener('input', calcPct);
+
+/* ---------- Quadratic Equation Solver ---------- */
+function fmtNum(n) {
+  return Number.isInteger(n) ? String(n) : Number(n.toFixed(4)).toString();
+}
+function calcQuad() {
+  const a = parseFloat($('qA').value);
+  const b = parseFloat($('qB').value);
+  const c = parseFloat($('qC').value);
+  if (isNaN(a) || isNaN(b) || isNaN(c)) {
+    $('qD').textContent = '--'; $('qRoots').textContent = '--'; $('qSteps').textContent = ''; return;
+  }
+  if (a === 0) {
+    $('qD').textContent = 'линейное';
+    if (b === 0) {
+      $('qRoots').textContent = c === 0 ? 'бесконечно много' : 'нет корней';
+      $('qSteps').textContent = `0*x + (${c}) = 0`;
+    } else {
+      const x = -c / b;
+      $('qRoots').textContent = `x = ${fmtNum(x)}`;
+      $('qSteps').textContent = `${fmtNum(b)}*x = ${fmtNum(-c)} -> x = ${fmtNum(x)}`;
+    }
+    return;
+  }
+  const D = b * b - 4 * a * c;
+  $('qD').textContent = fmtNum(D);
+  if (D < 0) {
+    $('qRoots').textContent = 'нет вещественных корней';
+    $('qSteps').textContent = `D = (${fmtNum(b)})² - 4*(${fmtNum(a)})*(${fmtNum(c)}) = ${fmtNum(D)} < 0`;
+  } else if (Math.abs(D) < 1e-12) {
+    const x = -b / (2 * a);
+    $('qRoots').textContent = `x = ${fmtNum(x)}`;
+    $('qSteps').textContent = `D = 0
+x = -(${fmtNum(b)}) / (2*${fmtNum(a)}) = ${fmtNum(x)}`;
+  } else {
+    const sd = Math.sqrt(D);
+    const x1 = (-b + sd) / (2 * a);
+    const x2 = (-b - sd) / (2 * a);
+    $('qRoots').textContent = `x1 = ${fmtNum(x1)}, x2 = ${fmtNum(x2)}`;
+    unlock('quad_used');
+    $('qSteps').textContent = `D = (${fmtNum(b)})² - 4*(${fmtNum(a)})*(${fmtNum(c)}) = ${fmtNum(D)}
+sqrt(D) = ${fmtNum(sd)}
+x1 = (${fmtNum(-b)} + ${fmtNum(sd)}) / ${fmtNum(2 * a)} = ${fmtNum(x1)}
+x2 = (${fmtNum(-b)} - ${fmtNum(sd)}) / ${fmtNum(2 * a)} = ${fmtNum(x2)}`;
+  }
+}
+['qA','qB','qC'].forEach(id => $(id).addEventListener('input', calcQuad));
+
+/* ---------- Formula accordion ---------- */
+qsa('[data-ftog]').forEach(b => b.addEventListener('click', () => {
+  b.parentElement.classList.toggle('closed');
+  playClick();
+}));
+
+/* ---------- Circuit Puzzle (Схема) ---------- */
+// Bitmask: 1=N, 2=E, 4=S, 8=W
+const DIR = [{ dr: -1, dc: 0, b: 1, opp: 4 }, { dr: 0, dc: 1, b: 2, opp: 8 }, { dr: 1, dc: 0, b: 4, opp: 1 }, { dr: 0, dc: -1, b: 8, opp: 2 }];
+function rotMask(m, steps) {
+  let r = m;
+  for (let i = 0; i < (steps & 3); i++) {
+    r = ((r << 1) & 15) | (r >> 3);
+  }
+  return r;
+}
+let cirN = state.circuitSize === 5 ? 5 : 4;
+let cirCells = [], cirMoves = 0, cirWon = false, cirTargets = 0;
+
+function cirBuildTree(n) {
+  const masks = Array.from({ length: n * n }, () => 0);
+  const vis = Array.from({ length: n * n }, () => false);
+  const stack = [0];
+  vis[0] = true;
+  while (stack.length) {
+    const cur = stack[stack.length - 1];
+    const r = Math.floor(cur / n), c = cur % n;
+    const nbrs = [];
+    for (const d of DIR) {
+      const nr = r + d.dr, nc = c + d.dc;
+      if (nr >= 0 && nr < n && nc >= 0 && nc < n && !vis[nr * n + nc]) {
+        nbrs.push({ idx: nr * n + nc, b: d.b, opp: d.opp });
+      }
+    }
+    if (!nbrs.length) { stack.pop(); continue; }
+    const pick = nbrs[(Math.random() * nbrs.length) | 0];
+    masks[cur] |= pick.b;
+    masks[pick.idx] |= pick.opp;
+    vis[pick.idx] = true;
+    stack.push(pick.idx);
+  }
+  return masks;
+}
+function cirCountBits(m) { return (m & 1) + ((m >> 1) & 1) + ((m >> 2) & 1) + ((m >> 3) & 1); }
+
+function cirNewLevel() {
+  cirN = state.circuitSize === 5 ? 5 : 4;
+  qsa('#cirSizeSeg button').forEach(b => b.classList.toggle('active', Number(b.dataset.csize) === cirN));
+  const masks = cirBuildTree(cirN);
+  cirCells = masks.map((base, idx) => {
+    const deg = cirCountBits(base);
+    const isSrc = idx === 0;
+    const isTgt = !isSrc && deg === 1;
+    const rot = Math.floor(Math.random() * 4);
+    return { base, rot, visualDeg: rot * 90, isSrc, isTgt, lit: false };
+  });
+  if (cirCheckSolved()) {
+    cirCells[0].rot = (cirCells[0].rot + 1) & 3;
+    cirCells[0].visualDeg = cirCells[0].rot * 90;
+  }
+  cirTargets = cirCells.filter(c => c.isTgt).length;
+  cirMoves = 0; cirWon = false;
+  cirTrace();
+  cirRender(true);
+}
+function cirTrace() {
+  cirCells.forEach(c => c.lit = false);
+  const q = [0];
+  cirCells[0].lit = true;
+  while (q.length) {
+    const cur = q.shift();
+    const r = Math.floor(cur / cirN), c = cur % cirN;
+    const m = rotMask(cirCells[cur].base, cirCells[cur].rot);
+    for (const d of DIR) {
+      if (!(m & d.b)) continue;
+      const nr = r + d.dr, nc = c + d.dc;
+      if (nr < 0 || nr >= cirN || nc < 0 || nc >= cirN) continue;
+      const nIdx = nr * cirN + nc;
+      if (cirCells[nIdx].lit) continue;
+      const nm = rotMask(cirCells[nIdx].base, cirCells[nIdx].rot);
+      if (nm & d.opp) {
+        cirCells[nIdx].lit = true;
+        q.push(nIdx);
+      }
+    }
+  }
+}
+function cirCheckSolved() {
+  cirTrace();
+  return cirCells.every(c => !c.isTgt || c.lit);
+}
+function cirSvg(cell) {
+  const m = cell.base;
+  const col = cell.lit ? 'var(--accent)' : 'var(--border-2)';
+  let lines = '';
+  if (m & 1) lines += `<line x1="25" y1="25" x2="25" y2="0" stroke="${col}" stroke-width="5" stroke-linecap="square"/>`;
+  if (m & 2) lines += `<line x1="25" y1="25" x2="50" y2="25" stroke="${col}" stroke-width="5" stroke-linecap="square"/>`;
+  if (m & 4) lines += `<line x1="25" y1="25" x2="25" y2="50" stroke="${col}" stroke-width="5" stroke-linecap="square"/>`;
+  if (m & 8) lines += `<line x1="25" y1="25" x2="0" y2="25" stroke="${col}" stroke-width="5" stroke-linecap="square"/>`;
+  let center = `<circle cx="25" cy="25" r="4" fill="${col}"/>`;
+  if (cell.isSrc) center = `<rect x="17" y="17" width="16" height="16" rx="3" fill="var(--accent)"/>`;
+  else if (cell.isTgt) center = `<circle cx="25" cy="25" r="8" fill="${cell.lit ? 'var(--ok)' : 'var(--card)'}" stroke="${cell.lit ? 'var(--ok)' : 'var(--muted)'}" stroke-width="2.5"/>`;
+  return `<svg viewBox="0 0 50 50" style="transform:rotate(${cell.visualDeg}deg)">${lines}${center}</svg>`;
+}
+function cirRender(rebuild = false) {
+  const grid = $('cirGrid');
+  grid.style.gridTemplateColumns = `repeat(${cirN}, 1fr)`;
+  const litT = cirCells.filter(c => c.isTgt && c.lit).length;
+  $('cirMeta').textContent = `Уровень ${(state.circuitSolved || 0) + 1} · Ходы: ${cirMoves}`;
+  $('cirRecord').textContent = `Рекорд: ${state.circuitBest || 0}`;
+  $('cirStatus').textContent = cirWon ? 'Контур замкнут!' : `Узлов запитано: ${litT}/${cirTargets}`;
+
+  if (rebuild || grid.children.length !== cirCells.length) {
+    grid.innerHTML = cirCells.map((c, i) => `<button class="cir-cell ${c.lit ? 'lit' : ''} ${c.isSrc ? 'src' : ''} ${c.isTgt ? 'tgt' : ''}" data-cir="${i}" aria-label="Плитка ${i + 1}">${cirSvg(c)}</button>`).join('');
+    qsa('[data-cir]', grid).forEach(btn => btn.addEventListener('click', () => {
+      if (cirWon) return;
+      const idx = Number(btn.dataset.cir);
+      const cell = cirCells[idx];
+      cell.rot = (cell.rot + 1) & 3;
+      cell.visualDeg += 90;
+      cirMoves++;
+      playClick();
+      const solved = cirCheckSolved();
+      cirRender(false);
+      if (solved) {
+        cirWon = true;
+        state.circuitSolved = (state.circuitSolved || 0) + 1;
+        if (state.circuitSolved > (state.circuitBest || 0)) state.circuitBest = state.circuitSolved;
+        saveState();
+        markStreakActivity();
+        unlock('circuit_first');
+        if (state.circuitSolved >= 5) unlock('circuit_5');
+        if (cirN === 5) unlock('circuit_5x5');
+        playBeep(523, 0.14, 0.05);
+        setTimeout(() => playBeep(659, 0.16, 0.05), 80);
+        setTimeout(() => playBeep(784, 0.24, 0.05), 160);
+        cirRender(false);
+        toast('Схема собрана', `Ходов: ${cirMoves}. Нажми «Новая» для следующего уровня.`);
+      }
+    }));
+  } else {
+    for (let i = 0; i < cirCells.length; i++) {
+      const btn = grid.children[i];
+      const cell = cirCells[i];
+      btn.classList.toggle('lit', cell.lit);
+      btn.innerHTML = cirSvg(cell);
+    }
+  }
+}
+$('cirNew').addEventListener('click', () => { cirNewLevel(); playClick(); });
+qsa('#cirSizeSeg button').forEach(b => b.addEventListener('click', () => {
+  state.circuitSize = Number(b.dataset.csize);
+  saveState(); cirNewLevel(); playClick();
+}));
+
+/* ---------- Logic Trainer ---------- */
+let lCur = null, lOk = 0, lAll = 0, lStreak = 0;
+function genLogic() {
+  const A = Math.random() < 0.5 ? 0 : 1;
+  const B = Math.random() < 0.5 ? 0 : 1;
+  const op = ['AND', 'OR'][(Math.random() * 2) | 0];
+  const nA = Math.random() < 0.5, nB = Math.random() < 0.5, nAll = Math.random() < 0.35;
+  const vA = nA ? (1 - A) : A;
+  const vB = nB ? (1 - B) : B;
+  const inner = op === 'AND' ? (vA & vB) : (vA | vB);
+  const ans = nAll ? (1 - inner) : inner;
+  const sA = nA ? 'NOT A' : 'A';
+  const sB = nB ? 'NOT B' : 'B';
+  const expr = nAll ? `NOT (${sA} ${op} ${sB})` : `${sA} ${op} ${sB}`;
+  const expl = `${sA}=${vA}, ${sB}=${vB} -> ${vA} ${op} ${vB} = ${inner}` + (nAll ? ` -> NOT ${inner} = ${ans}` : '');
+  lCur = { ans, expl };
+  $('logicVars').textContent = `A = ${A}, B = ${B}`;
+  $('logicExpr').textContent = expr;
+  $('logicFeedback').textContent = '';
+}
+function answerLogic(val) {
+  if (!lCur) return;
+  lAll++;
+  markStreakActivity();
+  if (val === lCur.ans) {
+    lOk++; lStreak++;
+    $('logicFeedback').innerHTML = `<span style="color:var(--ok)">Верно.</span> ${esc(lCur.expl)}`;
+    if (lStreak >= 5) unlock('logic_streak5');
+  } else {
+    lStreak = 0;
+    $('logicFeedback').innerHTML = `<span style="color:var(--danger)">Неверно (ответ ${lCur.ans}).</span> ${esc(lCur.expl)}`;
+  }
+  $('logicScore').textContent = `Счёт: ${lOk} / ${lAll} (серия ${lStreak})`;
+  playClick();
+}
+$('logicAns0').addEventListener('click', () => answerLogic(0));
+$('logicAns1').addEventListener('click', () => answerLogic(1));
+$('logicNext').addEventListener('click', genLogic);
+
+/* ---------- Breathing ---------- */
+let bMode = '4444', bTimer = 0, bRunning = false, bPhaseIdx = 0, bSecLeft = 0, bCycles = 0;
+const B_PHASES = {
+  '4444': [
+    { name: 'Вдох', cls: 'inhale', s: 4 },
+    { name: 'Пауза', cls: 'hold', s: 4 },
+    { name: 'Выдох', cls: 'exhale', s: 4 },
+    { name: 'Пауза', cls: '', s: 4 }
+  ],
+  '478': [
+    { name: 'Вдох', cls: 'inhale', s: 4 },
+    { name: 'Пауза', cls: 'hold', s: 7 },
+    { name: 'Выдох', cls: 'exhale', s: 8 }
+  ]
+};
+function stopBreath() {
+  if (bTimer) { clearInterval(bTimer); bTimer = 0; }
+  bRunning = false;
+  $('breathToggle').textContent = 'Старт';
+  $('breathPhase').textContent = 'Готово';
+  $('breathSec').textContent = '--';
+  $('breathRing').className = 'breath-ring';
+}
+function applyBreathStep() {
+  const p = B_PHASES[bMode][bPhaseIdx];
+  $('breathPhase').textContent = p.name;
+  $('breathSec').textContent = p.s;
+  $('breathRing').className = `breath-ring ${p.cls}`;
+  bSecLeft = p.s;
+}
+$('breathToggle').addEventListener('click', () => {
+  if (bRunning) { stopBreath(); return; }
+  bRunning = true; bPhaseIdx = 0;
+  $('breathToggle').textContent = 'Стоп';
+  applyBreathStep();
+  bTimer = setInterval(() => {
+    bSecLeft--;
+    if (bSecLeft <= 0) {
+      bPhaseIdx = (bPhaseIdx + 1) % B_PHASES[bMode].length;
+      if (bPhaseIdx === 0) {
+        bCycles++;
+        $('breathCycles').textContent = `Циклов: ${bCycles}`;
+        unlock('breath_cycle');
+      }
+      applyBreathStep();
+    } else {
+      $('breathSec').textContent = bSecLeft;
+    }
+  }, 1000);
+});
+qsa('#breathModes button').forEach(b => b.addEventListener('click', () => {
+  bMode = b.dataset.bmode;
+  qsa('#breathModes button').forEach(x => x.classList.toggle('active', x === b));
+  if (bRunning) stopBreath();
+  playClick();
+}));
+
+/* ---------- Reference ---------- */
+function renderRef(q = '') {
+  const s = q.trim().toLowerCase();
+  const list = REF_ITEMS.filter(it => !s || (it.t + ' ' + it.tags + ' ' + it.body).toLowerCase().includes(s));
+  $('refList').innerHTML = list.length
+    ? list.map(it => `<div class="ref-item"><h4>${esc(it.t)}</h4>${it.body}</div>`).join('')
+    : '<div class="small muted">Ничего не найдено</div>';
+}
+$('refSearch').addEventListener('input', e => {
+  state.refQuery = e.target.value; saveState(); renderRef(e.target.value);
+});
+
+/* ---------- Backup & PWA files ---------- */
+function dlFile(name, content, type = 'text/plain') {
+  const blob = new Blob([content], { type });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 200);
+}
+$('btnExportJson').addEventListener('click', () => {
+  dlFile('personal-hub-backup.json', JSON.stringify(state, null, 2), 'application/json');
+  toast('Бэкап экспортирован');
+});
+$('btnImportJson').addEventListener('click', () => $('importJsonFile').click());
+$('importJsonFile').addEventListener('change', e => {
+  const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const p = JSON.parse(String(r.result));
+      if (typeof p !== 'object' || !p) throw new Error();
+      state = Object.assign(createDefaultState(), p);
+      saveState(); applyTheme(); renderCountdown(); renderOfp(); renderSpb(); renderNote(); renderGrades(); renderRef(state.refQuery || ''); $('refSearch').value = state.refQuery || ''; renderHomeStats();
+      toast('Бэкап загружен');
+    } catch (err) { toast('Ошибка чтения JSON'); }
+  };
+  r.readAsText(f); e.target.value = '';
+});
+$('btnDlManifest').addEventListener('click', () => {
+  const manifest = {
+    name: 'Личный хаб',
+    short_name: 'Хаб',
+    start_url: './index.html',
+    display: 'standalone',
+    background_color: '#111317',
+    theme_color: '#111317',
+    lang: 'ru',
+    icons: [{ src: 'icon.png', sizes: '192x192', type: 'image/png' }, { src: 'icon.png', sizes: '512x512', type: 'image/png' }]
+  };
+  dlFile('manifest.json', JSON.stringify(manifest, null, 2), 'application/json');
+  toast('manifest.json скачан');
+});
+$('btnDlIcon').addEventListener('click', () => {
+  const cv = document.createElement('canvas'); cv.width = 512; cv.height = 512;
+  const c = cv.getContext('2d');
+  c.fillStyle = '#111317'; c.fillRect(0, 0, 512, 512);
+  c.strokeStyle = '#3b82f6'; c.lineWidth = 22;
+  c.strokeRect(86, 86, 340, 340);
+  c.fillStyle = '#eceff4'; c.font = 'bold 180px -apple-system, Arial, sans-serif';
+  c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('ЛХ', 256, 268);
+  cv.toBlob(blob => {
+    if (!blob) return;
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'icon.png';
+    document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 200);
+    toast('icon.png скачан');
+  }, 'image/png');
+});
+$('btnDlSw').addEventListener('click', () => {
+  const sw = `const CACHE = 'personal-hub-v11';
+const ASSETS = ['./', './index.html', './manifest.json', './icon.png'];
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+});
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+});
+self.addEventListener('fetch', e => {
+  if (e.request.method !== 'GET') return;
+  e.respondWith(caches.match(e.request).then(r => r || fetch(e.request).then(res => {
+    const url = new URL(e.request.url);
+    if (url.origin === location.origin) {
+      const cp = res.clone();
+      caches.open(CACHE).then(c => c.put(e.request, cp));
+    }
+    return res;
+  }).catch(() => caches.match('./index.html'))));
+});`;
+  dlFile('sw.js', sw, 'application/javascript');
+  toast('sw.js скачан');
+});
+
+/* ---------- ZERO-LAG 3D SANDBOX ---------- */
+const s3d = (() => {
+  const cv = $('s3dCanvas');
+  const ctx = cv.getContext('2d', { alpha: false });
+  const HALF = 7; // 14x14 terrain
+  let active = false, raf = 0, w = 1, h = 1, dpr = 1;
+  let yaw = 0.65, pitch = 0.62, dist = 23;
+  let tool = 'select', shape = 'box', paintColor = PALETTE[4];
+  let light = 'day', ground = 'grass', weather = 'auto';
+  let objs = [], selectedId = -1, nextId = 1;
+  let undoStack = [], redoStack = [];
+  let parts = [];
+  let drag = null;
+  const pointers = new Map();
+  let pinchDist = 0;
+
+  const LIGHTS = {
+    day:    { bgDark: '#1a2029', bgLight: '#dde6f0', sun: [0.55, 0.82, 0.35], amb: 0.52, diff: 0.52 },
+    sunset: { bgDark: '#231b1f', bgLight: '#ebd8cc', sun: [0.85, 0.38, 0.35], amb: 0.44, diff: 0.62 },
+    night:  { bgDark: '#0c0f15', bgLight: '#1c2230', sun: [0.40, 0.72, -0.55], amb: 0.34, diff: 0.44 }
+  };
+  const GROUNDS = {
+    grass: { top: '#5a8f4d', side1: '#6e523a', side2: '#4d3a2a', grid: 'rgba(255,255,255,.10)' },
+    dirt:  { top: '#8c694a', side1: '#6b4e37', side2: '#4d3827', grid: 'rgba(255,255,255,.09)' },
+    snow:  { top: '#d6dde6', side1: '#7e8a98', side2: '#5a6470', grid: 'rgba(0,0,0,.09)' }
+  };
+
+  function snapHistory() {
+    undoStack.push(JSON.stringify(objs));
+    if (undoStack.length > 35) undoStack.shift();
+    redoStack = [];
+  }
+  function updateCount() {
+    $('s3dCount').textContent = `${objs.length}/${MAX_3D}`;
+    if (objs.length >= 15) unlock('s3d_build');
+  }
+  function makeObj(type, x, y, z, color, scale = 1, rot = 0) {
+    return { id: nextId++, type, x, y, z, color, scale, rot };
+  }
+  function loadPreset(name) {
+    snapHistory();
+    objs = []; selectedId = -1;
+    if (name === 'island') {
+      objs.push(makeObj('house', 0, 0, 0, '#c8c4bc', 1.1, 0));
+      objs.push(makeObj('tree', -3.5, 0, -2.5, '#4c8444', 1.0, 0));
+      objs.push(makeObj('tree', -4.5, 0, 1.5, '#3e7039', 0.9, 0));
+      objs.push(makeObj('tree', 3.5, 0, -3.2, '#4c8444', 1.15, 0));
+      objs.push(makeObj('rock', 3.2, 0, 2.5, '#7c858e', 0.9, 0.4));
+      objs.push(makeObj('lamp', -1.8, 0, 2.0, '#d8b740', 1.0, 0));
+    } else if (name === 'city') {
+      const cols = ['#5f6f82','#7a8694','#546070','#a89b8e','#667a8a'];
+      for (let i = -2; i <= 2; i++) {
+        for (let j = -2; j <= 2; j++) {
+          if (i === 0 || j === 0) continue;
+          const sc = 0.8 + ((Math.abs(i * 3 + j * 5) % 4) * 0.25);
+          objs.push(makeObj(Math.abs(i + j) % 2 === 0 ? 'tall' : 'house', i * 2.2, 0, j * 2.2, cols[(Math.abs(i + j * 2)) % cols.length], sc, 0));
+        }
+      }
+      objs.push(makeObj('lamp', 0, 0, -3.2, '#d8b740', 1, 0));
+      objs.push(makeObj('lamp', 0, 0, 3.2, '#d8b740', 1, 0));
+    } else if (name === 'base') {
+      objs.push(makeObj('house', -2.5, 0, -2.5, '#6e7782', 1.2, 0));
+      objs.push(makeObj('tall', 3.5, 0, -3.5, '#59636e', 1.3, 0));
+      objs.push(makeObj('slab', 0, 0, 2.5, '#7c858e', 1.4, 0));
+      objs.push(makeObj('box', 2.8, 0, 1.5, '#d9534f', 0.9, 0));
+      objs.push(makeObj('box', 4.0, 0, 1.5, '#d9534f', 0.9, 0));
+      objs.push(makeObj('lamp', -4.2, 0, 3.2, '#d8b740', 1, 0));
+      objs.push(makeObj('lamp', 4.2, 0, 3.2, '#d8b740', 1, 0));
+    } else if (name === 'many') {
+      for (let i = 0; i < 110; i++) {
+        const x = ((i % 11) - 5) * 1.15;
+        const z = (Math.floor(i / 11) - 4.5) * 1.2;
+        const t = i % 5 === 0 ? 'tree' : (i % 7 === 0 ? 'rock' : 'box');
+        objs.push(makeObj(t, x, 0, z, PALETTE[i % PALETTE.length], 0.65 + (i % 3) * 0.14, (i % 4) * 0.78));
+      }
+    }
+    updateCount(); syncEditor();
+  }
+
+  function resize() {
+    const rect = cv.parentElement.getBoundingClientRect();
+    const rw = Number.isFinite(rect.width) ? rect.width : 300;
+    const rh = Number.isFinite(rect.height) ? rect.height : 300;
+    w = Math.max(100, Math.floor(rw));
+    h = Math.max(100, Math.floor(rh));
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.floor(w * dpr);
+    cv.height = Math.floor(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  // Exact right-handed math: +Y UP, +z2 into screen away from camera
+  function makeCam() {
+    const cy = Math.cos(yaw), sy = Math.sin(yaw);
+    const cp = Math.cos(pitch), sp = Math.sin(pitch);
+    const fov = Math.min(w, h) * 0.95;
+    const cx = w * 0.5, cyS = h * 0.54;
+    return {
+      cy, sy, cp, sp, fov, cx, cyS,
+      proj(wx, wy, wz) {
+        const x1 = wx * cy - wz * sy;
+        const z1 = wx * sy + wz * cy;
+        const y2 = wy * cp + z1 * sp;
+        const z2 = z1 * cp - wy * sp + dist;
+        if (z2 < 0.3) return null;
+        const s = fov / z2;
+        return { x: cx + x1 * s, y: cyS - y2 * s, z: z2 };
+      },
+      pickGround(sx, syScreen) {
+        const rx = (sx - cx) / fov;
+        const ry = (cyS - syScreen) / fov;
+        const wy0 = dist * sp;
+        const z10 = -dist * cp;
+        const dwy = ry * cp - sp;
+        const dz1 = ry * sp + cp;
+        if (Math.abs(dwy) < 1e-4) return null;
+        const t = -wy0 / dwy;
+        if (t <= 0) return null;
+        const hx1 = rx * t;
+        const hz1 = z10 + dz1 * t;
+        return {
+          x: hx1 * cy + hz1 * sy,
+          z: -hx1 * sy + hz1 * cy
+        };
+      }
+    };
+  }
+
+  function hexToRgb(hex) {
+    const h = hex.replace('#', '');
+    const n = parseInt(h.length === 3 ? h.split('').map(c => c + c).join('') : h, 16) || 0;
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  function shade(hex, nx, ny, nz, lCfg) {
+    const [r, g, b] = hexToRgb(hex);
+    const sx = lCfg.sun[0], sy = lCfg.sun[1], sz = lCfg.sun[2];
+    const dot = Math.max(0, nx * sx + ny * sy + nz * sz);
+    const k = Math.min(1.18, lCfg.amb + dot * lCfg.diff);
+    return `rgb(${(r * k) | 0},${(g * k) | 0},${(b * k) | 0})`;
+  }
+
+  function pushBox(faces, cam, lCfg, ox, oy, oz, sx, sy, sz, rot, color, isSel) {
+    const cr = Math.cos(rot), sr = Math.sin(rot);
+    const hx = sx * 0.5, hz = sz * 0.5;
+    const raw = [
+      [-hx, 0, -hz], [hx, 0, -hz], [hx, 0, hz], [-hx, 0, hz],
+      [-hx, sy, -hz], [hx, sy, -hz], [hx, sy, hz], [-hx, sy, hz]
+    ];
+    const pts = new Array(8);
+    for (let i = 0; i < 8; i++) {
+      const lx = raw[i][0], ly = raw[i][1], lz = raw[i][2];
+      const wx = ox + lx * cr - lz * sr;
+      const wz = oz + lx * sr + lz * cr;
+      const p = cam.proj(wx, oy + ly, wz);
+      if (!p) return;
+      pts[i] = p;
+    }
+    const quads = [
+      [4, 5, 6, 7, 0, 1, 0],
+      [0, 1, 5, 4, -sr, 0, -cr],
+      [2, 3, 7, 6, sr, 0, cr],
+      [1, 2, 6, 5, cr, 0, -sr],
+      [3, 0, 4, 7, -cr, 0, sr]
+    ];
+    for (const q of quads) {
+      const p0 = pts[q[0]], p1 = pts[q[1]], p2 = pts[q[2]], p3 = pts[q[3]];
+      const z = (p0.z + p1.z + p2.z + p3.z) * 0.25;
+      faces.push({
+        z, pts: [p0, p1, p2, p3],
+        fill: shade(color, q[4], q[5], q[6], lCfg),
+        stroke: isSel ? '#ffffff' : 'rgba(0,0,0,0.22)',
+        lw: isSel ? 1.6 : 0.7
+      });
+    }
+  }
+
+  function pushPyramid(faces, cam, lCfg, ox, oy, oz, r, py, rot, color, isSel) {
+    const cr = Math.cos(rot), sr = Math.sin(rot);
+    const base = [[-r, 0, -r], [r, 0, -r], [r, 0, r], [-r, 0, r]];
+    const pts = base.map(([lx, ly, lz]) => cam.proj(ox + lx * cr - lz * sr, oy + ly, oz + lx * sr + lz * cr));
+    const apex = cam.proj(ox, oy + py, oz);
+    if (!apex || pts.some(p => !p)) return;
+    const tris = [
+      [0, 1, 0, 0.5, -1], [1, 2, 1, 0.5, 0], [2, 3, 0, 0.5, 1], [3, 0, -1, 0.5, 0]
+    ];
+    for (const t of tris) {
+      const p0 = pts[t[0]], p1 = pts[t[1]];
+      const nx = (t[2] * cr - t[4] * sr) * 0.7, nz = (t[2] * sr + t[4] * cr) * 0.7;
+      faces.push({
+        z: (p0.z + p1.z + apex.z) / 3,
+        pts: [p0, p1, apex],
+        fill: shade(color, nx, 0.7, nz, lCfg),
+        stroke: isSel ? '#ffffff' : 'rgba(0,0,0,0.20)',
+        lw: isSel ? 1.5 : 0.6
+      });
+    }
+  }
+
+  function pushObject(faces, cam, lCfg, o) {
+    const s = o.scale;
+    const sel = o.id === selectedId;
+    if (o.type === 'box') {
+      pushBox(faces, cam, lCfg, o.x, o.y, o.z, s, s, s, o.rot, o.color, sel);
+    } else if (o.type === 'tall') {
+      pushBox(faces, cam, lCfg, o.x, o.y, o.z, s * 0.9, s * 2.4, s * 0.9, o.rot, o.color, sel);
+    } else if (o.type === 'slab') {
+      pushBox(faces, cam, lCfg, o.x, o.y, o.z, s * 1.4, s * 0.35, s * 1.4, o.rot, o.color, sel);
+    } else if (o.type === 'house') {
+      pushBox(faces, cam, lCfg, o.x, o.y, o.z, s * 1.35, s * 1.0, s * 1.15, o.rot, o.color, sel);
+      pushPyramid(faces, cam, lCfg, o.x, o.y + s * 1.0, o.z, s * 0.78, s * 0.78, o.rot, '#a44a3f', sel);
+    } else if (o.type === 'tree') {
+      pushBox(faces, cam, lCfg, o.x, o.y, o.z, s * 0.28, s * 0.85, s * 0.28, o.rot, '#6b4c35', sel);
+      pushPyramid(faces, cam, lCfg, o.x, o.y + s * 0.75, o.z, s * 0.68, s * 1.25, o.rot, o.color, sel);
+    } else if (o.type === 'rock') {
+      pushBox(faces, cam, lCfg, o.x, o.y, o.z, s * 0.95, s * 0.55, s * 0.8, o.rot, o.color, sel);
+    } else if (o.type === 'lamp') {
+      pushBox(faces, cam, lCfg, o.x, o.y, o.z, s * 0.14, s * 1.5, s * 0.14, o.rot, '#4d5560', sel);
+      pushBox(faces, cam, lCfg, o.x, o.y + s * 1.5, o.z, s * 0.32, s * 0.28, s * 0.32, o.rot, o.color, sel);
+    }
+  }
+
+  function activeWeatherKind() {
+    if (weather !== 'auto') return weather;
+    const wc = state.weatherCache[state.weatherCity];
+    if (!wc) return 'clear';
+    if (wc.code >= 71 && wc.code <= 86) return 'snow';
+    if (wc.code >= 51 && wc.code <= 67) return 'rain';
+    return 'clear';
+  }
+  function updateParticles() {
+    const kind = activeWeatherKind();
+    if (kind === 'clear') { parts = []; return; }
+    if (parts.length !== 35) {
+      parts = Array.from({ length: 35 }, () => ({
+        x: Math.random() * w, y: Math.random() * h,
+        sp: kind === 'rain' ? 7 + Math.random() * 4 : 1.1 + Math.random() * 1.3
+      }));
+    }
+    ctx.strokeStyle = 'rgba(180,210,255,0.45)';
+    ctx.fillStyle = 'rgba(240,245,255,0.72)';
+    ctx.lineWidth = 1;
+    for (const p of parts) {
+      p.y += p.sp;
+      if (kind === 'snow') p.x += Math.sin(p.y * 0.04) * 0.5;
+      if (p.y > h) { p.y = -6; p.x = Math.random() * w; }
+      if (kind === 'rain') {
+        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - 2, p.y + 10); ctx.stroke();
+      } else {
+        ctx.fillRect(p.x, p.y, 2.5, 2.5);
+      }
+    }
+  }
+
+  function draw() {
+    if (!w || !h) return;
+    const lCfg = LIGHTS[light];
+    const gCfg = GROUNDS[ground];
+    const isDark = state.theme === 'dark';
+    ctx.fillStyle = isDark ? lCfg.bgDark : lCfg.bgLight;
+    ctx.fillRect(0, 0, w, h);
+
+    const cam = makeCam();
+    // Diorama slab (layered edge)
+    const pTop = [
+      cam.proj(-HALF, 0, -HALF), cam.proj(HALF, 0, -HALF),
+      cam.proj(HALF, 0, HALF), cam.proj(-HALF, 0, HALF)
+    ];
+    const pBot = [
+      cam.proj(-HALF, -0.9, -HALF), cam.proj(HALF, -0.9, -HALF),
+      cam.proj(HALF, -0.9, HALF), cam.proj(-HALF, -0.9, HALF)
+    ];
+    const sides = [
+      [0, 1, gCfg.side1], [1, 2, gCfg.side2], [2, 3, gCfg.side1], [3, 0, gCfg.side2]
+    ];
+    for (const [a, b, col] of sides) {
+      if (pTop[a] && pTop[b] && pBot[b] && pBot[a]) {
+        ctx.beginPath();
+        ctx.moveTo(pTop[a].x, pTop[a].y); ctx.lineTo(pTop[b].x, pTop[b].y);
+        ctx.lineTo(pBot[b].x, pBot[b].y); ctx.lineTo(pBot[a].x, pBot[a].y);
+        ctx.closePath();
+        ctx.fillStyle = shade(col, 0.2, 0.1, 0.2, lCfg);
+        ctx.fill();
+      }
+    }
+    if (pTop.every(Boolean)) {
+      ctx.beginPath();
+      ctx.moveTo(pTop[0].x, pTop[0].y); ctx.lineTo(pTop[1].x, pTop[1].y);
+      ctx.lineTo(pTop[2].x, pTop[2].y); ctx.lineTo(pTop[3].x, pTop[3].y);
+      ctx.closePath();
+      ctx.fillStyle = shade(gCfg.top, 0, 1, 0, lCfg);
+      ctx.fill();
+      ctx.strokeStyle = gCfg.grid; ctx.lineWidth = 1;
+      for (let i = -HALF + 1; i < HALF; i++) {
+        const a = cam.proj(i, 0, -HALF), b = cam.proj(i, 0, HALF);
+        if (a && b) { ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+        const c = cam.proj(-HALF, 0, i), d = cam.proj(HALF, 0, i);
+        if (c && d) { ctx.beginPath(); ctx.moveTo(c.x, c.y); ctx.lineTo(d.x, d.y); ctx.stroke(); }
+      }
+    }
+
+    const faces = [];
+    for (let i = 0; i < objs.length; i++) pushObject(faces, cam, lCfg, objs[i]);
+    faces.sort((a, b) => b.z - a.z);
+    for (let i = 0; i < faces.length; i++) {
+      const f = faces[i];
+      ctx.beginPath();
+      ctx.moveTo(f.pts[0].x, f.pts[0].y);
+      for (let j = 1; j < f.pts.length; j++) ctx.lineTo(f.pts[j].x, f.pts[j].y);
+      ctx.closePath();
+      ctx.fillStyle = f.fill;
+      ctx.fill();
+      ctx.strokeStyle = f.stroke;
+      ctx.lineWidth = f.lw;
+      ctx.stroke();
+    }
+
+    updateParticles();
+  }
+
+  function loop() {
+    if (!active || document.hidden) { raf = 0; return; }
+    draw();
+    raf = requestAnimationFrame(loop);
+  }
+  function showPaused() {
+    stop();
+    $('s3dPaused').classList.remove('hidden');
+  }
+  function start() {
+    $('s3dPaused').classList.add('hidden');
+    if (!objs.length && state.s3dScene && Array.isArray(state.s3dScene)) {
+      objs = state.s3dScene.map(o => Object.assign({}, o));
+      nextId = objs.reduce((m, o) => Math.max(m, o.id), 0) + 1;
+      updateCount();
+    } else if (!objs.length) {
+      loadPreset('island');
+    }
+    active = true;
+    resize();
+    if (!raf) raf = requestAnimationFrame(loop);
+  }
+  function stop() {
+    active = false;
+    if (raf) { cancelAnimationFrame(raf); raf = 0; }
+  }
+
+  function hitObject(sx, sy) {
+    const cam = makeCam();
+    let best = null, bestD = 26;
+    for (const o of objs) {
+      const p = cam.proj(o.x, o.y + o.scale * 0.5, o.z);
+      if (!p) continue;
+      const d = Math.hypot(p.x - sx, p.y - sy);
+      if (d < bestD * o.scale) { bestD = d; best = o; }
+    }
+    return best;
+  }
+
+  function handleAction(sx, sy, isBrush = false) {
+    const cam = makeCam();
+    if (tool === 'place' || tool === 'brush') {
+      if (objs.length >= MAX_3D) { if (!isBrush) toast('Лимит 250 объектов'); return; }
+      const hit = cam.pickGround(sx, sy);
+      if (!hit) return;
+      const x = Math.round(hit.x * 2) / 2, z = Math.round(hit.z * 2) / 2;
+      if (Math.abs(x) > HALF - 0.5 || Math.abs(z) > HALF - 0.5) return;
+      if (isBrush && objs.some(o => Math.hypot(o.x - x, o.z - z) < 0.7)) return;
+      if (!isBrush) snapHistory();
+      const o = makeObj(shape, x, 0, z, paintColor, 1, 0);
+      objs.push(o);
+      selectedId = o.id;
+      updateCount(); syncEditor();
+    } else if (tool === 'select') {
+      const o = hitObject(sx, sy);
+      selectedId = o ? o.id : -1;
+      syncEditor();
+    } else if (tool === 'paint') {
+      const o = hitObject(sx, sy);
+      if (o) { snapHistory(); o.color = paintColor; selectedId = o.id; syncEditor(); }
+    } else if (tool === 'delete') {
+      const o = hitObject(sx, sy);
+      if (o) {
+        const prev = JSON.stringify(objs);
+        snapHistory(); objs = objs.filter(x => x.id !== o.id); if (selectedId === o.id) selectedId = -1; updateCount(); syncEditor();
+        showUndo('Объект удалён', () => { objs = JSON.parse(prev); selectedId = -1; updateCount(); syncEditor(); });
+      }
+    }
+  }
+
+  function syncEditor() {
+    const ed = $('s3dEditor');
+    const o = objs.find(x => x.id === selectedId);
+    if (!o) { ed.classList.add('hidden'); return; }
+    ed.classList.remove('hidden');
+    $('edLabel').textContent = `#${o.id}`;
+    $('edX').value = o.x; $('edY').value = o.y; $('edZ').value = o.z;
+    $('edScale').value = o.scale;
+    $('edColor').value = o.color;
+  }
+
+  cv.addEventListener('pointerdown', e => {
+    const rect = cv.getBoundingClientRect();
+    const sx = e.clientX - rect.left, sy = e.clientY - rect.top;
+    pointers.set(e.pointerId, { x: sx, y: sy });
+    try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+    if (pointers.size === 2) {
+      const [a, b] = Array.from(pointers.values());
+      pinchDist = Math.hypot(a.x - b.x, a.y - b.y);
+      drag = null;
+      return;
+    }
+    drag = { id: e.pointerId, x: sx, y: sy, ox: sx, oy: sy, moved: false, br: tool === 'brush' };
+    if (tool === 'brush') { snapHistory(); handleAction(sx, sy, true); }
+  });
+  cv.addEventListener('pointermove', e => {
+    const rect = cv.getBoundingClientRect();
+    const sx = e.clientX - rect.left, sy = e.clientY - rect.top;
+    if (pointers.has(e.pointerId)) pointers.set(e.pointerId, { x: sx, y: sy });
+    if (pointers.size === 2) {
+      const [a, b] = Array.from(pointers.values());
+      const cur = Math.hypot(a.x - b.x, a.y - b.y);
+      if (pinchDist > 0 && Number.isFinite(cur)) {
+        dist = Math.max(9, Math.min(44, dist - (cur - pinchDist) * 0.06));
+      }
+      pinchDist = cur;
+      return;
+    }
+    if (!drag || drag.id !== e.pointerId) return;
+    const dx = sx - drag.x, dy = sy - drag.y;
+    if (Math.hypot(sx - drag.ox, sy - drag.oy) > 5) drag.moved = true;
+    drag.x = sx; drag.y = sy;
+    if (drag.br) { handleAction(sx, sy, true); return; }
+    yaw -= dx * 0.008;
+    pitch = Math.max(0.22, Math.min(1.35, pitch + dy * 0.008));
+  });
+  function endPointer(e) {
+    pointers.delete(e.pointerId);
+    if (pointers.size < 2) pinchDist = 0;
+    if (!drag || drag.id !== e.pointerId) return;
+    if (!drag.moved && !drag.br && pointers.size === 0) {
+      const rect = cv.getBoundingClientRect();
+      handleAction(e.clientX - rect.left, e.clientY - rect.top, false);
+    }
+    drag = null;
+  }
+  cv.addEventListener('pointerup', endPointer);
+  cv.addEventListener('pointercancel', endPointer);
+  cv.addEventListener('wheel', e => {
+    e.preventDefault();
+    dist = Math.max(9, Math.min(44, dist + e.deltaY * 0.015));
+  }, { passive: false });
+
+  // Controls
+  $('s3dMenuBtn').addEventListener('click', e => { e.stopPropagation(); $('s3dMenu').classList.toggle('hidden'); });
+  document.addEventListener('click', e => {
+    if (!$('s3dMenu').contains(e.target) && e.target !== $('s3dMenuBtn')) $('s3dMenu').classList.add('hidden');
+  });
+  $('s3dWideBtn').addEventListener('click', () => {
+    const sh = $('s3dShell');
+    const isW = sh.classList.toggle('wide');
+    $('s3dWideBtn').textContent = isW ? 'Обычно' : 'Шире';
+    setTimeout(resize, 30);
+  });
+  qsa('#s3dTools button').forEach(b => b.addEventListener('click', () => {
+    tool = b.dataset.s3dtool;
+    qsa('#s3dTools button').forEach(x => x.classList.toggle('active', x === b));
+    playClick();
+  }));
+  $('s3dShape').addEventListener('change', e => shape = e.target.value);
+  $('s3dPalette').innerHTML = PALETTE.map((c, i) => `<button class="swatch ${c === paintColor ? 'active' : ''}" data-sw="${c}" style="background:${c}" title="Цвет ${i + 1}"></button>`).join('');
+  qsa('#s3dPalette button').forEach(b => b.addEventListener('click', () => {
+    paintColor = b.dataset.sw;
+    qsa('#s3dPalette button').forEach(x => x.classList.toggle('active', x === b));
+  }));
+  qsa('[data-preset]').forEach(b => b.addEventListener('click', () => { loadPreset(b.dataset.preset); $('s3dMenu').classList.add('hidden'); }));
+  qsa('[data-light]').forEach(b => b.addEventListener('click', () => {
+    light = b.dataset.light; qsa('[data-light]').forEach(x => x.classList.toggle('active', x === b));
+  }));
+  qsa('[data-ground]').forEach(b => b.addEventListener('click', () => {
+    ground = b.dataset.ground; qsa('[data-ground]').forEach(x => x.classList.toggle('active', x === b));
+  }));
+  qsa('[data-weather]').forEach(b => b.addEventListener('click', () => {
+    weather = b.dataset.weather; parts = []; qsa('[data-weather]').forEach(x => x.classList.toggle('active', x === b));
+  }));
+
+  function undo() {
+    if (!undoStack.length) return;
+    redoStack.push(JSON.stringify(objs));
+    objs = JSON.parse(undoStack.pop());
+    updateCount(); syncEditor();
+  }
+  function redo() {
+    if (!redoStack.length) return;
+    undoStack.push(JSON.stringify(objs));
+    objs = JSON.parse(redoStack.pop());
+    updateCount(); syncEditor();
+  }
+  $('s3dUndo').addEventListener('click', undo);
+  $('s3dRedo').addEventListener('click', redo);
+
+  $('s3dResetView').addEventListener('click', () => {
+    yaw = 0.65; pitch = 0.62; dist = 23;
+    $('s3dMenu').classList.add('hidden');
+    toast('Вид сброшен');
+  });
+  $('s3dSave').addEventListener('click', () => { state.s3dScene = objs; saveState(); toast('Сцена сохранена'); $('s3dMenu').classList.add('hidden'); });
+  $('s3dLoad').addEventListener('click', () => {
+    if (!state.s3dScene) { toast('Нет сохранённой сцены'); return; }
+    snapHistory(); objs = state.s3dScene.map(o => Object.assign({}, o));
+    nextId = objs.reduce((m, o) => Math.max(m, o.id), 0) + 1;
+    selectedId = -1; updateCount(); syncEditor(); toast('Сцена загружена'); $('s3dMenu').classList.add('hidden');
+  });
+  $('s3dClear').addEventListener('click', () => {
+    if (!objs.length) { $('s3dMenu').classList.add('hidden'); return; }
+    const prev = JSON.stringify(objs);
+    snapHistory(); objs = []; selectedId = -1; updateCount(); syncEditor(); $('s3dMenu').classList.add('hidden');
+    showUndo('Сцена 3D очищена', () => { objs = JSON.parse(prev); selectedId = -1; updateCount(); syncEditor(); });
+  });
+  $('s3dExportObj').addEventListener('click', () => {
+    let vOff = 1, out = '# Personal Hub 3D Export\n';
+    for (const o of objs) {
+      const h = o.scale * 0.5;
+      const vs = [[-h,0,-h],[h,0,-h],[h,0,h],[-h,0,h],[-h,o.scale,-h],[h,o.scale,-h],[h,o.scale,h],[-h,o.scale,h]];
+      for (const [vx, vy, vz] of vs) out += `v ${(o.x+vx).toFixed(3)} ${(o.y+vy).toFixed(3)} ${(o.z+vz).toFixed(3)}\n`;
+      const f = [[0,1,2,3],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]];
+      for (const q of f) out += `f ${q.map(i => vOff + i).join(' ')}\n`;
+      vOff += 8;
+    }
+    dlFile('scene.obj', out, 'text/plain');
+    unlock('s3d_export');
+    toast('Экспорт scene.obj готов');
+  });
+
+  // Editor events
+  ['edX','edY','edZ'].forEach((id, idx) => $(id).addEventListener('input', e => {
+    const o = objs.find(x => x.id === selectedId); if (!o) return;
+    const val = parseFloat(e.target.value); if (isNaN(val)) return;
+    o[['x','y','z'][idx]] = val;
+  }));
+  $('edScale').addEventListener('input', e => {
+    const o = objs.find(x => x.id === selectedId); if (o) o.scale = Number(e.target.value);
+  });
+  $('edColor').addEventListener('input', e => {
+    const o = objs.find(x => x.id === selectedId); if (o) o.color = e.target.value;
+  });
+  $('edRot').addEventListener('click', () => {
+    const o = objs.find(x => x.id === selectedId); if (o) o.rot += Math.PI / 4;
+  });
+  $('edDup').addEventListener('click', () => {
+    const o = objs.find(x => x.id === selectedId);
+    if (!o || objs.length >= MAX_3D) return;
+    snapHistory();
+    const n = makeObj(o.type, o.x + 1, o.y, o.z + 1, o.color, o.scale, o.rot);
+    objs.push(n); selectedId = n.id; updateCount(); syncEditor();
+  });
+  $('edDel').addEventListener('click', () => {
+    if (selectedId < 0) return;
+    const prev = JSON.stringify(objs);
+    snapHistory(); objs = objs.filter(x => x.id !== selectedId); selectedId = -1; updateCount(); syncEditor();
+    showUndo('Объект удалён', () => { objs = JSON.parse(prev); selectedId = -1; updateCount(); syncEditor(); });
+  });
+
+  // Keyboard shortcuts
+  window.addEventListener('keydown', e => {
+    if (currentView !== '3d') return;
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); undo(); }
+    else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') { e.preventDefault(); redo(); }
+    else if (e.key === 'Delete' && selectedId >= 0) { $('edDel').click(); }
+    else if (e.key.toLowerCase() === 'r' && selectedId >= 0) { $('edRot').click(); }
+  });
+  window.addEventListener('resize', () => { if (active) resize(); });
+  window.addEventListener('orientationchange', () => { setTimeout(() => { if (active) resize(); }, 80); });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stop();
+    else if (currentView === '3d') start();
+  });
+
+  $('s3dResumeBtn').addEventListener('click', () => { start(); playClick(); });
+  return { start, stop, showPaused, draw, get active() { return active; } };
+})();
+
+/* ---------- Global Esc Handler ---------- */
+window.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if (!$('trophyModal').classList.contains('hidden')) { $('trophyModal').classList.add('hidden'); return; }
+  if (!$('confirmModal').classList.contains('hidden')) { $('confirmModal').classList.add('hidden'); confirmCb = null; return; }
+  if (!$('s3dMenu').classList.contains('hidden')) { $('s3dMenu').classList.add('hidden'); return; }
+  if ($('s3dShell').classList.contains('wide')) {
+    $('s3dShell').classList.remove('wide');
+    $('s3dWideBtn').textContent = 'Шире';
+    setTimeout(() => { if (s3d.active) s3d.draw(); }, 30);
+  }
+});
+
+/* ---------- Init ---------- */
+applyTheme();
+renderCountdown();
+setInterval(renderCountdown, 60000);
+$('wBtnSml').classList.toggle('active', state.weatherCity === 'smolensk');
+$('wBtnSpb').classList.toggle('active', state.weatherCity === 'spb');
+fetchWeather(state.weatherCity);
+renderOfp();
+renderSpb();
+renderNote();
+calc3d();
+renderGrades();
+renderPomo();
+calcPct();
+calcQuad();
+cirNewLevel();
+initPadGrid();
+genLogic();
+$('refSearch').value = state.refQuery || '';
+renderRef(state.refQuery || '');
+setTool(state.activeTool || 'sound', true);
+setView(state.lastView || 'home', true);
+renderHomeStats();
+unlock('first_open');
+
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+}
+})();
+</script>
+</body>
+</html>
