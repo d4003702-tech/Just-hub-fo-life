@@ -653,7 +653,7 @@ details.sched-card > summary {
   font-weight: 600; font-size: 14px; min-height: 32px;
 }
 details.sched-card > summary::-webkit-details-marker { display: none; }
-.sched-body { margin-top: 10px; }
+.sched-body { margin-top: 10px; } .sched-status { font-size: 12px; color: var(--muted); font-weight: 400; margin-top: 2px; } .sched-list { margin-top: 8px; display: flex; flex-direction: column; gap: 4px; font-size: 13px; } .sched-row { display: flex; align-items: baseline; gap: 6px; } .sched-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .sched-time { font-size: 12px; font-variant-numeric: tabular-nums; flex-shrink: 0; }
 
 /* SW update banner */
 #swUpdateBanner {
@@ -846,7 +846,7 @@ button, .subtab, nav.bnav, .seg, .brand, header.topbar, summary, .stat-tile, .tr
 
       <details class="card mt-12 sched-card" id="scheduleCard">
         <summary>
-          <span>Расписание</span>
+          <div><div>Расписание</div><div class="sched-status" id="schedStatus"></div></div>
           <span class="small muted" id="schedDayLabel">ПН</span>
         </summary>
         <div class="sched-body">
@@ -857,7 +857,7 @@ button, .subtab, nav.bnav, .seg, .brand, header.topbar, summary, .stat-tile, .tr
             <button type="button" data-sday="4" style="flex:1">ЧТ</button>
             <button type="button" data-sday="5" style="flex:1">ПТ</button>
           </div>
-          <textarea class="mt-8" id="schedText" rows="5" placeholder="Один урок на строку"></textarea>
+          <textarea class="mt-8" id="schedText" rows="5" placeholder="Один урок на строку"></textarea><div class="sched-list" id="schedBellList"></div>
         </div>
       </details>
 
@@ -2492,18 +2492,18 @@ syncClearBtn('quickNoteInput', 'clearQuickNote');
 function renderSchedule() {
   const card = $('scheduleCard');
   if (!card) return;
-  card.classList.toggle('hidden', todayKey() >= '2026-12-26');
+  const hidden = todayKey() >= '2026-12-26'; card.classList.toggle('hidden', hidden); const st = $('schedStatus'); if (st) st.textContent = hidden ? '' : getSchedStatus(new Date());
 }
 let activeSchedDay = (() => {
   const d = new Date().getDay();
   return d >= 1 && d <= 5 ? d : 1;
 })();
-const SCHED_LABELS = { 1: 'ПН', 2: 'ВТ', 3: 'СР', 4: 'ЧТ', 5: 'ПТ' };
+const SCHED_LABELS = { 1: 'ПН', 2: 'ВТ', 3: 'СР', 4: 'ЧТ', 5: 'ПТ' }; const BELL_SCHEDULE = [{start:510,end:550,label:'08:30–09:10'},{start:560,end:600,label:'09:20–10:00'},{start:620,end:660,label:'10:20–11:00'},{start:680,end:720,label:'11:20–12:00'},{start:730,end:770,label:'12:10–12:50'},{start:790,end:830,label:'13:10–13:50'},{start:840,end:880,label:'14:00–14:40'}]; function getSchedStatus(now) { if (todayKey() >= '2026-12-26') return ''; const dow = now.getDay(); if (dow < 1 || dow > 5) return ''; const raw = (state.schedule && state.schedule[dow]) || ''; const lessons = raw.split(String.fromCharCode(10)).map(s => s.trim()).filter(Boolean); const count = Math.min(lessons.length || BELL_SCHEDULE.length, BELL_SCHEDULE.length); const mins = now.getHours() * 60 + now.getMinutes(); if (mins < BELL_SCHEDULE[0].start) return 'Первый урок в 08:30'; for (let i = 0; i < count; i++) { const b = BELL_SCHEDULE[i]; if (mins >= b.start && mins < b.end) return 'Сейчас ' + (i + 1) + ' урок · до звонка ' + (b.end - mins) + ' мин'; if (i < count - 1 && mins >= b.end && mins < BELL_SCHEDULE[i + 1].start) return 'Перемена · до ' + (i + 2) + ' урока ' + (BELL_SCHEDULE[i + 1].start - mins) + ' мин'; } return 'Уроки закончились'; } function renderSchedBellList(day) { const list = $('schedBellList'); if (!list) return; const raw = (state.schedule && state.schedule[day]) || ''; const lessons = raw.split(String.fromCharCode(10)).map(s => s.trim()).filter(Boolean); list.innerHTML = ''; lessons.forEach((name, i) => { const row = document.createElement('div'); row.className = 'sched-row'; const num = document.createElement('span'); num.className = 'muted'; num.textContent = (i + 1) + '.'; const title = document.createElement('span'); title.className = 'sched-name'; title.textContent = name; row.append(num, title); if (BELL_SCHEDULE[i]) { const time = document.createElement('span'); time.className = 'muted sched-time'; time.textContent = BELL_SCHEDULE[i].label; row.appendChild(time); } list.appendChild(row); }); }
 function updateSchedDay(day) {
   activeSchedDay = day;
   $('schedDayLabel').textContent = SCHED_LABELS[day] || 'ПН';
   qsa('#schedDaySeg button').forEach(b => b.classList.toggle('active', Number(b.dataset.sday) === day));
-  $('schedText').value = (state.schedule && state.schedule[day]) || '';
+  $('schedText').value = (state.schedule && state.schedule[day]) || ''; renderSchedBellList(day);
 }
 qsa('#schedDaySeg button').forEach(b => b.addEventListener('click', () => {
   updateSchedDay(Number(b.dataset.sday));
@@ -2511,10 +2511,10 @@ qsa('#schedDaySeg button').forEach(b => b.addEventListener('click', () => {
 }));
 $('schedText').addEventListener('input', e => {
   if (!state.schedule || typeof state.schedule !== 'object') state.schedule = { 1: '', 2: '', 3: '', 4: '', 5: '' };
-  state.schedule[activeSchedDay] = e.target.value;
+  state.schedule[activeSchedDay] = e.target.value; renderSchedBellList(activeSchedDay); renderSchedule();
   saveState();
 });
-updateSchedDay(activeSchedDay);
+updateSchedDay(activeSchedDay); renderSchedule(); setInterval(renderSchedule, 60000);
 
 function renderStreak() {
   const t = todayKey();
