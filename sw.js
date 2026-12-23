@@ -1,4 +1,4 @@
-const CACHE_NAME = 'personal-hub-v12';
+const CACHE_NAME = 'personal-hub-v14';
 const CORE_ASSETS = [
   './',
   './index.html',
