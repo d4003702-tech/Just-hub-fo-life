@@ -3,7 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111317" media="(prefers-color-scheme: dark)" id="metaThemeDark">
+<meta name="theme-color" content="#f4f5f7" media="(prefers-color-scheme: light)" id="metaThemeLight">
 <meta name="theme-color" content="#111317" id="metaTheme">
+<script>(function(){try{var r=localStorage.getItem("personal_hub_v8_state");if(r){var s=JSON.parse(r);var t=s.theme==="light"?"light":"dark";document.documentElement.setAttribute("data-theme",t);if(s.accent)document.documentElement.setAttribute("data-accent",s.accent);var c=t==="light"?"#f4f5f7":"#111317";var m=document.getElementById("metaTheme");if(m)m.setAttribute("content",c);}}catch(e){}})();</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Личный хаб">
@@ -71,12 +74,14 @@ html, body {
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
   overflow-anchor: none;
+  overscroll-behavior-y: none;
 }
 button, input, select, textarea {
   font: inherit; color: inherit;
 }
-button, summary, label, input, select, textarea {
+button, a, summary, label, input, select, textarea, .btn, .subtab, .stat-tile, .trophy-bar, .preset-chip, .badge {
   touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 button {
   cursor: pointer; background: none; border: 0; padding: 0;
@@ -729,6 +734,170 @@ button, .subtab, nav.bnav, .seg, .brand, header.topbar, summary, .stat-tile, .tr
 .home-card.is-collapsed .hc-toggle svg { transform: rotate(-90deg); }
 .hc-status { font-family: var(--mono); font-size: 11px; color: var(--muted); white-space: nowrap; }
 
+/* Home card reordering & compact mode (v15) */
+.horder-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+.horder-bar .btn-sm {
+  min-height: 32px;
+  padding: 4px 10px;
+  font-size: 12px;
+}
+.horder-bar .horder-hint {
+  margin-right: auto;
+  font-size: 12px;
+  color: var(--muted);
+}
+.home-sortable {
+  display: block;
+}
+.horder-controls {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  margin: -4px -4px 8px;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+}
+.home-sortable.is-sorting .horder-controls {
+  display: flex;
+}
+.home-sortable.is-sorting > [data-hcard] {
+  border-style: dashed;
+  border-color: var(--muted);
+  position: relative;
+}
+.home-sortable.is-sorting .home-card .hc-body,
+.home-sortable.is-sorting .sched-card .sched-body {
+  display: none;
+}
+.home-sortable.is-sorting .horder-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-2);
+  margin-right: auto;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.horder-handle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--text-2);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.horder-handle:active { cursor: grabbing; }
+.horder-handle svg, .horder-btn svg { width: 15px; height: 15px; pointer-events: none; }
+.horder-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--text);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.horder-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.horder-dragging {
+  z-index: 20;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+  opacity: 0.94;
+  border-color: var(--accent) !important;
+  transition: none !important;
+}
+.now-tasks-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 8px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.now-tasks-btn:active { opacity: 0.8; }
+
+/* UX Polish (v16) */
+[data-hcard], .home-card, .sched-card, .tool-pane, .card[id], details[id] {
+  scroll-margin-top: calc(64px + env(safe-area-inset-top));
+}
+.toast, #undoBar, #swUpdateBanner {
+  touch-action: none;
+  will-change: transform, opacity;
+}
+.toast {
+  cursor: pointer;
+}
+.hc-toggle, .clear-btn, .btn-icon, .horder-btn, .horder-handle {
+  position: relative;
+}
+.hc-toggle::after, .clear-btn::after, .btn-icon::after, .horder-btn::after, .horder-handle::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+}
+.horder-btn, .horder-handle {
+  min-width: 40px;
+  min-height: 40px;
+}
+input[type="checkbox"] {
+  min-width: 22px;
+  min-height: 22px;
+  cursor: pointer;
+}
+.modal-head {
+  position: relative;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.modal-head::before {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 34px;
+  height: 3px;
+  border-radius: 99px;
+  background: var(--border-2);
+  opacity: 0.7;
+}
+.modal {
+  will-change: transform, opacity;
+}
+
 /* Input with clear X button */
 .input-clear-wrap { position: relative; display: flex; align-items: center; flex: 1; min-width: 0; }
 .input-clear-wrap > input { width: 100%; padding-right: 40px; }
@@ -743,9 +912,147 @@ button, .subtab, nav.bnav, .seg, .brand, header.topbar, summary, .stat-tile, .tr
 .clear-btn:hover { color: var(--text); }
 .clear-btn.hidden { display: none !important; }
 .clear-btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+
+/* v12 additions: spool presets, projects, walk, sleep, cheats, stats */
+.preset-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.preset-chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--card-2); padding: 0 4px 0 0; min-height: 40px;
+}
+.preset-chip.active { border-color: var(--accent); background: var(--accent-soft); }
+.preset-apply {
+  min-height: 38px; padding: 6px 8px 6px 10px; font-size: 12px; font-weight: 500;
+  color: var(--text); text-align: left;
+}
+.preset-del {
+  min-width: 30px; min-height: 36px; color: var(--muted); font-size: 14px;
+  display: inline-flex; align-items: center; justify-content: center; border-radius: 5px;
+}
+.preset-del:hover { color: var(--danger); background: rgba(224,82,82,.10); }
+.item-card {
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--card-2); padding: 11px 12px;
+}
+.item-card + .item-card { margin-top: 8px; }
+.badge {
+  display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 99px;
+  font-size: 11px; font-weight: 500; border: 1px solid var(--border);
+  background: var(--card); color: var(--text-2); white-space: nowrap;
+}
+.badge-ok { color: var(--ok); border-color: var(--ok); }
+.badge-warn { color: var(--warn); border-color: var(--warn); }
+.badge-accent { color: var(--accent); border-color: var(--accent); }
+.bar-chart {
+  display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px; align-items: end; height: 112px; padding-top: 18px;
+}
+.bar-chart-dyn {
+  display: flex; gap: 6px; align-items: end; height: 92px; padding-top: 16px;
+  overflow-x: auto;
+}
+.bar-col {
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+  gap: 4px; height: 100%; min-width: 0;
+}
+.bar-chart-dyn .bar-col { flex: 1 0 28px; max-width: 56px; }
+.bar-val { font-size: 10px; font-family: var(--mono); color: var(--muted); white-space: nowrap; }
+.bar-track {
+  width: 100%; max-width: 28px; flex: 1; display: flex; align-items: flex-end;
+  background: var(--card); border: 1px solid var(--border); border-radius: 4px; overflow: hidden;
+}
+.bar-fill { width: 100%; background: var(--accent); min-height: 2px; transition: height 180ms ease; }
+.bar-fill.short { background: var(--warn); }
+.bar-fill.empty { background: transparent; min-height: 0; }
+.bar-lbl { font-size: 10px; color: var(--muted); font-family: var(--mono); white-space: nowrap; }
+.delta-good { color: var(--ok); font-weight: 600; }
+.delta-bad { color: var(--danger); font-weight: 600; }
+.delta-flat { color: var(--muted); }
+.cheat-table {
+  width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 12px;
+}
+.cheat-table th, .cheat-table td {
+  border: 1px solid var(--border); padding: 5px 6px; text-align: center;
+}
+.cheat-table th { background: var(--card); color: var(--text-2); font-weight: 600; }
+.cheat-block {
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--card-2); padding: 10px 12px; font-size: 13px; line-height: 1.55;
+}
+.cheat-block + .cheat-block { margin-top: 8px; }
+.cheat-block h4 { margin: 0 0 4px; font-size: 13px; font-weight: 600; color: var(--text); }
+.cheat-block ul { margin: 4px 0 0; padding-left: 18px; color: var(--text-2); }
+.cheat-block li + li { margin-top: 3px; }
+.log-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 8px 4px; border-bottom: 1px solid var(--border); font-size: 13px;
+}
+.log-row:last-child { border-bottom: 0; }
+.v12-input { font-size: 16px; min-height: 44px; width: 100%; }
+
+/* v13: flat PWA splash & schedule cheat button */
+#appSplash {
+  position: fixed; inset: 0; z-index: 9999;
+  background: var(--bg); color: var(--text);
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  font-weight: 600; font-size: 16px; letter-spacing: -.01em;
+  opacity: 1; transition: opacity 380ms ease;
+}
+#appSplash.fade-out { opacity: 0; pointer-events: none; }
+#appSplash .splash-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+.sched-cheat-btn {
+  margin-top: 6px; min-height: 36px; padding: 5px 10px;
+  font-size: 12px; color: var(--accent); border-color: var(--border-2);
+  background: var(--card-2); display: inline-flex; align-items: center; gap: 5px;
+}
+
+/* v14: schedule progress bar, truth table generator, mini-calendar */
+.sched-prog {
+  height: 2px; width: 100%; max-width: 240px; margin-top: 5px;
+  background: var(--card-2); border-radius: 99px; overflow: hidden;
+}
+.sched-prog > i {
+  display: block; height: 100%; background: var(--accent);
+  transition: width 240ms ease;
+}
+.tt-keys { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.tt-key {
+  min-width: 38px; min-height: 38px; padding: 4px 8px;
+  font-family: var(--mono); font-size: 13px; font-weight: 600;
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--card-2); color: var(--text);
+}
+.tt-key:active { transform: scale(0.96); }
+.tt-wrap { overflow-x: auto; margin-top: 10px; }
+.tt-table {
+  width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 12px;
+}
+.tt-table th, .tt-table td {
+  border: 1px solid var(--border); padding: 5px 7px; text-align: center; white-space: nowrap;
+}
+.tt-table th { background: var(--card-2); color: var(--text-2); font-weight: 600; }
+.tt-table td.tt-res-1 { color: var(--ok); font-weight: 700; }
+.tt-table td.tt-res-0 { color: var(--muted); }
+.tt-table th.tt-res-col { color: var(--accent); }
+.cal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.cal-dow {
+  display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px; text-align: center; font-size: 11px; color: var(--muted); margin-bottom: 4px;
+}
+.cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+.cal-cell {
+  min-height: 40px; border: 1px solid transparent; border-radius: var(--radius-sm);
+  background: transparent; color: var(--text); font-size: 13px; font-variant-numeric: tabular-nums;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+}
+.cal-cell.other { color: var(--muted); opacity: 0.45; }
+.cal-cell.today { border-color: var(--border-2); font-weight: 700; }
+.cal-cell.sel { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 700; }
+.cal-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
 </style>
 </head>
 <body>
+<div id="appSplash" aria-hidden="true"><span class="splash-dot"></span><span>Личный хаб</span></div>
 <div class="app">
   <header class="topbar">
     <div class="brand"><span class="brand-dot"></span><span>Личный хаб</span></div>
@@ -793,6 +1100,13 @@ button, .subtab, nav.bnav, .seg, .brand, header.topbar, summary, .stat-tile, .tr
         </div>
       </div>
 
+      <div class="horder-bar" id="homeOrderBar">
+        <span class="horder-hint hidden" id="homeOrderHint">Тяни за ручку или нажми стрелку</span>
+        <button type="button" class="btn btn-sm hidden" id="btnHomeOrderReset">Сброс</button>
+        <button type="button" class="btn btn-sm" id="btnHomeCompact" aria-pressed="false">Компактный режим</button>
+        <button type="button" class="btn btn-sm" id="btnHomeOrder" aria-pressed="false">Порядок</button>
+      </div>
+      <div class="home-sortable" id="homeSortableList">
       <div class="card mt-12 home-card" id="nowContextCard" data-hcard="now">
         <div class="hc-head">
           <div class="row" style="min-width:0">
@@ -806,6 +1120,7 @@ button, .subtab, nav.bnav, .seg, .brand, header.topbar, summary, .stat-tile, .tr
         </div>
         <div class="hc-body">
           <div class="small text-2 mt-8" id="nowBody"></div>
+          <button type="button" class="now-tasks-btn hidden" id="nowTodayTasks"></button>
         </div>
       </div>
 
@@ -823,7 +1138,7 @@ button, .subtab, nav.bnav, .seg, .brand, header.topbar, summary, .stat-tile, .tr
               <input type="text" id="quickNoteInput" enterkeyhint="done" autocomplete="off" placeholder="Напиши мысль и нажми Enter..." style="min-height:44px">
               <button type="button" class="clear-btn hidden" id="clearQuickNote" aria-label="Очистить"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
             </div>
-            <button type="button" class="btn btn-accent" id="btnQuickNoteAdd">Сохранить</button>
+            <button type="button" class="btn btn-accent" id="btnQuickNoteAdd">В список</button>
           </div>
           <div class="qn-list" id="quickNoteList"></div>
         </div>
@@ -844,9 +1159,71 @@ button, .subtab, nav.bnav, .seg, .brand, header.topbar, summary, .stat-tile, .tr
         </div>
       </div>
 
-      <details class="card mt-12 sched-card" id="scheduleCard">
+      <div class="card mt-12 home-card" id="homeSleepCard" data-hcard="sleep">
+        <div class="hc-head">
+          <span class="card-title">Сон</span>
+          <div class="row">
+            <span class="hc-status" id="homeSleepAvg">--</span>
+            <button type="button" class="hc-toggle" data-htoggle="sleep" aria-label="Свернуть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          </div>
+        </div>
+        <div class="hc-body mt-8">
+          <div class="grid-2">
+            <button type="button" class="btn btn-accent" id="homeSleepStart" style="min-height:44px">Лёг спать</button>
+            <button type="button" class="btn" id="homeSleepEnd" style="min-height:44px" disabled>Встал</button>
+          </div>
+          <div class="small muted mt-8" id="homeSleepLast">Записей сна пока нет.</div>
+          <div class="bar-chart" id="homeSleepChart"></div>
+        </div>
+      </div>
+
+      <div class="card mt-12 home-card" id="homeCalCard" data-hcard="cal">
+        <div class="hc-head">
+          <span class="card-title">Календарь</span>
+          <div class="row">
+            <span class="hc-status mono" id="homeCalSelLabel"></span>
+            <button type="button" class="hc-toggle" data-htoggle="cal" aria-label="Свернуть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          </div>
+        </div>
+        <div class="hc-body mt-8">
+          <div class="cal-head">
+            <button type="button" class="btn btn-sm" id="homeCalPrev" aria-label="Предыдущий месяц">&lt;</button>
+            <strong style="font-size:14px" id="homeCalMonthTitle"></strong>
+            <button type="button" class="btn btn-sm" id="homeCalNext" aria-label="Следующий месяц">&gt;</button>
+          </div>
+          <div class="cal-dow"><span>ПН</span><span>ВТ</span><span>СР</span><span>ЧТ</span><span>ПТ</span><span>СБ</span><span>ВС</span></div>
+          <div class="cal-grid" id="homeCalGrid"></div>
+          <div class="mt-8">
+            <div class="small" style="font-weight:600" id="homeCalTasksTitle">Дела на день</div>
+            <form class="row mt-8" id="homeCalTaskForm" autocomplete="off">
+              <input type="text" id="homeCalTaskInput" class="v12-input grow" placeholder="Добавить дело..." autocomplete="off">
+              <button type="submit" class="btn btn-accent">+</button>
+            </form>
+            <div id="homeCalTaskList" class="mt-8"></div>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="card mt-12 home-card" id="homeWalkCard" data-hcard="walk">
+        <div class="hc-head">
+          <span class="card-title">Прогулки</span>
+          <div class="row">
+            <span class="hc-status mono" id="homeWalkMonthKm">0.0 км</span>
+            <button type="button" class="hc-toggle" data-htoggle="walk" aria-label="Свернуть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          </div>
+        </div>
+        <div class="hc-body mt-8">
+          <div class="small muted" id="homeWalkLast">Записей пока нет.</div>
+          <div class="mt-8">
+            <button type="button" class="btn btn-sm" id="btnHomeWalkOpen" style="min-height:38px">Открыть журнал прогулок</button>
+          </div>
+        </div>
+      </div>
+
+      <details class="card mt-12 sched-card" id="scheduleCard" data-hcard="sched">
         <summary>
-          <div><div>Расписание</div><div class="sched-status" id="schedStatus"></div></div>
+          <div><div>Расписание</div><div class="sched-status" id="schedStatus"></div><div class="sched-prog hidden" id="schedProg"><i id="schedProgFill" style="width:0%"></i></div><button type="button" class="btn btn-sm sched-cheat-btn hidden" id="schedCheatBtn"></button></div>
           <span class="small muted" id="schedDayLabel">ПН</span>
         </summary>
         <div class="sched-body">
@@ -884,6 +1261,8 @@ button, .subtab, nav.bnav, .seg, .brand, header.topbar, summary, .stat-tile, .tr
             <button class="btn btn-sm" id="wRefresh">Обновить</button>
           </div>
         </div>
+      </div>
+
       </div>
 
       <div class="grid-3 mt-12">
@@ -1119,6 +1498,21 @@ button, .subtab, nav.bnav, .seg, .brand, header.topbar, summary, .stat-tile, .tr
             <strong>Итого себестоимость</strong>
             <strong class="mono" id="cTotal">0.00 руб.</strong>
           </div>
+        </div>
+        <div class="card mt-12" style="background:var(--card-2)">
+          <div class="between">
+            <span class="small" style="font-weight:600">Мои катушки (пресеты)</span>
+            <span class="small muted" id="spoolAppliedHint">нажми для подстановки</span>
+          </div>
+          <div class="preset-chips" id="spoolPresetList"></div>
+          <form class="grid-3 mt-8" id="spoolPresetForm" autocomplete="off">
+            <input type="text" id="spName" class="v12-input" placeholder="Название (PLA+ Чёрный)" autocomplete="off">
+            <input type="number" id="spPrice" class="v12-input" inputmode="decimal" min="0" step="any" placeholder="Цена, руб." autocomplete="off">
+            <div class="row">
+              <input type="number" id="spWeight" class="v12-input grow" inputmode="numeric" min="1" step="1" value="1000" placeholder="Вес, г" autocomplete="off">
+              <button class="btn btn-accent" type="submit" id="spAddBtn">Сохранить</button>
+            </div>
+          </form>
         </div>
         <details class="more">
           <summary>Подробнее</summary>
@@ -1496,6 +1890,239 @@ button, .subtab, nav.bnav, .seg, .brand, header.topbar, summary, .stat-tile, .tr
           <div class="sw-laps" id="swLaps"></div>
         </div>
       </div>
+
+      <!-- БЭКЛОГ ПРОЕКТОВ -->
+      <div class="tool-pane card" id="tool-projects">
+        <div class="card-head" style="flex-wrap:wrap">
+          <span class="card-title">Бэклог проектов</span>
+          <div class="seg" id="projFilterSeg">
+            <button type="button" data-pfilt="all" class="active">Все</button>
+            <button type="button" data-pfilt="active">В работе</button>
+            <button type="button" data-pfilt="paused">Пауза</button>
+            <button type="button" data-pfilt="done">Готово</button>
+          </div>
+        </div>
+        <form id="projAddForm" class="card" style="background:var(--card-2)" autocomplete="off">
+          <div class="grid-2">
+            <div class="field">
+              <label for="projName">Название проекта</label>
+              <input type="text" id="projName" class="v12-input" placeholder="Например: Новый бот" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="projNext">Следующая задача</label>
+              <input type="text" id="projNext" class="v12-input" placeholder="Сделать первый шаг..." autocomplete="off">
+            </div>
+          </div>
+          <div class="row mt-8" style="flex-wrap:wrap">
+            <button type="submit" class="btn btn-accent">+ Проект</button>
+            <span class="small muted" id="projCountHint">Проектов: 0</span>
+          </div>
+        </form>
+        <div id="projList" class="mt-12"></div>
+        <details class="more">
+          <summary>Подробнее</summary>
+          <div class="more-body">Все проекты сохраняются локально. Прогресс меняется ползунком, статус переключается нажатием на бейдж (В работе / Пауза / Готово). Удаление можно вернуть через плашку «Отменить».</div>
+        </details>
+      </div>
+
+      <!-- ДИСТАНЦИЯ ПРОГУЛОК -->
+      <div class="tool-pane card" id="tool-walk">
+        <div class="card-head" style="flex-wrap:wrap">
+          <span class="card-title">Дистанция прогулок</span>
+          <div class="seg" id="walkModeSeg">
+            <button type="button" data-wmode="km" class="active">Километры</button>
+            <button type="button" data-wmode="steps">Шаги</button>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="field">
+            <label for="walkVal" id="walkValLbl">Дистанция (км)</label>
+            <input type="number" id="walkVal" class="v12-input" inputmode="decimal" min="0" step="0.1" value="5" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="walkPace">Темп (мин / км)</label>
+            <input type="number" id="walkPace" class="v12-input" inputmode="decimal" min="3" max="30" step="0.5" value="11" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="walkStepCm">Длина шага (см)</label>
+            <input type="number" id="walkStepCm" class="v12-input" inputmode="numeric" min="40" max="120" step="1" value="75" autocomplete="off">
+          </div>
+        </div>
+        <div class="card mt-12" style="background:var(--card-2)">
+          <div class="between"><span class="muted">Дистанция</span><strong class="mono" id="walkOutKm">5.00 км</strong></div>
+          <div class="between mt-8"><span class="muted">Примерно шагов</span><span class="mono" id="walkOutSteps">6 667</span></div>
+          <div class="between mt-8"><span class="muted">Время в пути</span><strong class="mono" id="walkOutTime">55 мин</strong></div>
+          <div class="between mt-8"><span class="muted">Скорость</span><span class="mono" id="walkOutSpeed">5.5 км/ч</span></div>
+        </div>
+        <div class="row mt-12" style="flex-wrap:wrap">
+          <input type="date" id="walkDate" class="v12-input" style="max-width:175px">
+          <button type="button" class="btn btn-accent grow" id="walkSaveBtn">Сохранить прогулку</button>
+        </div>
+        <div class="card mt-12" style="background:var(--card-2)">
+          <div class="between">
+            <span class="small" style="font-weight:600">Журнал прогулок</span>
+            <span class="small mono muted" id="walkSummary">Всего: 0.0 км</span>
+          </div>
+          <div id="walkLogList" class="mt-8"></div>
+        </div>
+        <details class="more">
+          <summary>Подробнее</summary>
+          <div class="more-body">Обычный спокойный шаг — около 11-12 мин/км (5-5.5 км/ч), бодрый — 9.5-10 мин/км. Данные хранятся только в твоём браузере.</div>
+        </details>
+      </div>
+
+      <!-- РЕЖИМ СНА -->
+      <div class="tool-pane card" id="tool-sleep">
+        <div class="card-head">
+          <span class="card-title">Режим сна</span>
+          <span class="small mono muted" id="sleepAvg">Среднее (7 дн.): --</span>
+        </div>
+        <div class="grid-2">
+          <button type="button" class="btn btn-accent" id="btnSleepStart" style="min-height:48px">Лёг спать</button>
+          <button type="button" class="btn" id="btnSleepEnd" style="min-height:48px" disabled>Встал</button>
+        </div>
+        <div class="small muted mt-8" id="sleepStatus">Сейчас не отслеживается.</div>
+        <div class="card mt-12" style="background:var(--card-2)">
+          <div class="between">
+            <span class="small" style="font-weight:600">Последние 7 дней</span>
+            <span class="small muted">ориентир 7.5 ч</span>
+          </div>
+          <div class="bar-chart" id="sleepChart"></div>
+        </div>
+        <details class="more" id="sleepManualBox">
+          <summary>Добавить запись вручную</summary>
+          <form id="sleepManualForm" class="more-body" autocomplete="off">
+            <div class="grid-3">
+              <div class="field">
+                <label for="slDate">Дата подъёма</label>
+                <input type="date" id="slDate" class="v12-input">
+              </div>
+              <div class="field">
+                <label for="slStart">Лёг</label>
+                <input type="time" id="slStart" class="v12-input" value="23:30">
+              </div>
+              <div class="field">
+                <label for="slEnd">Встал</label>
+                <input type="time" id="slEnd" class="v12-input" value="07:30">
+              </div>
+            </div>
+            <button type="submit" class="btn btn-accent mt-8">Добавить сон</button>
+          </form>
+        </details>
+        <div class="card mt-12" style="background:var(--card-2)">
+          <div class="small" style="font-weight:600">Записи сна</div>
+          <div id="sleepLogList" class="mt-8"></div>
+        </div>
+      </div>
+
+      <!-- ШПАРГАЛКИ -->
+      <div class="tool-pane card" id="tool-cheats">
+        <div class="card-head">
+          <span class="card-title">Шпаргалки (офлайн)</span>
+          <span class="small muted">8 класс</span>
+        </div>
+        <div class="subtabs" id="cheatTabs">
+          <button type="button" class="subtab active" data-cheat="alg">Алгебра</button>
+          <button type="button" class="subtab" data-cheat="geom">Геометрия</button>
+          <button type="button" class="subtab" data-cheat="chem">Химия</button>
+          <button type="button" class="subtab" data-cheat="rus">Русский</button>
+          <button type="button" class="subtab" data-cheat="inf">Информатика</button>
+        </div>
+        <div id="cheatBody" class="mt-8"></div>
+      </div>
+
+      <!-- РЕКОРДЫ И ХАРАКТЕРИСТИКИ -->
+      <div class="tool-pane card" id="tool-stats">
+        <div class="card-head" style="flex-wrap:wrap">
+          <span class="card-title">Рекорды и характеристики</span>
+          <button type="button" class="btn btn-accent btn-sm" id="btnToggleStatForm">+ Характеристика</button>
+        </div>
+        <form id="statCreateForm" class="card hidden" style="background:var(--card-2)" autocomplete="off">
+          <div class="grid-3">
+            <div class="field">
+              <label for="stName">Название</label>
+              <input type="text" id="stName" class="v12-input" placeholder="Например: Подтягивания" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="stUnit">Единица</label>
+              <input type="text" id="stUnit" class="v12-input" placeholder="раз, см, с, кг" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="stRule">Правило</label>
+              <select id="stRule" class="v12-input">
+                <option value="max">Больше — лучше</option>
+                <option value="min">Меньше — лучше</option>
+              </select>
+            </div>
+          </div>
+          <div class="row mt-8">
+            <button type="submit" class="btn btn-accent">Создать</button>
+            <button type="button" class="btn" id="btnCancelStatForm">Отмена</button>
+          </div>
+        </form>
+        <div id="statsList" class="mt-12"></div>
+        <details class="more">
+          <summary>Подробнее</summary>
+          <div class="more-body">Список начинается пустым — добавляй только свои показатели. Рекорд считается автоматически по правилу («больше — лучше» или «меньше — лучше»), рядом показана дельта к предыдущему замеру и мини-график последних 10 значений.</div>
+        </details>
+      </div>
+
+      <!-- ГЕНЕРАТОР ТАБЛИЦ ИСТИННОСТИ -->
+      <div class="tool-pane card" id="tool-truth">
+        <div class="card-head">
+          <span class="card-title">Таблицы истинности (офлайн)</span>
+          <span class="small muted">A, B, C</span>
+        </div>
+        <div class="field">
+          <label for="ttExpr">Логическая формула</label>
+          <input type="text" id="ttExpr" class="v12-input mono" value="!(A && B || !C)" placeholder="Например: !(A && B) || C" autocomplete="off">
+        </div>
+        <div class="tt-keys" id="ttKeys">
+          <button type="button" class="tt-key" data-ttins="A">A</button>
+          <button type="button" class="tt-key" data-ttins="B">B</button>
+          <button type="button" class="tt-key" data-ttins="C">C</button>
+          <button type="button" class="tt-key" data-ttins="¬">¬</button>
+          <button type="button" class="tt-key" data-ttins="∧">∧</button>
+          <button type="button" class="tt-key" data-ttins="∨">∨</button>
+          <button type="button" class="tt-key" data-ttins="→">→</button>
+          <button type="button" class="tt-key" data-ttins="↔">↔</button>
+          <button type="button" class="tt-key" data-ttins="(">(</button>
+          <button type="button" class="tt-key" data-ttins=")">)</button>
+          <button type="button" class="tt-key" id="ttClearBtn">C</button>
+        </div>
+        <div class="row mt-8">
+          <button type="button" class="btn btn-accent" id="ttBuildBtn">Построить таблицу</button>
+          <span class="small" id="ttErr" style="color:var(--danger)"></span>
+        </div>
+        <div class="tt-wrap" id="ttOut"></div>
+        <details class="more">
+          <summary>Подробнее</summary>
+          <div class="more-body">Безопасный парсер без eval. Поддерживаются переменные A, B, C и операторы: ¬ / ! (НЕ), ∧ / && / & (И), ∨ / || / | (ИЛИ), → / -> (импликация), ↔ / <-> (эквивалентность).</div>
+        </details>
+      </div>
+
+      <!-- МИНИ-КАЛЕНДАРЬ -->
+      <div class="tool-pane card" id="tool-cal">
+        <div class="card-head">
+          <span class="card-title">Календарь и дела</span>
+          <span class="small mono muted" id="calSelLabel"></span>
+        </div>
+        <div class="cal-head">
+          <button type="button" class="btn btn-sm" id="calPrev" aria-label="Предыдущий месяц">&lt;</button>
+          <strong style="font-size:14px" id="calMonthTitle"></strong>
+          <button type="button" class="btn btn-sm" id="calNext" aria-label="Следующий месяц">&gt;</button>
+        </div>
+        <div class="cal-dow"><span>ПН</span><span>ВТ</span><span>СР</span><span>ЧТ</span><span>ПТ</span><span>СБ</span><span>ВС</span></div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="card mt-12" style="background:var(--card-2)">
+          <div class="small" style="font-weight:600" id="calTasksTitle">Дела на день</div>
+          <form class="row mt-8" id="calTaskForm" autocomplete="off">
+            <input type="text" id="calTaskInput" class="v12-input grow" placeholder="Добавить дело..." autocomplete="off">
+            <button type="submit" class="btn btn-accent">+</button>
+          </form>
+          <div id="calTaskList" class="mt-8"></div>
+        </div>
+      </div>
     </section>
 
     <!-- 3D ПЕСОЧНИЦА -->
@@ -1631,6 +2258,9 @@ button, .subtab, nav.bnav, .seg, .brand, header.topbar, summary, .stat-tile, .tr
           <label class="row small text-2" style="cursor:pointer">
             <input type="checkbox" id="setUiSound"> Звук кликов UI
           </label>
+          <label class="row small text-2" style="cursor:pointer">
+            <input type="checkbox" id="setVacation"> Каникулы / без уроков
+          </label>
         </div>
       </div>
 
@@ -1638,13 +2268,23 @@ button, .subtab, nav.bnav, .seg, .brand, header.topbar, summary, .stat-tile, .tr
         <div class="card-head"><span class="card-title">Бэкап и офлайн PWA</span></div>
         <div class="row-wrap">
           <button class="btn btn-sm" id="btnExportJson">Экспорт JSON</button>
+          <button class="btn btn-sm" id="btnCopyJson">Копировать JSON</button>
           <button class="btn btn-sm" id="btnImportJson">Импорт JSON</button>
+          <button class="btn btn-sm" id="btnTogglePasteJson">Вставить JSON</button>
           <input type="file" id="importJsonFile" accept="application/json,.json" class="hidden">
           <button class="btn btn-sm" id="btnDlManifest">Скачать manifest.json</button>
           <button class="btn btn-sm" id="btnDlIcon">Скачать icon.png</button>
           <button class="btn btn-sm" id="btnDlSw">Скачать sw.js</button>
         </div>
-        <div class="small muted mt-8">Сервис-воркер: <span class="mono">personal-hub-v11</span>. Все данные хранятся локально в браузере.</div>
+        <div id="pasteJsonBox" class="hidden mt-8">
+          <textarea id="pasteJsonText" class="v12-input mono" rows="4" placeholder="Вставь JSON-бэкап сюда..."></textarea>
+          <div class="row mt-8">
+            <button type="button" class="btn btn-sm btn-accent" id="btnApplyPasteJson">Применить JSON</button>
+            <button type="button" class="btn btn-sm" id="btnCancelPasteJson">Отмена</button>
+          </div>
+        </div>
+        <div class="small muted mt-8" id="lastBackupInfo">Последний бэкап: ещё не делался</div>
+        <div class="small muted mt-8">Сервис-воркер: <span class="mono">personal-hub-v16</span>. Все данные хранятся локально в браузере.</div>
       </div>
 
       <div class="card mt-12">
@@ -1822,7 +2462,7 @@ const REF_ITEMS = [
   { t: 'ОФП и отдых', tags: 'офп тренировка отдых таймер день а б в', body: '<ul><li>Базовый отдых между подходами: 60-90 секунд; на сложных подходах 120 секунд.</li><li>Двойной тап по цифрам таймера ставит паузу или продолжает отсчёт.</li><li>Кнопка Авто 60с запускает таймер сразу при отметке упражнения.</li></ul>' },
   { t: 'Формулы (алгебра и логика)', tags: 'формулы алгебра логика not and or де морган квадрат', body: '<ul><li>ФСУ: (a+b)² = a² + 2ab + b², (a-b)² = a² - 2ab + b², a²-b² = (a-b)(a+b).</li><li>Дискриминант: D = b² - 4ac, корни: (-b ± sqrt(D)) / (2a).</li><li>Де Морган: NOT (A AND B) = NOT A OR NOT B; NOT (A OR B) = NOT A AND NOT B.</li><li>Приоритет логики: скобки -> NOT -> AND -> OR.</li></ul>' },
   { t: 'Жесты и горячие клавиши (3D)', tags: 'жесты клавиши 3d песочница undo redo', body: '<ul><li>Перетаскивание мышью/пальцем: вращение камеры (инструмент Выбрать или вне объекта).</li><li>Колёсико / щипок: масштаб.</li><li><span class="kbd">Ctrl+Z</span> / <span class="kbd">Ctrl+Y</span>: отмена и повтор в 3D.</li><li><span class="kbd">Delete</span>: удалить выбранный объект. <span class="kbd">R</span>: поворот на 45°.</li></ul>' },
-  { t: 'Установка как PWA', tags: 'pwa офлайн manifest sw.js iphone safari', body: '<ul><li>Скачай manifest.json, icon.png и sw.js из блока выше в одну папку с index.html.</li><li>Размести папку на HTTPS (или localhost). На iPhone в Safari: Поделиться -> На экран Домой.</li><li>Версия кэша сервис-воркера: <span class="mono">personal-hub-v11</span>.</li></ul>' }
+  { t: 'Установка как PWA', tags: 'pwa офлайн manifest sw.js iphone safari', body: '<ul><li>Скачай manifest.json, icon.png и sw.js из блока выше в одну папку с index.html.</li><li>Размести папку на HTTPS (или localhost). На iPhone в Safari: Поделиться -> На экран Домой.</li><li>Версия кэша сервис-воркера: <span class="mono">personal-hub-v16</span>.</li></ul>' }
 ];
 
 const TROPHIES = [
@@ -1858,6 +2498,31 @@ const TROPHIES = [
 
 const PALETTE = ['#d9534f','#e09132','#d8b740','#5ba35a','#3d91c9','#5d6cd6','#9b6ec2','#c4c8d0','#6e7782','#3f4650'];
 
+const DEFAULT_HOME_ORDER = ['now', 'qnote', 'week', 'sleep', 'cal', 'walk', 'sched', 'weather'];
+const HOME_CARD_LABELS = {
+  now: 'Сейчас',
+  qnote: 'Заметки',
+  week: 'Активность',
+  sleep: 'Сон',
+  cal: 'Календарь',
+  walk: 'Прогулки',
+  sched: 'Расписание',
+  weather: 'Погода'
+};
+function normalizeHomeOrder(arr) {
+  const valid = new Set(DEFAULT_HOME_ORDER);
+  const out = [];
+  if (Array.isArray(arr)) {
+    for (const k of arr) {
+      if (typeof k === 'string' && valid.has(k) && !out.includes(k)) out.push(k);
+    }
+  }
+  for (const k of DEFAULT_HOME_ORDER) {
+    if (!out.includes(k)) out.push(k);
+  }
+  return out;
+}
+
 function createDefaultState() {
   return {
     theme: 'dark',
@@ -1871,6 +2536,17 @@ function createDefaultState() {
     toolFavs: [],
     convCat: 'len',
     randList: '',
+    spoolPresets: [],
+    projects: [],
+    projFilter: 'all',
+    walkLog: [],
+    walkMode: 'km',
+    sleepStart: null,
+    sleepLog: [],
+    cheatTab: 'alg',
+    customStats: [],
+    vacationMode: false,
+    calTasks: {},
     spbCatFilter: 'all',
     refQuery: '',
     grades: '',
@@ -1885,6 +2561,8 @@ function createDefaultState() {
     quickNotes: [],
     quickNoteDraft: '',
     homeCollapsed: {},
+    homeOrder: DEFAULT_HOME_ORDER.slice(),
+    lastBackupAt: null,
     circuitSize: 4,
     circuitSolved: 0,
     circuitBest: 0,
@@ -1927,7 +2605,17 @@ function loadState() {
       schedule: (() => { const s = Object.assign({}, d.schedule); if (p.schedule && typeof p.schedule === 'object') { [1, 2, 3, 4, 5].forEach(k => { if (typeof p.schedule[k] === 'string' && p.schedule[k].trim()) s[k] = p.schedule[k]; }); } return s; })(),
       quickNotes: Array.isArray(p.quickNotes) ? p.quickNotes : [],
       quickNoteDraft: typeof p.quickNoteDraft === 'string' ? p.quickNoteDraft : '',
+      spoolPresets: Array.isArray(p.spoolPresets) ? p.spoolPresets : [],
+      projects: Array.isArray(p.projects) ? p.projects : [],
+      walkLog: Array.isArray(p.walkLog) ? p.walkLog : [],
+      sleepStart: typeof p.sleepStart === 'number' && Number.isFinite(p.sleepStart) ? p.sleepStart : null,
+      sleepLog: Array.isArray(p.sleepLog) ? p.sleepLog : [],
+      customStats: Array.isArray(p.customStats) ? p.customStats : [],
+      vacationMode: Boolean(p.vacationMode),
+      calTasks: p.calTasks && typeof p.calTasks === 'object' && !Array.isArray(p.calTasks) ? p.calTasks : {},
       homeCollapsed: p.homeCollapsed && typeof p.homeCollapsed === 'object' ? p.homeCollapsed : {},
+      homeOrder: normalizeHomeOrder(p.homeOrder),
+      lastBackupAt: typeof p.lastBackupAt === 'number' && Number.isFinite(p.lastBackupAt) ? p.lastBackupAt : null,
       spbItems: Array.isArray(p.spbItems) && p.spbItems.length ? p.spbItems : d.spbItems
     });
   } catch (e) {
@@ -1970,6 +2658,61 @@ function playTrophyChime() {
 }
 
 /* ---------- Toast & Confetti ---------- */
+function attachSwipeDismiss(el, opts = {}) {
+  const onDismiss = opts.onDismiss || (() => {});
+  const onHoldStart = opts.onHoldStart || null;
+  const onHoldEnd = opts.onHoldEnd || null;
+  const allowTapDismiss = !!opts.allowTapDismiss;
+  let sx = 0, sy = 0, dx = 0, dy = 0, active = false, pointerId = null, dismissed = false;
+
+  el.addEventListener('pointerdown', e => {
+    if (dismissed) return;
+    if (e.target.closest('button, a, input')) return;
+    active = true;
+    pointerId = e.pointerId;
+    sx = e.clientX;
+    sy = e.clientY;
+    dx = 0; dy = 0;
+    el.style.transition = 'none';
+    if (onHoldStart) onHoldStart();
+    try { el.setPointerCapture(e.pointerId); } catch (_) {}
+  });
+  el.addEventListener('pointermove', e => {
+    if (!active || e.pointerId !== pointerId || dismissed) return;
+    dx = e.clientX - sx;
+    dy = e.clientY - sy;
+    const clampedY = Math.min(24, dy);
+    const dist = Math.max(Math.abs(dx) / 140, Math.max(0, -clampedY) / 70);
+    el.style.transform = `translate(${dx}px, ${clampedY}px)`;
+    el.style.opacity = String(Math.max(0.2, 1 - dist * 0.8));
+  });
+  const finish = e => {
+    if (!active || (e && e.pointerId !== pointerId)) return;
+    active = false;
+    pointerId = null;
+    if (dismissed) return;
+    const swipedUp = dy < -34;
+    const swipedSide = Math.abs(dx) > 56;
+    const tapped = allowTapDismiss && Math.abs(dx) < 8 && Math.abs(dy) < 8;
+    if (swipedUp || swipedSide || tapped) {
+      dismissed = true;
+      el.style.transition = 'transform 180ms ease, opacity 180ms ease';
+      if (swipedUp) el.style.transform = `translate(${dx}px, -90px)`;
+      else if (swipedSide) el.style.transform = `translate(${dx > 0 ? 180 : -180}px, ${dy}px)`;
+      else el.style.transform = 'translateY(-12px)';
+      el.style.opacity = '0';
+      setTimeout(onDismiss, 170);
+      return;
+    }
+    el.style.transition = 'transform 160ms ease, opacity 160ms ease';
+    el.style.transform = '';
+    el.style.opacity = '';
+    if (onHoldEnd) onHoldEnd();
+  };
+  el.addEventListener('pointerup', finish);
+  el.addEventListener('pointercancel', finish);
+}
+
 function toast(title, sub = '', tier = '') {
   const wrap = $('toastWrap');
   const el = document.createElement('div');
@@ -1977,10 +2720,42 @@ function toast(title, sub = '', tier = '') {
   const icColor = tier ? `tier-${tier}` : '';
   el.innerHTML = `<svg class="ic ic-sm ${icColor}" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/></svg><div class="grow"><div style="font-weight:600">${esc(title)}</div>${sub ? `<div class="small muted">${esc(sub)}</div>` : ''}</div>`;
   wrap.appendChild(el);
-  setTimeout(() => {
+  let removed = false;
+  let timer = 0;
+  let remaining = 3000;
+  let startedAt = Date.now();
+  const dismiss = () => {
+    if (removed) return;
+    removed = true;
+    if (timer) { clearTimeout(timer); timer = 0; }
     el.style.opacity = '0';
     setTimeout(() => el.remove(), 180);
-  }, 3000);
+  };
+  const schedule = ms => {
+    if (timer) clearTimeout(timer);
+    startedAt = Date.now();
+    remaining = Math.max(400, ms);
+    timer = setTimeout(dismiss, remaining);
+  };
+  attachSwipeDismiss(el, {
+    allowTapDismiss: true,
+    onDismiss: () => {
+      if (removed) return;
+      removed = true;
+      if (timer) { clearTimeout(timer); timer = 0; }
+      el.remove();
+    },
+    onHoldStart: () => {
+      if (!timer) return;
+      clearTimeout(timer);
+      timer = 0;
+      remaining = Math.max(400, remaining - (Date.now() - startedAt));
+    },
+    onHoldEnd: () => {
+      if (!removed) schedule(remaining);
+    }
+  });
+  schedule(3000);
 }
 function esc(s) {
   return String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
@@ -2022,24 +2797,65 @@ function burstConfetti() {
 }
 
 /* ---------- Undo Toast (replaces confirm) ---------- */
-let undoTimer = 0, undoFn = null;
+let undoTimer = 0, undoFn = null, undoRemaining = 0, undoStartedAt = 0, undoTotalMs = 4500;
 function hideUndo() {
   if (undoTimer) { clearTimeout(undoTimer); undoTimer = 0; }
   undoFn = null;
-  $('undoBar').classList.add('hidden');
+  const ub = $('undoBar');
+  ub.style.transition = '';
+  ub.style.transform = '';
+  ub.style.opacity = '';
+  ub.classList.add('hidden');
+}
+function startUndoTimer(ms) {
+  if (undoTimer) clearTimeout(undoTimer);
+  const bar = $('undoProg');
+  undoTotalMs = Math.max(4500, undoTotalMs);
+  undoRemaining = Math.max(400, ms);
+  undoStartedAt = Date.now();
+  const ratio = Math.min(1, undoRemaining / undoTotalMs);
+  bar.style.transition = 'none';
+  bar.style.transform = `scaleX(${ratio})`;
+  void bar.offsetWidth;
+  bar.style.transition = `transform ${undoRemaining}ms linear`;
+  bar.style.transform = 'scaleX(0)';
+  undoTimer = setTimeout(hideUndo, undoRemaining);
 }
 function showUndo(msg, fn, ms = 4500) {
   hideUndo();
   undoFn = fn;
+  undoTotalMs = ms;
   $('undoMsg').textContent = msg;
-  const bar = $('undoProg');
-  bar.style.transition = 'none';
-  bar.style.transform = 'scaleX(1)';
   $('undoBar').classList.remove('hidden');
-  void bar.offsetWidth;
-  bar.style.transition = `transform ${ms}ms linear`;
-  bar.style.transform = 'scaleX(0)';
-  undoTimer = setTimeout(hideUndo, ms);
+  startUndoTimer(ms);
+}
+attachSwipeDismiss($('undoBar'), {
+  allowTapDismiss: false,
+  onDismiss: hideUndo,
+  onHoldStart: () => {
+    if (!undoTimer) return;
+    clearTimeout(undoTimer);
+    undoTimer = 0;
+    undoRemaining = Math.max(400, undoRemaining - (Date.now() - undoStartedAt));
+    const bar = $('undoProg');
+    bar.style.transition = 'none';
+    bar.style.transform = `scaleX(${Math.min(1, undoRemaining / undoTotalMs)})`;
+  },
+  onHoldEnd: () => {
+    if (undoFn) startUndoTimer(undoRemaining);
+  }
+});
+if ($('swUpdateBanner')) {
+  attachSwipeDismiss($('swUpdateBanner'), {
+    allowTapDismiss: false,
+    onDismiss: () => {
+      const b = $('swUpdateBanner');
+      b.style.transition = '';
+      b.style.transform = '';
+      b.style.opacity = '';
+      b.classList.add('hidden');
+    }
+  });
 }
 $('undoBtn').addEventListener('click', () => {
   const fn = undoFn;
@@ -2120,10 +2936,14 @@ function applyTheme() {
   $('themeIcon').innerHTML = dark
     ? '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>'
     : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
-  $('metaTheme').setAttribute('content', dark ? '#111317' : '#f4f5f7');
+  const themeCol = dark ? '#111317' : '#f4f5f7';
+  $('metaTheme').setAttribute('content', themeCol);
+  if ($('metaThemeDark')) $('metaThemeDark').setAttribute('content', themeCol);
+  if ($('metaThemeLight')) $('metaThemeLight').setAttribute('content', themeCol);
   qsa('#setThemeSeg button').forEach(b => b.classList.toggle('active', b.dataset.settheme === state.theme));
   qsa('#accentDots button').forEach(b => b.classList.toggle('active', b.dataset.setaccent === state.accent));
   $('setUiSound').checked = !!state.uiSound;
+  if ($('setVacation')) $('setVacation').checked = !!state.vacationMode;
   if (typeof s3d !== 'undefined' && s3d.active) s3d.draw();
 }
 $('btnThemeToggle').addEventListener('click', () => {
@@ -2139,6 +2959,15 @@ qsa('#accentDots button').forEach(b => b.addEventListener('click', () => {
 $('setUiSound').addEventListener('change', e => {
   state.uiSound = e.target.checked; saveState(); playClick();
 });
+if ($('setVacation')) {
+  $('setVacation').addEventListener('change', e => {
+    state.vacationMode = e.target.checked;
+    saveState();
+    renderSchedule();
+    playClick();
+    toast(state.vacationMode ? 'Режим каникул включён' : 'Расписание снова показано');
+  });
+}
 
 /* ---------- Navigation ---------- */
 let currentView = 'home';
@@ -2159,7 +2988,13 @@ function setView(name, fromInit = false) {
   if (name === 'home') renderHomeStats();
   if (!fromInit) playClick();
 }
-qsa('[data-nav]').forEach(el => el.addEventListener('click', () => setView(el.dataset.nav)));
+qsa('[data-nav]').forEach(el => el.addEventListener('click', () => {
+  if (el.closest('#bottomNav') && el.dataset.nav === currentView) {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+  setView(el.dataset.nav);
+}));
 
 const VIEW_ORDER = ['home', 'ofp', 'spb', 'tools', '3d', 'ref'];
 (function initSwipeNav() {
@@ -2407,6 +3242,41 @@ function renderNowContext() {
     btn.textContent = 'Звуки сна';
     nowActionFn = () => { setView('tools'); setTool('sound'); };
   }
+  renderNowTodayTasks();
+}
+function renderNowTodayTasks() {
+  const btn = $('nowTodayTasks');
+  if (!btn) return;
+  const todayStr = todayKey();
+  const tasks = (state.calTasks && Array.isArray(state.calTasks[todayStr])) ? state.calTasks[todayStr] : [];
+  const pending = tasks.filter(t => t && !t.done);
+  if (!pending.length) {
+    btn.classList.add('hidden');
+    btn.textContent = '';
+    return;
+  }
+  const firstText = String(pending[0].text || '').trim();
+  const shortText = firstText.length > 36 ? firstText.slice(0, 35) + '…' : firstText;
+  btn.textContent = `Сегодня дел: ${pending.length} (первое: ${shortText})`;
+  btn.classList.remove('hidden');
+}
+if ($('nowTodayTasks')) {
+  $('nowTodayTasks').addEventListener('click', () => {
+    const calCard = $('homeCalCard');
+    if (calCard) {
+      if (state.homeCollapsed && state.homeCollapsed.cal) {
+        state.homeCollapsed.cal = false;
+        saveState();
+        applyHomeCollapsed();
+      }
+      if (typeof calSelected === 'string') {
+        calSelected = todayKey();
+        if (typeof renderCalendar === 'function') renderCalendar();
+      }
+      calCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    playClick();
+  });
 }
 $('nowActionBtn').addEventListener('click', () => {
   if (typeof nowActionFn === 'function') nowActionFn();
@@ -2489,10 +3359,96 @@ $('clearQuickNote').addEventListener('click', () => {
 });
 syncClearBtn('quickNoteInput', 'clearQuickNote');
 
-function renderSchedule() {
+function matchCheatSubject(name) {
+  const s = String(name || '').toLowerCase();
+  if (s.includes('алгебр')) return { key: 'alg', label: 'Алгебра' };
+  if (s.includes('геометр')) return { key: 'geom', label: 'Геометрия' };
+  if (s.includes('хими')) return { key: 'chem', label: 'Химия' };
+  if (s.includes('русск')) return { key: 'rus', label: 'Русский язык' };
+  if (s.includes('информат')) return { key: 'inf', label: 'Информатика' };
+  return null;
+}
+function getSchedProgress(now) {
+  if (state.vacationMode || todayKey() >= '2026-12-26') return null;
+  const dow = now.getDay();
+  if (dow < 1 || dow > 5) return null;
+  const raw = (state.schedule && state.schedule[dow]) || '';
+  const lessons = raw.split(String.fromCharCode(10)).map(s => s.trim()).filter(Boolean);
+  const count = Math.min(lessons.length || BELL_SCHEDULE.length, BELL_SCHEDULE.length);
+  const mins = now.getHours() * 60 + now.getMinutes();
+  for (let i = 0; i < count; i++) {
+    const b = BELL_SCHEDULE[i];
+    if (mins >= b.start && mins < b.end) return (mins - b.start) / (b.end - b.start);
+    if (i < count - 1 && mins >= b.end && mins < BELL_SCHEDULE[i + 1].start) {
+      return (mins - b.end) / (BELL_SCHEDULE[i + 1].start - b.end);
+    }
+  }
+  return null;
+}
+function getSchedCheatTarget(now) {
+  if (state.vacationMode) return null;
+  if (todayKey() >= '2026-12-26') return null;
+  const dow = now.getDay();
+  if (dow < 1 || dow > 5) return null;
+  const raw = (state.schedule && state.schedule[dow]) || '';
+  const lessons = raw.split(String.fromCharCode(10)).map(s => s.trim()).filter(Boolean);
+  const count = Math.min(lessons.length, BELL_SCHEDULE.length);
+  if (!count) return null;
+  const mins = now.getHours() * 60 + now.getMinutes();
+  if (mins < BELL_SCHEDULE[0].start) return matchCheatSubject(lessons[0]);
+  for (let i = 0; i < count; i++) {
+    const b = BELL_SCHEDULE[i];
+    if (mins >= b.start && mins < b.end) return matchCheatSubject(lessons[i]);
+    if (i < count - 1 && mins >= b.end && mins < BELL_SCHEDULE[i + 1].start) return matchCheatSubject(lessons[i + 1]);
+  }
+  return null;
+}
+let activeSchedCheatKey = '';
+function renderSchedule(overrideNow) {
   const card = $('scheduleCard');
   if (!card) return;
-  const hidden = todayKey() >= '2026-12-26'; card.classList.toggle('hidden', hidden); const st = $('schedStatus'); if (st) st.textContent = hidden ? '' : getSchedStatus(new Date());
+  const now = overrideNow instanceof Date ? overrideNow : new Date();
+  const hidden = Boolean(state.vacationMode) || todayKey() >= '2026-12-26';
+  card.classList.toggle('hidden', hidden);
+  const st = $('schedStatus');
+  if (st) st.textContent = hidden ? '' : getSchedStatus(now);
+  const prog = $('schedProg'), fill = $('schedProgFill');
+  if (prog && fill) {
+    const frac = hidden ? null : getSchedProgress(now);
+    if (frac === null) {
+      prog.classList.add('hidden');
+      fill.style.width = '0%';
+    } else {
+      prog.classList.remove('hidden');
+      fill.style.width = Math.max(0, Math.min(100, Math.round(frac * 100))) + '%';
+    }
+  }
+  const cb = $('schedCheatBtn');
+  if (cb) {
+    const target = hidden ? null : getSchedCheatTarget(now);
+    if (target) {
+      activeSchedCheatKey = target.key;
+      cb.textContent = 'Шпаргалка: ' + target.label;
+      cb.classList.remove('hidden');
+    } else {
+      activeSchedCheatKey = '';
+      cb.classList.add('hidden');
+    }
+  }
+}
+const _scb = $('schedCheatBtn');
+if (_scb) {
+  _scb.addEventListener('click', e => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (!activeSchedCheatKey) return;
+    state.cheatTab = activeSchedCheatKey;
+    saveState();
+    renderCheats();
+    setView('tools');
+    setTool('cheats');
+    playClick();
+  });
 }
 let activeSchedDay = (() => {
   const d = new Date().getDay();
@@ -2838,7 +3794,14 @@ const TOOL_DEFS = [
   { id: 'breath', name: 'Дыхание' },
   { id: 'conv', name: 'Конвертер' },
   { id: 'rand', name: 'Рандомайзер' },
-  { id: 'sw', name: 'Секундомер' }
+  { id: 'sw', name: 'Секундомер' },
+  { id: 'projects', name: 'Проекты' },
+  { id: 'walk', name: 'Прогулки' },
+  { id: 'sleep', name: 'Сон' },
+  { id: 'cheats', name: 'Шпаргалки' },
+  { id: 'stats', name: 'Рекорды' },
+  { id: 'truth', name: 'Таблицы истинности' },
+  { id: 'cal', name: 'Календарь' }
 ];
 const STAR_SVG = '<svg class="fav-ic" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
 let activeTool = TOOL_DEFS.some(t => t.id === state.activeTool) ? state.activeTool : 'sound';
@@ -3009,6 +3972,945 @@ qsa('[data-mat]').forEach(b => b.addEventListener('click', () => {
   qsa('[data-mat]').forEach(x => x.classList.toggle('active', x === b));
   calc3d(); unlock('calc_used'); playClick();
 }));
+
+/* ---------- 3D Spool Presets ---------- */
+let activeSpoolId = '';
+function renderSpoolPresets() {
+  const wrap = $('spoolPresetList');
+  if (!wrap) return;
+  const list = Array.isArray(state.spoolPresets) ? state.spoolPresets : [];
+  if (!list.length) {
+    wrap.innerHTML = '<span class="small muted">Нет сохранённых катушек.</span>';
+    return;
+  }
+  wrap.innerHTML = list.map(p => {
+    const perKg = p.weight > 0 ? Math.round((p.price / p.weight) * 1000) : Math.round(p.price);
+    const on = p.id === activeSpoolId ? ' active' : '';
+    return `<div class="preset-chip${on}"><button type="button" class="preset-apply" data-spapply="${esc(p.id)}">${esc(p.name)} <span class="muted mono">${esc(perKg)} руб/кг</span></button><button type="button" class="preset-del" data-spdel="${esc(p.id)}" aria-label="Удалить пресет">x</button></div>`;
+  }).join('');
+  wrap.querySelectorAll('[data-spapply]').forEach(btn => btn.addEventListener('click', () => {
+    const p = (state.spoolPresets || []).find(x => x.id === btn.dataset.spapply);
+    if (!p) return;
+    activeSpoolId = p.id;
+    const perKg = p.weight > 0 ? Math.round((p.price / p.weight) * 1000) : Math.round(p.price);
+    $('cSpool').value = perKg;
+    qsa('[data-mat]').forEach(x => x.classList.remove('active'));
+    $('spoolAppliedHint').textContent = `${p.name} (${p.price} руб. / ${p.weight} г)`;
+    calc3d();
+    renderSpoolPresets();
+    playClick();
+  }));
+  wrap.querySelectorAll('[data-spdel]').forEach(btn => btn.addEventListener('click', () => {
+    const id = btn.dataset.spdel;
+    const idx = (state.spoolPresets || []).findIndex(x => x.id === id);
+    if (idx < 0) return;
+    const removed = state.spoolPresets[idx];
+    state.spoolPresets.splice(idx, 1);
+    if (activeSpoolId === id) activeSpoolId = '';
+    saveState();
+    renderSpoolPresets();
+    playClick();
+    showUndo('Пресет удалён', () => {
+      state.spoolPresets.splice(Math.min(idx, state.spoolPresets.length), 0, removed);
+      saveState();
+      renderSpoolPresets();
+    });
+  }));
+}
+$('spoolPresetForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('spName').value.trim();
+  const price = parseFloat($('spPrice').value);
+  const weight = parseFloat($('spWeight').value) || 1000;
+  if (!name || !Number.isFinite(price) || price < 0 || !Number.isFinite(weight) || weight <= 0) {
+    toast('Заполни название, цену и вес');
+    return;
+  }
+  if (!Array.isArray(state.spoolPresets)) state.spoolPresets = [];
+  const p = { id: 'sp_' + Date.now() + '_' + Math.floor(Math.random() * 1000), name, price, weight };
+  state.spoolPresets.push(p);
+  $('spName').value = '';
+  $('spPrice').value = '';
+  $('spWeight').value = '1000';
+  saveState();
+  renderSpoolPresets();
+  playClick();
+  toast('Пресет сохранён', `${name}: ${price} руб. / ${weight} г`);
+});
+
+/* ---------- Project Backlog ---------- */
+const PROJ_STATUS_ORDER = ['active', 'paused', 'done'];
+const PROJ_STATUS_LABEL = { active: 'В работе', paused: 'Пауза', done: 'Готово' };
+const PROJ_STATUS_BADGE = { active: 'badge-accent', paused: 'badge-warn', done: 'badge-ok' };
+function renderProjects() {
+  const filt = state.projFilter || 'all';
+  qsa('#projFilterSeg button').forEach(b => b.classList.toggle('active', b.dataset.pfilt === filt));
+  const all = Array.isArray(state.projects) ? state.projects : [];
+  $('projCountHint').textContent = `Проектов: ${all.length}`;
+  const vis = filt === 'all' ? all : all.filter(p => (p.status || 'active') === filt);
+  const wrap = $('projList');
+  if (!vis.length) {
+    wrap.innerHTML = '<div class="small muted" style="padding:8px 2px">Пока пусто. Добавь свой проект выше.</div>';
+    return;
+  }
+  wrap.innerHTML = vis.map(p => {
+    const st = PROJ_STATUS_LABEL[p.status] ? p.status : 'active';
+    const pct = Math.max(0, Math.min(100, Number(p.progress) || 0));
+    return `<div class="item-card" data-projid="${esc(p.id)}">
+      <div class="between" style="flex-wrap:wrap;gap:6px">
+        <strong style="font-size:14px">${esc(p.name)}</strong>
+        <div class="row">
+          <button type="button" class="badge ${PROJ_STATUS_BADGE[st]}" data-projst="${esc(p.id)}" title="Переключить статус">${PROJ_STATUS_LABEL[st]}</button>
+          <button type="button" class="btn-del-row" data-projdel="${esc(p.id)}" aria-label="Удалить проект">x</button>
+        </div>
+      </div>
+      <div class="row mt-8">
+        <div class="progress grow"><i data-projbar="${esc(p.id)}" style="width:${pct}%"></i></div>
+        <span class="mono small" style="min-width:38px;text-align:right" data-projpct="${esc(p.id)}">${pct}%</span>
+      </div>
+      <input type="range" min="0" max="100" step="5" value="${pct}" data-projrng="${esc(p.id)}" style="width:100%;margin-top:6px" aria-label="Прогресс ${esc(p.name)}">
+      <div class="field mt-8">
+        <label>Следующая задача</label>
+        <input type="text" class="v12-input" data-projnext="${esc(p.id)}" value="${esc(p.nextStep || '')}" placeholder="Что сделать дальше..." autocomplete="off">
+      </div>
+    </div>`;
+  }).join('');
+  wrap.querySelectorAll('[data-projst]').forEach(btn => btn.addEventListener('click', () => {
+    const p = state.projects.find(x => x.id === btn.dataset.projst);
+    if (!p) return;
+    const i = PROJ_STATUS_ORDER.indexOf(p.status || 'active');
+    p.status = PROJ_STATUS_ORDER[(i + 1) % PROJ_STATUS_ORDER.length];
+    if (p.status === 'done') p.progress = 100;
+    saveState();
+    renderProjects();
+    playClick();
+  }));
+  wrap.querySelectorAll('[data-projrng]').forEach(rng => rng.addEventListener('input', () => {
+    const id = rng.dataset.projrng;
+    const p = state.projects.find(x => x.id === id);
+    if (!p) return;
+    const val = Math.max(0, Math.min(100, Number(rng.value) || 0));
+    p.progress = val;
+    if (val === 100) p.status = 'done';
+    const bar = wrap.querySelector(`[data-projbar="${id}"]`);
+    const pctEl = wrap.querySelector(`[data-projpct="${id}"]`);
+    if (bar) bar.style.width = `${val}%`;
+    if (pctEl) pctEl.textContent = `${val}%`;
+    saveState();
+  }));
+  wrap.querySelectorAll('[data-projrng]').forEach(rng => rng.addEventListener('change', () => renderProjects()));
+  wrap.querySelectorAll('[data-projnext]').forEach(inp => inp.addEventListener('input', () => {
+    const p = state.projects.find(x => x.id === inp.dataset.projnext);
+    if (!p) return;
+    p.nextStep = inp.value;
+    saveState();
+  }));
+  wrap.querySelectorAll('[data-projdel]').forEach(btn => btn.addEventListener('click', () => {
+    const idx = state.projects.findIndex(x => x.id === btn.dataset.projdel);
+    if (idx < 0) return;
+    const removed = state.projects[idx];
+    state.projects.splice(idx, 1);
+    saveState();
+    renderProjects();
+    playClick();
+    showUndo('Проект удалён', () => {
+      state.projects.splice(Math.min(idx, state.projects.length), 0, removed);
+      saveState();
+      renderProjects();
+    });
+  }));
+}
+qsa('#projFilterSeg button').forEach(b => b.addEventListener('click', () => {
+  state.projFilter = b.dataset.pfilt;
+  saveState();
+  renderProjects();
+  playClick();
+}));
+$('projAddForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('projName').value.trim();
+  const nextStep = $('projNext').value.trim();
+  if (!name) { toast('Укажи название проекта'); return; }
+  if (!Array.isArray(state.projects)) state.projects = [];
+  state.projects.unshift({ id: 'pr_' + Date.now() + '_' + Math.floor(Math.random() * 1000), name, progress: 0, nextStep, status: 'active' });
+  $('projName').value = '';
+  $('projNext').value = '';
+  saveState();
+  renderProjects();
+  playClick();
+  toast('Проект добавлен');
+});
+
+/* ---------- Walk Distance Calculator & Log ---------- */
+function calcWalkMetrics() {
+  const mode = state.walkMode === 'steps' ? 'steps' : 'km';
+  const val = Math.max(0, parseFloat($('walkVal').value) || 0);
+  const pace = Math.max(3, Math.min(30, parseFloat($('walkPace').value) || 11));
+  const stepCm = Math.max(40, Math.min(120, parseFloat($('walkStepCm').value) || 75));
+  const km = mode === 'km' ? val : (val * stepCm) / 100000;
+  const steps = mode === 'steps' ? Math.round(val) : Math.round((km * 100000) / stepCm);
+  const timeMin = km * pace;
+  const speed = pace > 0 ? 60 / pace : 0;
+  return { km, steps, pace, timeMin, speed };
+}
+function fmtWalkTime(min) {
+  const total = Math.round(min);
+  const h = Math.floor(total / 60);
+  const m = total % 60;
+  return h > 0 ? `${h} ч ${m} мин` : `${m} мин`;
+}
+function renderWalk() {
+  const mode = state.walkMode === 'steps' ? 'steps' : 'km';
+  qsa('#walkModeSeg button').forEach(b => b.classList.toggle('active', b.dataset.wmode === mode));
+  $('walkValLbl').textContent = mode === 'km' ? 'Дистанция (км)' : 'Количество шагов';
+  $('walkVal').setAttribute('inputmode', mode === 'km' ? 'decimal' : 'numeric');
+  $('walkVal').setAttribute('step', mode === 'km' ? '0.1' : '100');
+  if (!$('walkDate').value) $('walkDate').value = todayKey();
+  const m = calcWalkMetrics();
+  $('walkOutKm').textContent = `${m.km.toFixed(2)} км`;
+  $('walkOutSteps').textContent = m.steps.toLocaleString('ru-RU');
+  $('walkOutTime').textContent = fmtWalkTime(m.timeMin);
+  $('walkOutSpeed').textContent = `${m.speed.toFixed(1)} км/ч`;
+
+  const log = Array.isArray(state.walkLog) ? state.walkLog : [];
+  const totalKm = log.reduce((s, r) => s + (Number(r.km) || 0), 0);
+  $('walkSummary').textContent = `Всего: ${totalKm.toFixed(1)} км (${log.length})`;
+  if ($('homeWalkMonthKm') || $('homeWalkLast')) {
+    const curMonth = todayKey().slice(0, 7);
+    const monthKm = log.filter(r => typeof r.date === 'string' && r.date.startsWith(curMonth)).reduce((s, r) => s + (Number(r.km) || 0), 0);
+    if ($('homeWalkMonthKm')) $('homeWalkMonthKm').textContent = `${monthKm.toFixed(1)} км за мес.`;
+    if ($('homeWalkLast')) {
+      if (log.length) {
+        const last = log[0];
+        $('homeWalkLast').textContent = `Последняя: ${Number(last.km).toFixed(2)} км · ${Number(last.steps).toLocaleString('ru-RU')} шагов (${last.date})`;
+      } else {
+        $('homeWalkLast').textContent = 'Записей пока нет.';
+      }
+    }
+  }
+  const wrap = $('walkLogList');
+  if (!log.length) {
+    wrap.innerHTML = '<div class="small muted">Записей пока нет.</div>';
+    return;
+  }
+  wrap.innerHTML = log.map(r => `<div class="log-row">
+    <div class="grow">
+      <div class="mono" style="font-weight:600">${Number(r.km).toFixed(2)} км <span class="muted" style="font-weight:400">· ${Number(r.steps).toLocaleString('ru-RU')} шагов</span></div>
+      <div class="small muted">${esc(r.date)} · ${fmtWalkTime(r.timeMin)} · темп ${Number(r.pace).toFixed(1)} мин/км</div>
+    </div>
+    <button type="button" class="btn-del-row" data-walkdel="${esc(r.id)}" aria-label="Удалить прогулку">x</button>
+  </div>`).join('');
+  wrap.querySelectorAll('[data-walkdel]').forEach(btn => btn.addEventListener('click', () => {
+    const idx = state.walkLog.findIndex(x => x.id === btn.dataset.walkdel);
+    if (idx < 0) return;
+    const removed = state.walkLog[idx];
+    state.walkLog.splice(idx, 1);
+    saveState();
+    renderWalk();
+    playClick();
+    showUndo('Прогулка удалена', () => {
+      state.walkLog.splice(Math.min(idx, state.walkLog.length), 0, removed);
+      saveState();
+      renderWalk();
+    });
+  }));
+}
+qsa('#walkModeSeg button').forEach(b => b.addEventListener('click', () => {
+  const prev = calcWalkMetrics();
+  state.walkMode = b.dataset.wmode;
+  $('walkVal').value = state.walkMode === 'steps' ? String(prev.steps || 5000) : prev.km.toFixed(1);
+  saveState();
+  renderWalk();
+  playClick();
+}));
+['walkVal', 'walkPace', 'walkStepCm'].forEach(id => $(id).addEventListener('input', renderWalk));
+$('walkSaveBtn').addEventListener('click', () => {
+  const m = calcWalkMetrics();
+  if (m.km <= 0) { toast('Укажи дистанцию больше 0'); return; }
+  const date = $('walkDate').value || todayKey();
+  if (!Array.isArray(state.walkLog)) state.walkLog = [];
+  state.walkLog.unshift({ id: 'wk_' + Date.now() + '_' + Math.floor(Math.random() * 1000), date, km: Number(m.km.toFixed(2)), steps: m.steps, pace: m.pace, timeMin: Math.round(m.timeMin) });
+  saveState();
+  renderWalk();
+  playClick();
+  toast('Прогулка сохранена', `${m.km.toFixed(2)} км`);
+});
+
+/* ---------- Sleep Tracker ---------- */
+function fmtSleepTime(ts) {
+  const d = new Date(ts);
+  return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+}
+function dateOffsetKey(daysAgo) {
+  const d = new Date();
+  d.setHours(12, 0, 0, 0);
+  d.setDate(d.getDate() - daysAgo);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+function renderSleep() {
+  if (!$('slDate').value) $('slDate').value = todayKey();
+  const sleeping = typeof state.sleepStart === 'number' && state.sleepStart > 0;
+  $('btnSleepStart').disabled = sleeping;
+  $('btnSleepEnd').disabled = !sleeping;
+  if (sleeping) {
+    const mins = Math.max(0, Math.round((Date.now() - state.sleepStart) / 60000));
+    $('sleepStatus').textContent = `Сон начат в ${fmtSleepTime(state.sleepStart)} (${Math.floor(mins / 60)} ч ${mins % 60} мин).`;
+  } else {
+    $('sleepStatus').textContent = 'Сейчас не отслеживается.';
+  }
+
+  const log = Array.isArray(state.sleepLog) ? state.sleepLog : [];
+  const days = [];
+  for (let i = 6; i >= 0; i--) {
+    const key = dateOffsetKey(i);
+    const hrs = log.filter(r => r.date === key).reduce((s, r) => s + (Number(r.hours) || 0), 0);
+    const lbl = key.slice(8, 10) + '.' + key.slice(5, 7);
+    days.push({ key, lbl, hrs });
+  }
+  const nonZero = days.filter(d => d.hrs > 0);
+  const avg = nonZero.length ? nonZero.reduce((s, d) => s + d.hrs, 0) / nonZero.length : 0;
+  $('sleepAvg').textContent = nonZero.length ? `Среднее (7 дн.): ${avg.toFixed(1)} ч` : 'Среднее (7 дн.): --';
+  const maxH = Math.max(9, ...days.map(d => d.hrs));
+  const chartHtml = days.map(d => {
+    const pct = d.hrs > 0 ? Math.min(100, Math.round((d.hrs / maxH) * 100)) : 0;
+    const cls = d.hrs === 0 ? 'empty' : (d.hrs < 7 ? 'short' : '');
+    return `<div class="bar-col">
+      <span class="bar-val">${d.hrs > 0 ? d.hrs.toFixed(1) : ''}</span>
+      <div class="bar-track"><div class="bar-fill ${cls}" style="height:${pct}%"></div></div>
+      <span class="bar-lbl">${d.lbl}</span>
+    </div>`;
+  }).join('');
+  $('sleepChart').innerHTML = chartHtml;
+  if ($('homeSleepChart')) $('homeSleepChart').innerHTML = chartHtml;
+  if ($('homeSleepStart')) $('homeSleepStart').disabled = sleeping;
+  if ($('homeSleepEnd')) $('homeSleepEnd').disabled = !sleeping;
+  if ($('homeSleepAvg')) $('homeSleepAvg').textContent = nonZero.length ? `~${avg.toFixed(1)} ч/д` : '--';
+  if ($('homeSleepLast')) {
+    if (sleeping) {
+      $('homeSleepLast').textContent = $('sleepStatus').textContent;
+    } else if (log.length) {
+      const last = log[0];
+      $('homeSleepLast').textContent = `Последний: ${Number(last.hours).toFixed(1)} ч (${last.range || last.date})`;
+    } else {
+      $('homeSleepLast').textContent = 'Записей сна пока нет.';
+    }
+  }
+
+  const listWrap = $('sleepLogList');
+  if (!log.length) {
+    listWrap.innerHTML = '<div class="small muted">Записей сна пока нет.</div>';
+    return;
+  }
+  listWrap.innerHTML = log.slice(0, 14).map(r => `<div class="log-row">
+    <div class="grow">
+      <div class="mono" style="font-weight:600">${Number(r.hours).toFixed(1)} ч <span class="muted" style="font-weight:400">· ${esc(r.range || '')}</span></div>
+      <div class="small muted">${esc(r.date)}</div>
+    </div>
+    <button type="button" class="btn-del-row" data-sldel="${esc(r.id)}" aria-label="Удалить запись сна">x</button>
+  </div>`).join('');
+  listWrap.querySelectorAll('[data-sldel]').forEach(btn => btn.addEventListener('click', () => {
+    const idx = state.sleepLog.findIndex(x => x.id === btn.dataset.sldel);
+    if (idx < 0) return;
+    const removed = state.sleepLog[idx];
+    state.sleepLog.splice(idx, 1);
+    saveState();
+    renderSleep();
+    playClick();
+    showUndo('Запись сна удалена', () => {
+      state.sleepLog.splice(Math.min(idx, state.sleepLog.length), 0, removed);
+      saveState();
+      renderSleep();
+    });
+  }));
+}
+function sleepStartAction() {
+  state.sleepStart = Date.now();
+  saveState();
+  renderSleep();
+  playClick();
+  toast('Спокойной ночи', `Зафиксировано: ${fmtSleepTime(state.sleepStart)}`);
+}
+function sleepEndAction() {
+  if (!state.sleepStart) return;
+  const endTs = Date.now();
+  const hours = Math.max(0.1, Number(((endTs - state.sleepStart) / 3600000).toFixed(2)));
+  const range = `${fmtSleepTime(state.sleepStart)}–${fmtSleepTime(endTs)}`;
+  if (!Array.isArray(state.sleepLog)) state.sleepLog = [];
+  state.sleepLog.unshift({ id: 'sl_' + Date.now() + '_' + Math.floor(Math.random() * 1000), date: todayKey(), startTs: state.sleepStart, endTs, hours, range });
+  state.sleepStart = null;
+  saveState();
+  renderSleep();
+  playClick();
+  toast('Доброе утро', `Записано: ${hours.toFixed(1)} ч`);
+}
+$('btnSleepStart').addEventListener('click', sleepStartAction);
+$('btnSleepEnd').addEventListener('click', sleepEndAction);
+if ($('homeSleepStart')) $('homeSleepStart').addEventListener('click', sleepStartAction);
+if ($('homeSleepEnd')) $('homeSleepEnd').addEventListener('click', sleepEndAction);
+$('sleepManualForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const date = $('slDate').value || todayKey();
+  const st = $('slStart').value;
+  const en = $('slEnd').value;
+  if (!st || !en) { toast('Укажи время начала и подъёма'); return; }
+  const [sh, sm] = st.split(':').map(Number);
+  const [eh, em] = en.split(':').map(Number);
+  let mins = (eh * 60 + em) - (sh * 60 + sm);
+  if (mins <= 0) mins += 1440;
+  const hours = Number((mins / 60).toFixed(2));
+  if (!Array.isArray(state.sleepLog)) state.sleepLog = [];
+  state.sleepLog.unshift({ id: 'sl_' + Date.now() + '_' + Math.floor(Math.random() * 1000), date, hours, range: `${st}–${en}` });
+  saveState();
+  renderSleep();
+  playClick();
+  toast('Запись сна добавлена', `${hours.toFixed(1)} ч`);
+});
+
+/* ---------- Offline Cheat Sheets (Шпаргалки) ---------- */
+const CHEAT_DATA = {
+  alg: `
+    <div class="cheat-block">
+      <h4>Дискриминант (ax² + bx + c = 0)</h4>
+      <div class="mono">D = b² - 4ac</div>
+      <ul>
+        <li><b>D &gt; 0</b>: два корня — <span class="mono">x₁,₂ = (-b ± √D) / (2a)</span></li>
+        <li><b>D = 0</b>: один корень — <span class="mono">x = -b / (2a)</span></li>
+        <li><b>D &lt; 0</b>: действительных корней нет</li>
+      </ul>
+    </div>
+    <div class="cheat-block">
+      <h4>Теорема Виета</h4>
+      <div class="mono">x₁ + x₂ = -b / a,  x₁ · x₂ = c / a</div>
+      <div class="small muted">Для приведённого (a = 1): x₁ + x₂ = -b, x₁ · x₂ = c.</div>
+    </div>
+    <div class="cheat-block">
+      <h4>Неполные квадратные уравнения</h4>
+      <ul>
+        <li><b>c = 0</b> (<span class="mono">ax² + bx = 0</span>): <span class="mono">x(ax + b) = 0</span> → x₁ = 0, x₂ = -b/a</li>
+        <li><b>b = 0</b> (<span class="mono">ax² + c = 0</span>): <span class="mono">x² = -c/a</span> (если -c/a &gt; 0, то x = ±√(-c/a))</li>
+        <li><b>b = c = 0</b> (<span class="mono">ax² = 0</span>): единственный корень x = 0</li>
+      </ul>
+    </div>
+    <div class="cheat-block">
+      <h4>Формулы сокращённого умножения (ФСУ)</h4>
+      <div class="mono">(a + b)² = a² + 2ab + b²</div>
+      <div class="mono">(a - b)² = a² - 2ab + b²</div>
+      <div class="mono">a² - b² = (a - b)(a + b)</div>
+    </div>`,
+  geom: `
+    <div class="cheat-block">
+      <h4>Площади фигур</h4>
+      <ul>
+        <li>Квадрат: <span class="mono">S = a²</span></li>
+        <li>Прямоугольник: <span class="mono">S = a · b</span></li>
+        <li>Параллелограмм: <span class="mono">S = a · h = a · b · sin α</span></li>
+        <li>Треугольник: <span class="mono">S = ½ · a · h = ½ · a · b · sin γ</span></li>
+        <li>Прямоугольный треугольник: <span class="mono">S = ½ · a · b</span> (по катетам)</li>
+        <li>Ромб: <span class="mono">S = ½ · d₁ · d₂ = a · h</span></li>
+        <li>Трапеция: <span class="mono">S = ½ · (a + b) · h</span></li>
+      </ul>
+    </div>
+    <div class="cheat-block">
+      <h4>Теорема Пифагора и отношение площадей</h4>
+      <div class="mono">c² = a² + b²</div>
+      <ul>
+        <li><b>Равные высоты:</b> площади относятся как основания (<span class="mono">S₁ / S₂ = a₁ / a₂</span>).</li>
+        <li><b>Равный угол:</b> площади относятся как произведения сторон, заключающих угол (<span class="mono">S₁ / S₂ = (a₁b₁) / (a₂b₂)</span>).</li>
+      </ul>
+    </div>
+    <div class="cheat-block">
+      <h4>Тригонометрия прямоугольного треугольника</h4>
+      <div class="mono">sin α = a / c · cos α = b / c · tg α = a / b · ctg α = b / a</div>
+      <table class="cheat-table">
+        <tr><th></th><th>30°</th><th>45°</th><th>60°</th></tr>
+        <tr><th>sin</th><td class="mono">1/2</td><td class="mono">√2/2</td><td class="mono">√3/2</td></tr>
+        <tr><th>cos</th><td class="mono">√3/2</td><td class="mono">√2/2</td><td class="mono">1/2</td></tr>
+        <tr><th>tg</th><td class="mono">√3/3</td><td class="mono">1</td><td class="mono">√3</td></tr>
+        <tr><th>ctg</th><td class="mono">√3</td><td class="mono">1</td><td class="mono">√3/3</td></tr>
+      </table>
+    </div>`,
+  chem: `
+    <div class="cheat-block">
+      <h4>Постоянные валентности</h4>
+      <ul>
+        <li><b>I:</b> H, Li, Na, K, F (Ag)</li>
+        <li><b>II:</b> O, Be, Mg, Ca, Ba, Zn</li>
+        <li><b>III:</b> B, Al</li>
+      </ul>
+    </div>
+    <div class="cheat-block">
+      <h4>Расчёт валентности в бинарном соединении A<sub>x</sub>B<sub>y</sub></h4>
+      <div class="mono">V(A) = (V(B) · y) / x</div>
+      <div class="small muted">Сумма единиц валентности атомов A равна сумме единиц валентности атомов B.</div>
+    </div>
+    <div class="cheat-block">
+      <h4>4 типа оксидов</h4>
+      <ul>
+        <li><b>Несолеобразующие:</b> CO, NO, N₂O, SiO</li>
+        <li><b>Основные:</b> оксиды металлов I–II вал. (Na₂O, CaO, MgO)</li>
+        <li><b>Кислотные:</b> оксиды неметаллов и металлов V–VII вал. (CO₂, SO₂, SO₃, P₂O₅, CrO₃)</li>
+        <li><b>Амфотерные:</b> BeO, ZnO, Al₂O₃, Cr₂O₃, Fe₂O₃</li>
+      </ul>
+    </div>
+    <div class="cheat-block">
+      <h4>Основные классы неорганических соединений</h4>
+      <ul>
+        <li><b>Оксиды:</b> Э<sub>x</sub>O<sub>y</sub> (два элемента, один — кислород)</li>
+        <li><b>Основания:</b> Me(OH)<sub>n</sub></li>
+        <li><b>Кислоты:</b> H<sub>n</sub>R (водород + кислотный остаток)</li>
+        <li><b>Соли:</b> Me<sub>x</sub>R<sub>y</sub> (металл + кислотный остаток)</li>
+      </ul>
+    </div>`,
+  rus: `
+    <div class="cheat-block">
+      <h4>§16 Подлежащее и способы его выражения</h4>
+      <ul>
+        <li><b>Одно слово:</b> сущ. в И. п., мест. в И. п., числ., прил./прич. в значении сущ., инфинитив, междометие/наречие.</li>
+        <li><b>Неделимые словосочетания:</b> числ. + сущ. (<i>три книги</i>), неопред. мест. + сущ. (<i>несколько дней</i>), <i>много/мало/ряд/часть + Р. п.</i>, <i>кто-то из / каждый из</i>, географические названия и устойчивые обороты.</li>
+      </ul>
+    </div>
+    <div class="cheat-block">
+      <h4>3 главные ловушки</h4>
+      <ul>
+        <li><b>И. п. vs В. п.:</b> у неодуш. сущ. формы совпадают (<i>День сменяет ночь</i> — кто действует = подлежащее «день», а «ночь» = дополнение В. п.).</li>
+        <li><b>«Брат с сестрой пошли / пошёл»:</b> если сказуемое во мн. ч. (<i>пошли</i>) — подлежащее всё сочетание <i>«брат с сестрой»</i>; если в ед. ч. (<i>пошёл</i>) — только <i>«брат»</i>.</li>
+        <li><b>Инфинитив:</b> в роли подлежащего отвечает на «что?» и часто стоит перед тире или сказуемым (<i>Учиться — всегда пригодится</i>).</li>
+      </ul>
+    </div>`,
+  inf: `
+    <div class="cheat-block">
+      <h4>Логические операции (приоритет: скобки &gt; НЕ &gt; И &gt; ИЛИ)</h4>
+      <table class="cheat-table">
+        <tr><th>A</th><th>B</th><th>НЕ A</th><th>A И B</th><th>A ИЛИ B</th></tr>
+        <tr><td class="mono">0</td><td class="mono">0</td><td class="mono">1</td><td class="mono">0</td><td class="mono">0</td></tr>
+        <tr><td class="mono">0</td><td class="mono">1</td><td class="mono">1</td><td class="mono">0</td><td class="mono">1</td></tr>
+        <tr><td class="mono">1</td><td class="mono">0</td><td class="mono">0</td><td class="mono">0</td><td class="mono">1</td></tr>
+        <tr><td class="mono">1</td><td class="mono">1</td><td class="mono">0</td><td class="mono">1</td><td class="mono">1</td></tr>
+      </table>
+    </div>
+    <div class="cheat-block">
+      <h4>Формула включений-исключений</h4>
+      <div class="mono">|A ∪ B| = |A| + |B| - |A ∩ B|</div>
+      <div class="small muted mt-8">Для трёх множеств: |A|+|B|+|C|-|A∩B|-|A∩C|-|B∩C|+|A∩B∩C|.</div>
+    </div>
+    <div class="cheat-block">
+      <h4>Степени двойки до 2¹⁰</h4>
+      <div class="mono" style="line-height:1.7">2⁰=1 · 2¹=2 · 2²=4 · 2³=8 · 2⁴=16 · 2⁵=32<br>2⁶=64 · 2⁷=128 · 2⁸=256 · 2⁹=512 · 2¹⁰=1024</div>
+    </div>`
+};
+function renderCheats() {
+  const key = CHEAT_DATA[state.cheatTab] ? state.cheatTab : 'alg';
+  state.cheatTab = key;
+  qsa('#cheatTabs button').forEach(b => b.classList.toggle('active', b.dataset.cheat === key));
+  $('cheatBody').innerHTML = CHEAT_DATA[key];
+}
+qsa('#cheatTabs button').forEach(b => b.addEventListener('click', () => {
+  state.cheatTab = b.dataset.cheat;
+  saveState();
+  renderCheats();
+  playClick();
+}));
+
+/* ---------- Custom Records & Stats (empty default) ---------- */
+function renderStats() {
+  const wrap = $('statsList');
+  const list = Array.isArray(state.customStats) ? state.customStats : [];
+  if (!list.length) {
+    wrap.innerHTML = '<div class="small muted" style="padding:8px 2px">Пока пусто. Нажми «+ Характеристика», чтобы начать отслеживать свой показатель.</div>';
+    return;
+  }
+  wrap.innerHTML = list.map(st => {
+    const entries = Array.isArray(st.entries) ? st.entries.slice().sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id)) : [];
+    const rule = st.rule === 'min' ? 'min' : 'max';
+    const unit = st.unit ? ' ' + st.unit : '';
+    let bestStr = '--';
+    let deltaHtml = '<span class="delta-flat">нужно 2 замера</span>';
+    if (entries.length) {
+      const vals = entries.map(e => Number(e.value));
+      const best = rule === 'min' ? Math.min(...vals) : Math.max(...vals);
+      bestStr = `${Number(best.toFixed(2))}${unit}`;
+      if (entries.length >= 2) {
+        const last = vals[vals.length - 1];
+        const prev = vals[vals.length - 2];
+        const diff = Number((last - prev).toFixed(2));
+        if (diff === 0) deltaHtml = '<span class="delta-flat">0</span>';
+        else {
+          const improved = rule === 'min' ? diff < 0 : diff > 0;
+          const sign = diff > 0 ? '+' : '';
+          deltaHtml = `<span class="${improved ? 'delta-good' : 'delta-bad'}">${sign}${diff}${unit} (${improved ? 'рост' : 'спад'})</span>`;
+        }
+      }
+    }
+    const recent = entries.slice(-10);
+    const maxV = recent.length ? Math.max(...recent.map(e => Math.abs(Number(e.value))), 0.001) : 1;
+    const minV = recent.length ? Math.min(...recent.map(e => Number(e.value))) : 0;
+    const barsHtml = recent.length ? recent.map(e => {
+      const v = Number(e.value);
+      const pct = maxV === minV ? 60 : Math.max(12, Math.round((Math.abs(v) / maxV) * 100));
+      return `<div class="bar-col">
+        <span class="bar-val">${Number(v.toFixed(1))}</span>
+        <div class="bar-track"><div class="bar-fill" style="height:${pct}%"></div></div>
+        <span class="bar-lbl">${e.date.slice(8, 10)}.${e.date.slice(5, 7)}</span>
+      </div>`;
+    }).join('') : '<div class="small muted" style="padding:6px 0">Нет замеров.</div>';
+    const histRows = entries.slice().reverse().map(e => `<div class="log-row">
+      <span class="mono">${Number(e.value)}${esc(unit)}</span>
+      <span class="small muted grow">${esc(e.date)}</span>
+      <button type="button" class="btn-del-row" data-stedel="${esc(st.id)}" data-entid="${esc(e.id)}" aria-label="Удалить замер">x</button>
+    </div>`).join('');
+    return `<div class="item-card" data-statid="${esc(st.id)}">
+      <div class="between" style="flex-wrap:wrap;gap:6px">
+        <div>
+          <strong style="font-size:14px">${esc(st.name)}</strong>
+          <span class="badge" style="margin-left:6px">${rule === 'min' ? 'меньше лучше' : 'больше лучше'}</span>
+        </div>
+        <button type="button" class="btn-del-row" data-stdel="${esc(st.id)}" aria-label="Удалить характеристику">x</button>
+      </div>
+      <div class="between mt-8" style="flex-wrap:wrap;gap:6px">
+        <div class="small">Рекорд: <strong class="mono">${esc(bestStr)}</strong></div>
+        <div class="small">К предыдущему: ${deltaHtml}</div>
+      </div>
+      <div class="bar-chart-dyn mt-8">${barsHtml}</div>
+      <form class="grid-3 mt-8" data-staddform="${esc(st.id)}" autocomplete="off">
+        <input type="number" class="v12-input" inputmode="decimal" step="any" data-stval="${esc(st.id)}" placeholder="Значение" autocomplete="off">
+        <input type="date" class="v12-input" data-stdate="${esc(st.id)}" value="${todayKey()}">
+        <button type="submit" class="btn btn-accent">+ Замер</button>
+      </form>
+      ${entries.length ? `<details class="more"><summary>История замеров (${entries.length})</summary><div class="more-body">${histRows}</div></details>` : ''}
+    </div>`;
+  }).join('');
+
+  wrap.querySelectorAll('[data-stdel]').forEach(btn => btn.addEventListener('click', () => {
+    const idx = state.customStats.findIndex(x => x.id === btn.dataset.stdel);
+    if (idx < 0) return;
+    const removed = state.customStats[idx];
+    state.customStats.splice(idx, 1);
+    saveState();
+    renderStats();
+    playClick();
+    showUndo('Характеристика удалена', () => {
+      state.customStats.splice(Math.min(idx, state.customStats.length), 0, removed);
+      saveState();
+      renderStats();
+    });
+  }));
+  wrap.querySelectorAll('[data-staddform]').forEach(form => form.addEventListener('submit', e => {
+    e.preventDefault();
+    const sid = form.dataset.staddform;
+    const st = state.customStats.find(x => x.id === sid);
+    if (!st) return;
+    const valInp = form.querySelector(`[data-stval="${sid}"]`);
+    const dateInp = form.querySelector(`[data-stdate="${sid}"]`);
+    const val = parseFloat(valInp.value);
+    if (!Number.isFinite(val)) { toast('Укажи числовое значение'); return; }
+    const date = (dateInp && dateInp.value) || todayKey();
+    if (!Array.isArray(st.entries)) st.entries = [];
+    st.entries.push({ id: 'en_' + Date.now() + '_' + Math.floor(Math.random() * 1000), date, value: val });
+    saveState();
+    renderStats();
+    playClick();
+    toast('Замер добавлен', `${st.name}: ${val}${st.unit ? ' ' + st.unit : ''}`);
+  }));
+  wrap.querySelectorAll('[data-stedel]').forEach(btn => btn.addEventListener('click', () => {
+    const st = state.customStats.find(x => x.id === btn.dataset.stedel);
+    if (!st || !Array.isArray(st.entries)) return;
+    const idx = st.entries.findIndex(x => x.id === btn.dataset.entid);
+    if (idx < 0) return;
+    const removed = st.entries[idx];
+    st.entries.splice(idx, 1);
+    saveState();
+    renderStats();
+    playClick();
+    showUndo('Замер удалён', () => {
+      st.entries.splice(Math.min(idx, st.entries.length), 0, removed);
+      saveState();
+      renderStats();
+    });
+  }));
+}
+$('btnToggleStatForm').addEventListener('click', () => {
+  $('statCreateForm').classList.toggle('hidden');
+  playClick();
+});
+$('btnCancelStatForm').addEventListener('click', () => {
+  $('statCreateForm').classList.add('hidden');
+  playClick();
+});
+$('statCreateForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('stName').value.trim();
+  const unit = $('stUnit').value.trim();
+  const rule = $('stRule').value === 'min' ? 'min' : 'max';
+  if (!name) { toast('Укажи название характеристики'); return; }
+  if (!Array.isArray(state.customStats)) state.customStats = [];
+  state.customStats.unshift({ id: 'cs_' + Date.now() + '_' + Math.floor(Math.random() * 1000), name, unit, rule, entries: [] });
+  $('stName').value = '';
+  $('stUnit').value = '';
+  $('statCreateForm').classList.add('hidden');
+  saveState();
+  renderStats();
+  playClick();
+  toast('Характеристика создана', name);
+});
+
+/* ---------- Truth Table Generator (safe parser, no eval) ---------- */
+function ttTokenize(expr) {
+  const tokens = [];
+  let i = 0;
+  while (i < expr.length) {
+    const ch = expr[i];
+    if (/\s/.test(ch)) { i++; continue; }
+    if (ch === '(' || ch === ')') { tokens.push({ t: ch }); i++; continue; }
+    if (ch === '¬' || ch === '!') { tokens.push({ t: 'NOT' }); i++; continue; }
+    if (ch === '∧' || ch === '&') {
+      if (ch === '&' && expr[i + 1] === '&') i++;
+      tokens.push({ t: 'AND' }); i++; continue;
+    }
+    if (ch === '∨' || ch === '|') {
+      if (ch === '|' && expr[i + 1] === '|') i++;
+      tokens.push({ t: 'OR' }); i++; continue;
+    }
+    if (ch === '→') { tokens.push({ t: 'IMP' }); i++; continue; }
+    if (ch === '-' && expr[i + 1] === '>') { tokens.push({ t: 'IMP' }); i += 2; continue; }
+    if (ch === '↔') { tokens.push({ t: 'EQV' }); i++; continue; }
+    if (ch === '<' && expr[i + 1] === '-' && expr[i + 2] === '>') { tokens.push({ t: 'EQV' }); i += 3; continue; }
+    if (/[A-Ca-c]/.test(ch)) {
+      const up = ch.toUpperCase();
+      tokens.push({ t: 'VAR', v: up }); i++; continue;
+    }
+    throw new Error('Неизвестный символ: ' + ch);
+  }
+  return tokens;
+}
+function ttParse(tokens) {
+  let pos = 0;
+  const peek = () => tokens[pos];
+  const consume = () => tokens[pos++];
+  function parseEqv() {
+    let left = parseImp();
+    while (peek() && peek().t === 'EQV') { consume(); const right = parseImp(); left = { k: 'EQV', l: left, r: right, label: `(${left.label} ↔ ${right.label})` }; }
+    return left;
+  }
+  function parseImp() {
+    let left = parseOr();
+    if (peek() && peek().t === 'IMP') { consume(); const right = parseImp(); left = { k: 'IMP', l: left, r: right, label: `(${left.label} → ${right.label})` }; }
+    return left;
+  }
+  function parseOr() {
+    let left = parseAnd();
+    while (peek() && peek().t === 'OR') { consume(); const right = parseAnd(); left = { k: 'OR', l: left, r: right, label: `(${left.label} ∨ ${right.label})` }; }
+    return left;
+  }
+  function parseAnd() {
+    let left = parseNot();
+    while (peek() && peek().t === 'AND') { consume(); const right = parseNot(); left = { k: 'AND', l: left, r: right, label: `(${left.label} ∧ ${right.label})` }; }
+    return left;
+  }
+  function parseNot() {
+    if (peek() && peek().t === 'NOT') { consume(); const a = parseNot(); return { k: 'NOT', a, label: `¬${a.label}` }; }
+    return parsePrimary();
+  }
+  function parsePrimary() {
+    const tk = peek();
+    if (!tk) throw new Error('Ожидалась переменная или "("');
+    if (tk.t === 'VAR') { consume(); return { k: 'VAR', v: tk.v, label: tk.v }; }
+    if (tk.t === '(') {
+      consume();
+      const inner = parseEqv();
+      if (!peek() || peek().t !== ')') throw new Error('Не хватает закрывающей ")"');
+      consume();
+      return inner;
+    }
+    throw new Error('Лишний оператор в выражении');
+  }
+  if (!tokens.length) throw new Error('Введите формулу');
+  const ast = parseEqv();
+  if (pos < tokens.length) throw new Error('Лишние символы в конце формулы');
+  return ast;
+}
+function ttEval(node, env, map) {
+  let val;
+  if (node.k === 'VAR') val = env[node.v];
+  else if (node.k === 'NOT') val = ttEval(node.a, env, map) ? 0 : 1;
+  else if (node.k === 'AND') { const lv = ttEval(node.l, env, map); const rv = ttEval(node.r, env, map); val = (lv && rv) ? 1 : 0; }
+  else if (node.k === 'OR') { const lv = ttEval(node.l, env, map); const rv = ttEval(node.r, env, map); val = (lv || rv) ? 1 : 0; }
+  else if (node.k === 'IMP') { const a = ttEval(node.l, env, map); const b = ttEval(node.r, env, map); val = (!a || b) ? 1 : 0; }
+  else if (node.k === 'EQV') val = (ttEval(node.l, env, map) === ttEval(node.r, env, map)) ? 1 : 0;
+  if (node.k !== 'VAR') map[node.label] = val;
+  return val;
+}
+function ttCollect(node, vars, subs) {
+  if (node.k === 'VAR') { vars.add(node.v); return; }
+  if (node.k === 'NOT') ttCollect(node.a, vars, subs);
+  else { ttCollect(node.l, vars, subs); ttCollect(node.r, vars, subs); }
+  if (!subs.includes(node.label)) subs.push(node.label);
+}
+function renderTruthTable() {
+  const err = $('ttErr'), out = $('ttOut');
+  if (!err || !out) return;
+  const raw = ($('ttExpr').value || '').trim();
+  err.textContent = '';
+  try {
+    const ast = ttParse(ttTokenize(raw));
+    const vSet = new Set();
+    const subs = [];
+    ttCollect(ast, vSet, subs);
+    const vars = Array.from(vSet).sort();
+    if (!vars.length) throw new Error('Добавьте переменную A, B или C');
+    const rows = 1 << vars.length;
+    const finalLabel = subs[subs.length - 1];
+    let html = '<table class="tt-table"><thead><tr>' +
+      vars.map(v => `<th>${esc(v)}</th>`).join('') +
+      subs.map(s => `<th class="${s === finalLabel ? 'tt-res-col' : ''}">${esc(s)}</th>`).join('') +
+      '</tr></thead><tbody>';
+    for (let m = 0; m < rows; m++) {
+      const env = {};
+      vars.forEach((v, idx) => { env[v] = (m >> (vars.length - 1 - idx)) & 1; });
+      const vals = {};
+      ttEval(ast, env, vals);
+      html += '<tr>' +
+        vars.map(v => `<td>${env[v]}</td>`).join('') +
+        subs.map(s => {
+          const val = vals[s];
+          const cls = s === finalLabel ? (val ? 'tt-res-1' : 'tt-res-0') : '';
+          return `<td class="${cls}">${val}</td>`;
+        }).join('') +
+        '</tr>';
+    }
+    html += '</tbody></table>';
+    out.innerHTML = html;
+  } catch (e) {
+    out.innerHTML = '';
+    err.textContent = e.message || 'Ошибка в формуле';
+  }
+}
+$('ttBuildBtn').addEventListener('click', () => { renderTruthTable(); playClick(); });
+$('ttExpr').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); renderTruthTable(); } });
+$('ttClearBtn').addEventListener('click', () => { $('ttExpr').value = ''; $('ttOut').innerHTML = ''; $('ttErr').textContent = ''; playClick(); });
+qsa('#ttKeys [data-ttins]').forEach(b => b.addEventListener('click', () => {
+  const inp = $('ttExpr');
+  const s = b.dataset.ttins;
+  const st = inp.selectionStart ?? inp.value.length;
+  const en = inp.selectionEnd ?? inp.value.length;
+  inp.value = inp.value.slice(0, st) + s + inp.value.slice(en);
+  inp.focus();
+  playClick();
+}));
+
+/* ---------- Mini-Calendar & Daily Tasks ---------- */
+const CAL_MONTHS = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+let calCursor = new Date();
+calCursor = new Date(calCursor.getFullYear(), calCursor.getMonth(), 1);
+let calSelected = todayKey();
+function fmtYmd(y, m, d) {
+  return `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+}
+function renderCalendar() {
+  const grid = $('calGrid');
+  if (!grid) return;
+  const y = calCursor.getFullYear(), m = calCursor.getMonth();
+  $('calMonthTitle').textContent = `${CAL_MONTHS[m]} ${y}`;
+  $('calSelLabel').textContent = calSelected;
+  const today = todayKey();
+  const tasksMap = state.calTasks && typeof state.calTasks === 'object' ? state.calTasks : {};
+  const firstDow = (new Date(y, m, 1).getDay() + 6) % 7; // Mon=0..Sun=6
+  const daysInMonth = new Date(y, m + 1, 0).getDate();
+  const prevDays = new Date(y, m, 0).getDate();
+  let cells = '';
+  for (let i = 0; i < 42; i++) {
+    let cy = y, cm = m, cd, other = false;
+    if (i < firstDow) {
+      cd = prevDays - firstDow + 1 + i; cm = m - 1; if (cm < 0) { cm = 11; cy--; } other = true;
+    } else if (i >= firstDow + daysInMonth) {
+      cd = i - firstDow - daysInMonth + 1; cm = m + 1; if (cm > 11) { cm = 0; cy++; } other = true;
+    } else {
+      cd = i - firstDow + 1;
+    }
+    const key = fmtYmd(cy, cm, cd);
+    const hasTasks = Array.isArray(tasksMap[key]) && tasksMap[key].length > 0;
+    const cls = ['cal-cell', other ? 'other' : '', key === today ? 'today' : '', key === calSelected ? 'sel' : ''].filter(Boolean).join(' ');
+    cells += `<button type="button" class="${cls}" data-calday="${key}"><span>${cd}</span>${hasTasks ? '<span class="cal-dot"></span>' : ''}</button>`;
+  }
+  const bindGrid = (el) => {
+    if (!el) return;
+    el.innerHTML = cells;
+    el.querySelectorAll('[data-calday]').forEach(btn => btn.addEventListener('click', () => {
+      calSelected = btn.dataset.calday;
+      renderCalendar();
+      playClick();
+    }));
+  };
+  bindGrid(grid);
+  bindGrid($('homeCalGrid'));
+  if ($('homeCalMonthTitle')) $('homeCalMonthTitle').textContent = `${CAL_MONTHS[m]} ${y}`;
+  if ($('homeCalSelLabel')) $('homeCalSelLabel').textContent = calSelected;
+  renderCalTasks();
+}
+function renderCalTasksInto(wrap, titleEl, idPrefix) {
+  if (!wrap) return;
+  if (titleEl) titleEl.textContent = `Дела на ${calSelected}`;
+  const list = (state.calTasks && Array.isArray(state.calTasks[calSelected])) ? state.calTasks[calSelected] : [];
+  if (!list.length) {
+    wrap.innerHTML = '<div class="small muted">На этот день дел нет.</div>';
+    return;
+  }
+  wrap.innerHTML = list.map(t => `<div class="check-item ${t.done ? 'done' : ''}">
+    <input type="checkbox" id="${idPrefix}_${esc(t.id)}" data-ctid="${esc(t.id)}" ${t.done ? 'checked' : ''}>
+    <label class="item-label" for="${idPrefix}_${esc(t.id)}">${esc(t.text)}</label>
+    <button type="button" class="btn-del-row" data-ctdel="${esc(t.id)}" aria-label="Удалить дело">x</button>
+  </div>`).join('');
+  wrap.querySelectorAll('[data-ctid]').forEach(cb => cb.addEventListener('change', e => {
+    const it = (state.calTasks[calSelected] || []).find(x => x.id === e.target.dataset.ctid);
+    if (!it) return;
+    it.done = e.target.checked;
+    saveState(); renderCalTasks(); playClick();
+  }));
+  wrap.querySelectorAll('[data-ctdel]').forEach(btn => btn.addEventListener('click', () => {
+    const arr = state.calTasks[calSelected];
+    if (!Array.isArray(arr)) return;
+    const idx = arr.findIndex(x => x.id === btn.dataset.ctdel);
+    if (idx < 0) return;
+    const removed = arr[idx];
+    const dayKey = calSelected;
+    arr.splice(idx, 1);
+    if (!arr.length) delete state.calTasks[dayKey];
+    saveState(); renderCalendar(); playClick();
+    showUndo('Дело удалено', () => {
+      if (!Array.isArray(state.calTasks[dayKey])) state.calTasks[dayKey] = [];
+      state.calTasks[dayKey].splice(Math.min(idx, state.calTasks[dayKey].length), 0, removed);
+      saveState(); renderCalendar();
+    });
+  }));
+}
+function renderCalTasks() {
+  if (typeof renderNowTodayTasks === 'function') renderNowTodayTasks();
+  renderCalTasksInto($('calTaskList'), $('calTasksTitle'), 'ct');
+  renderCalTasksInto($('homeCalTaskList'), $('homeCalTasksTitle'), 'hct');
+}
+$('calPrev').addEventListener('click', () => { calCursor = new Date(calCursor.getFullYear(), calCursor.getMonth() - 1, 1); renderCalendar(); playClick(); });
+$('calNext').addEventListener('click', () => { calCursor = new Date(calCursor.getFullYear(), calCursor.getMonth() + 1, 1); renderCalendar(); playClick(); });
+if ($('homeCalPrev')) $('homeCalPrev').addEventListener('click', () => { calCursor = new Date(calCursor.getFullYear(), calCursor.getMonth() - 1, 1); renderCalendar(); playClick(); });
+if ($('homeCalNext')) $('homeCalNext').addEventListener('click', () => { calCursor = new Date(calCursor.getFullYear(), calCursor.getMonth() + 1, 1); renderCalendar(); playClick(); });
+if ($('homeCalTaskForm')) $('homeCalTaskForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const txt = $('homeCalTaskInput').value.trim();
+  if (!txt) return;
+  if (!state.calTasks || typeof state.calTasks !== 'object') state.calTasks = {};
+  if (!Array.isArray(state.calTasks[calSelected])) state.calTasks[calSelected] = [];
+  state.calTasks[calSelected].push({ id: 'ct_' + Date.now() + '_' + Math.floor(Math.random() * 1000), text: txt, done: false });
+  $('homeCalTaskInput').value = '';
+  saveState(); renderCalendar(); playClick();
+});
+$('calTaskForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const txt = $('calTaskInput').value.trim();
+  if (!txt) return;
+  if (!state.calTasks || typeof state.calTasks !== 'object') state.calTasks = {};
+  if (!Array.isArray(state.calTasks[calSelected])) state.calTasks[calSelected] = [];
+  state.calTasks[calSelected].push({ id: 'ct_' + Date.now() + '_' + Math.floor(Math.random() * 1000), text: txt, done: false });
+  $('calTaskInput').value = '';
+  saveState(); renderCalendar(); playClick();
+});
 
 /* ---------- Scratchpad ---------- */
 function checkNoteAuto() {
@@ -3230,11 +5132,38 @@ qsa('[data-bcopy]').forEach(b => b.addEventListener('click', () => {
 
 /* ---------- Study Timer (Pomodoro) ---------- */
 let pWork = 25, pBreak = 5, pIsWork = true, pLeft = 25 * 60, pInt = 0;
+let wakeLockSentinel = null;
+function needWakeLock() {
+  const swActive = typeof swRunning !== 'undefined' && swRunning;
+  return Boolean(pInt) || swActive;
+}
+async function syncWakeLock() {
+  try {
+    if (!('wakeLock' in navigator) || !navigator.wakeLock) return;
+    if (needWakeLock() && !document.hidden) {
+      if (!wakeLockSentinel) {
+        wakeLockSentinel = await navigator.wakeLock.request('screen');
+        wakeLockSentinel.addEventListener('release', () => { wakeLockSentinel = null; });
+      }
+    } else if (wakeLockSentinel) {
+      const s = wakeLockSentinel;
+      wakeLockSentinel = null;
+      await s.release();
+    }
+  } catch (e) {
+    wakeLockSentinel = null;
+  }
+}
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && needWakeLock()) syncWakeLock();
+  else if (document.hidden && wakeLockSentinel) syncWakeLock();
+});
 function renderPomo() {
   $('pomoPhase').textContent = pIsWork ? 'Работа' : 'Отдых';
   $('pomoDisplay').textContent = fmtSec(pLeft);
   $('pomoToggle').textContent = pInt ? 'Пауза' : 'Старт';
   $('pomoCycles').textContent = `Циклов: ${state.pomoCycles || 0}`;
+  syncWakeLock();
 }
 function stopPomo() {
   if (pInt) { clearInterval(pInt); pInt = 0; }
@@ -3627,9 +5556,65 @@ function dlFile(name, content, type = 'text/plain') {
   document.body.appendChild(a); a.click();
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 200);
 }
+function applyImportedState(rawText) {
+  let p;
+  try {
+    p = JSON.parse(String(rawText || '').trim());
+  } catch (err) {
+    toast('Ошибка JSON', 'Проверь корректность формата');
+    return false;
+  }
+  if (!p || typeof p !== 'object' || Array.isArray(p)) {
+    toast('Неверный формат', 'Ожидается JSON-объект бэкапа');
+    return false;
+  }
+  openConfirm('Импорт бэкапа', 'Текущие данные будут заменены содержимым JSON. Продолжить?', () => {
+    state = Object.assign(createDefaultState(), p);
+    saveState(); applyTheme(); renderCountdown(); renderOfp(); renderSpb(); renderNote(); renderGrades();
+    renderRef(state.refQuery || ''); $('refSearch').value = state.refQuery || '';
+    renderSpoolPresets(); renderProjects(); renderWalk(); renderSleep(); renderCheats(); renderStats(); renderTruthTable(); renderCalendar(); renderSchedule(); renderHomeStats();
+    const box = $('pasteJsonBox'); if (box) box.classList.add('hidden');
+    toast('Бэкап загружен');
+  });
+  return true;
+}
+function renderLastBackup() {
+  const el = $('lastBackupInfo');
+  if (!el) return;
+  const ts = state.lastBackupAt;
+  if (!ts || typeof ts !== 'number') {
+    el.textContent = 'Последний бэкап: ещё не делался';
+    return;
+  }
+  const diffDays = Math.floor((Date.now() - ts) / 86400000);
+  if (diffDays <= 0) el.textContent = 'Последний бэкап: сегодня';
+  else if (diffDays === 1) el.textContent = 'Последний бэкап: вчера';
+  else el.textContent = `Последний бэкап: ${diffDays} дн. назад`;
+}
+renderLastBackup();
 $('btnExportJson').addEventListener('click', () => {
+  state.lastBackupAt = Date.now();
+  saveState();
+  renderLastBackup();
   dlFile('personal-hub-backup.json', JSON.stringify(state, null, 2), 'application/json');
   toast('Бэкап экспортирован');
+});
+$('btnCopyJson').addEventListener('click', () => {
+  const txt = JSON.stringify(state, null, 2);
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => toast('JSON скопирован')).catch(() => fallbackCopy(txt));
+  } else fallbackCopy(txt);
+});
+$('btnTogglePasteJson').addEventListener('click', () => {
+  $('pasteJsonBox').classList.toggle('hidden');
+  playClick();
+});
+$('btnCancelPasteJson').addEventListener('click', () => {
+  $('pasteJsonBox').classList.add('hidden');
+  playClick();
+});
+$('btnApplyPasteJson').addEventListener('click', () => {
+  applyImportedState($('pasteJsonText').value);
 });
 $('btnImportJson').addEventListener('click', () => $('importJsonFile').click());
 $('importJsonFile').addEventListener('change', e => {
@@ -3640,7 +5625,7 @@ $('importJsonFile').addEventListener('change', e => {
       const p = JSON.parse(String(r.result));
       if (typeof p !== 'object' || !p) throw new Error();
       state = Object.assign(createDefaultState(), p);
-      saveState(); applyTheme(); renderCountdown(); renderOfp(); renderSpb(); renderNote(); renderGrades(); renderRef(state.refQuery || ''); $('refSearch').value = state.refQuery || ''; renderHomeStats();
+      saveState(); applyTheme(); renderCountdown(); renderOfp(); renderSpb(); renderNote(); renderGrades(); renderRef(state.refQuery || ''); $('refSearch').value = state.refQuery || ''; renderSpoolPresets(); renderProjects(); renderWalk(); renderSleep(); renderCheats(); renderStats(); renderTruthTable(); renderCalendar(); renderSchedule(); renderHomeStats();
       toast('Бэкап загружен');
     } catch (err) { toast('Ошибка чтения JSON'); }
   };
@@ -3677,7 +5662,7 @@ $('btnDlIcon').addEventListener('click', () => {
   }, 'image/png');
 });
 $('btnDlSw').addEventListener('click', () => {
-  const sw = `const CACHE = 'personal-hub-v11';
+  const sw = `const CACHE = 'personal-hub-v16';
 const ASSETS = ['./', './index.html', './manifest.json', './icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
@@ -4530,6 +6515,7 @@ function updateSwButtons() {
   $('swDisplay').classList.toggle('running', swRunning);
   $('swLap').disabled = !swRunning && !hasTime;
   $('swReset').disabled = !hasTime && !swRunning;
+  if (typeof syncWakeLock === 'function') syncWakeLock();
 }
 $('swToggle').addEventListener('click', () => {
   if (swRunning) {
@@ -4594,6 +6580,307 @@ if (schedCardEl) {
   });
 }
 applyHomeCollapsed();
+
+// Reorderable Home cards & Compact Mode (persisted in localStorage)
+const homeSortableEl = $('homeSortableList');
+const btnHomeOrder = $('btnHomeOrder');
+const btnHomeOrderReset = $('btnHomeOrderReset');
+const btnHomeCompact = $('btnHomeCompact');
+const homeOrderHint = $('homeOrderHint');
+let homeSortMode = false;
+
+function allHomeCardsCollapsed() {
+  const map = state.homeCollapsed || {};
+  return DEFAULT_HOME_ORDER.every(k => !!map[k]);
+}
+
+function syncHomeCompactBtn() {
+  if (!btnHomeCompact) return;
+  const allClosed = allHomeCardsCollapsed();
+  btnHomeCompact.textContent = allClosed ? 'Развернуть все' : 'Компактный режим';
+  btnHomeCompact.setAttribute('aria-pressed', allClosed ? 'true' : 'false');
+  btnHomeCompact.classList.toggle('btn-accent', allClosed);
+}
+
+if (btnHomeCompact) {
+  btnHomeCompact.addEventListener('click', () => {
+    const collapseAll = !allHomeCardsCollapsed();
+    if (!state.homeCollapsed || typeof state.homeCollapsed !== 'object') state.homeCollapsed = {};
+    DEFAULT_HOME_ORDER.forEach(k => { state.homeCollapsed[k] = collapseAll; });
+    saveState();
+    applyHomeCollapsed();
+    syncHomeCompactBtn();
+    playClick();
+  });
+}
+
+// Keep compact button state synced when individual cards toggle
+qsa('[data-htoggle]').forEach(btn => btn.addEventListener('click', () => syncHomeCompactBtn()));
+if (schedCardEl) schedCardEl.addEventListener('toggle', () => syncHomeCompactBtn());
+syncHomeCompactBtn();
+
+if ($('btnHomeWalkOpen')) {
+  $('btnHomeWalkOpen').addEventListener('click', () => {
+    setView('tools');
+    setTool('walk');
+    playClick();
+  });
+}
+
+function ensureHomeOrderControls() {
+  if (!homeSortableEl) return;
+  qsa('#homeSortableList > [data-hcard]').forEach(card => {
+    if (card.querySelector('.horder-controls')) return;
+    const key = card.dataset.hcard;
+    const bar = document.createElement('div');
+    bar.className = 'horder-controls';
+    bar.innerHTML = `<button type="button" class="horder-handle" data-hdrag="${esc(key)}" aria-label="Перетащить">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="7" x2="19" y2="7"/><line x1="5" y1="12" x2="19" y2="12"/><line x1="5" y1="17" x2="19" y2="17"/></svg>
+      </button>
+      <span class="horder-label">${esc(HOME_CARD_LABELS[key] || key)}</span>
+      <button type="button" class="horder-btn" data-hmove="up" data-hkey="${esc(key)}" aria-label="Выше">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+      </button>
+      <button type="button" class="horder-btn" data-hmove="down" data-hkey="${esc(key)}" aria-label="Ниже">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>`;
+    const summaryEl = card.tagName === 'DETAILS' ? card.querySelector(':scope > summary') : null;
+    if (summaryEl) {
+      summaryEl.parentNode.insertBefore(bar, summaryEl);
+    } else {
+      card.insertBefore(bar, card.firstChild);
+    }
+  });
+}
+
+function getHomeOrderFromDOM() {
+  if (!homeSortableEl) return DEFAULT_HOME_ORDER.slice();
+  return qsa('#homeSortableList > [data-hcard]').map(el => el.dataset.hcard);
+}
+
+function syncHomeOrderButtons() {
+  if (!homeSortableEl) return;
+  const cards = qsa('#homeSortableList > [data-hcard]');
+  cards.forEach((card, idx) => {
+    const up = card.querySelector('[data-hmove="up"]');
+    const dn = card.querySelector('[data-hmove="down"]');
+    if (up) up.disabled = idx === 0;
+    if (dn) dn.disabled = idx === cards.length - 1;
+  });
+}
+
+function applyHomeOrder() {
+  if (!homeSortableEl) return;
+  ensureHomeOrderControls();
+  const order = normalizeHomeOrder(state.homeOrder);
+  state.homeOrder = order;
+  const cardMap = {};
+  qsa('#homeSortableList > [data-hcard]').forEach(el => { cardMap[el.dataset.hcard] = el; });
+  order.forEach(k => {
+    if (cardMap[k]) homeSortableEl.appendChild(cardMap[k]);
+  });
+  syncHomeOrderButtons();
+}
+
+function setHomeSortMode(on) {
+  homeSortMode = !!on;
+  if (homeSortableEl) homeSortableEl.classList.toggle('is-sorting', homeSortMode);
+  if (btnHomeOrder) {
+    btnHomeOrder.textContent = homeSortMode ? 'Готово' : 'Порядок';
+    btnHomeOrder.setAttribute('aria-pressed', homeSortMode ? 'true' : 'false');
+    btnHomeOrder.classList.toggle('btn-accent', homeSortMode);
+  }
+  if (btnHomeOrderReset) btnHomeOrderReset.classList.toggle('hidden', !homeSortMode);
+  if (homeOrderHint) homeOrderHint.classList.toggle('hidden', !homeSortMode);
+  syncHomeOrderButtons();
+}
+
+function moveHomeCard(key, dir) {
+  if (!homeSortableEl) return;
+  const order = normalizeHomeOrder(state.homeOrder);
+  const idx = order.indexOf(key);
+  if (idx === -1) return;
+  const target = dir === 'up' ? idx - 1 : idx + 1;
+  if (target < 0 || target >= order.length) return;
+  const tmp = order[idx];
+  order[idx] = order[target];
+  order[target] = tmp;
+  state.homeOrder = order;
+  saveState();
+  applyHomeOrder();
+  playClick();
+}
+
+if (btnHomeOrder) {
+  btnHomeOrder.addEventListener('click', () => {
+    setHomeSortMode(!homeSortMode);
+    playClick();
+  });
+}
+if (btnHomeOrderReset) {
+  btnHomeOrderReset.addEventListener('click', () => {
+    state.homeOrder = DEFAULT_HOME_ORDER.slice();
+    saveState();
+    applyHomeOrder();
+    playClick();
+    toast('Порядок сброшен');
+  });
+}
+if (homeSortableEl) {
+  homeSortableEl.addEventListener('click', e => {
+    const moveBtn = e.target.closest('[data-hmove]');
+    if (!moveBtn) return;
+    e.preventDefault();
+    e.stopPropagation();
+    moveHomeCard(moveBtn.dataset.hkey, moveBtn.dataset.hmove);
+  });
+
+  // Pointer-drag reordering (handle-only so normal iPhone scrolling is unaffected)
+  let dragCard = null;
+  let dragPointerId = null;
+  let dragLastY = 0;
+
+  homeSortableEl.addEventListener('pointerdown', e => {
+    const handle = e.target.closest('[data-hdrag]');
+    if (!handle || !homeSortMode) return;
+    const card = handle.closest('[data-hcard]');
+    if (!card) return;
+    e.preventDefault();
+    dragCard = card;
+    dragPointerId = e.pointerId;
+    dragLastY = e.clientY;
+    dragCard.classList.add('horder-dragging');
+    try { handle.setPointerCapture(e.pointerId); } catch (_) {}
+  });
+
+  homeSortableEl.addEventListener('pointermove', e => {
+    if (!dragCard || e.pointerId !== dragPointerId) return;
+    e.preventDefault();
+    const y = e.clientY;
+    const dy = y - dragLastY;
+    dragCard.style.transform = `translateY(${Math.max(-24, Math.min(24, dy))}px)`;
+    const siblings = qsa('#homeSortableList > [data-hcard]').filter(el => el !== dragCard);
+    let moved = false;
+    for (const sib of siblings) {
+      const r = sib.getBoundingClientRect();
+      const mid = r.top + r.height / 2;
+      if (dragCard.compareDocumentPosition(sib) & Node.DOCUMENT_POSITION_FOLLOWING) {
+        if (y > mid) {
+          homeSortableEl.insertBefore(sib, dragCard);
+          dragLastY = y;
+          moved = true;
+          break;
+        }
+      } else if (y < mid) {
+        homeSortableEl.insertBefore(dragCard, sib);
+        dragLastY = y;
+        moved = true;
+        break;
+      }
+    }
+    if (moved) dragCard.style.transform = '';
+  });
+
+  const endDrag = e => {
+    if (!dragCard || (e && e.pointerId !== dragPointerId)) return;
+    dragCard.style.transform = '';
+    dragCard.classList.remove('horder-dragging');
+    dragCard = null;
+    dragPointerId = null;
+    state.homeOrder = normalizeHomeOrder(getHomeOrderFromDOM());
+    saveState();
+    syncHomeOrderButtons();
+    playClick();
+  };
+  homeSortableEl.addEventListener('pointerup', endDrag);
+  homeSortableEl.addEventListener('pointercancel', endDrag);
+}
+applyHomeOrder();
+renderNowTodayTasks();
+
+// v16: Tap empty background blurs active input (closes iOS keyboard)
+document.addEventListener('pointerdown', e => {
+  const ae = document.activeElement;
+  if (!ae || (ae.tagName !== 'INPUT' && ae.tagName !== 'TEXTAREA' && ae.tagName !== 'SELECT')) return;
+  if (e.target.closest('input, textarea, select, button, a, label, summary, [contenteditable]')) return;
+  ae.blur();
+});
+
+// v16: Enter key shortcuts in short fields
+['walkVal', 'walkPace', 'walkStepCm'].forEach(id => {
+  const el = $(id);
+  if (!el) return;
+  el.addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      if ($('walkSaveBtn')) $('walkSaveBtn').click();
+      el.blur();
+    }
+  });
+});
+
+// v16: Modal swipe-down to close (on .modal-head) + global Escape
+qsa('.modal-bg').forEach(bg => {
+  const modal = bg.querySelector('.modal');
+  const head = bg.querySelector('.modal-head');
+  if (!modal || !head) return;
+  let active = false, sy = 0, dy = 0, pid = null;
+  head.addEventListener('pointerdown', e => {
+    if (e.target.closest('button, a, input')) return;
+    active = true; pid = e.pointerId; sy = e.clientY; dy = 0;
+    modal.style.transition = 'none';
+    try { head.setPointerCapture(e.pointerId); } catch (_) {}
+  });
+  head.addEventListener('pointermove', e => {
+    if (!active || e.pointerId !== pid) return;
+    dy = Math.max(0, e.clientY - sy);
+    modal.style.transform = `translateY(${dy}px)`;
+    modal.style.opacity = String(Math.max(0.35, 1 - dy / 220));
+  });
+  const end = e => {
+    if (!active || (e && e.pointerId !== pid)) return;
+    active = false; pid = null;
+    if (dy > 64) {
+      modal.style.transition = 'transform 160ms ease, opacity 160ms ease';
+      modal.style.transform = 'translateY(140px)';
+      modal.style.opacity = '0';
+      setTimeout(() => {
+        modal.style.transition = '';
+        modal.style.transform = '';
+        modal.style.opacity = '';
+        if (bg.id === 'confirmModal' && $('confirmCancel')) $('confirmCancel').click();
+        else if (bg.id === 'trophyModal' && $('trophyModalClose')) $('trophyModalClose').click();
+        else bg.classList.add('hidden');
+      }, 150);
+    } else {
+      modal.style.transition = 'transform 150ms ease, opacity 150ms ease';
+      modal.style.transform = '';
+      modal.style.opacity = '';
+    }
+  };
+  head.addEventListener('pointerup', end);
+  head.addEventListener('pointercancel', end);
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  const cm = $('confirmModal');
+  if (cm && !cm.classList.contains('hidden')) {
+    if ($('confirmCancel')) $('confirmCancel').click();
+    return;
+  }
+  const tm = $('trophyModal');
+  if (tm && !tm.classList.contains('hidden')) {
+    if ($('trophyModalClose')) $('trophyModalClose').click();
+    return;
+  }
+  if (typeof homeSortMode !== 'undefined' && homeSortMode) {
+    setHomeSortMode(false);
+    return;
+  }
+  const ae = document.activeElement;
+  if (ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.tagName === 'SELECT')) ae.blur();
+});
 
 // Weather compact status sync
 const _wTempEl = $('wTemp');
@@ -4677,11 +6964,19 @@ updateLiveTimerChip();
 $('refSearch').value = state.refQuery || '';
 syncClearBtn('refSearch', 'clearRefSearch');
 renderRef(state.refQuery || '');
+renderSpoolPresets();
+renderProjects();
+renderWalk();
+renderSleep();
+renderCheats();
+renderStats();
+renderTruthTable();
+renderCalendar();
 function applyUrlHash(fromInit = false) {
   const h = (location.hash || '').replace(/^#/, '').trim().toLowerCase();
   if (!h) return false;
   const viewMap = { home: 'home', ofp: 'ofp', piter: 'spb', spb: 'spb', tools: 'tools', '3d': '3d', ref: 'ref', info: 'ref' };
-  const toolMap = { study: 'pomo', pomo: 'pomo', sound: 'sound', conv: 'conv', rand: 'rand', sw: 'sw', calc3d: 'calc3d', note: 'note', grades: 'grades', pad: 'pad', circuit: 'circuit', breath: 'breath' };
+  const toolMap = { study: 'pomo', pomo: 'pomo', sound: 'sound', conv: 'conv', rand: 'rand', sw: 'sw', calc3d: 'calc3d', note: 'note', grades: 'grades', pad: 'pad', circuit: 'circuit', breath: 'breath', projects: 'projects', backlog: 'projects', walk: 'walk', walks: 'walk', sleep: 'sleep', cheats: 'cheats', cheat: 'cheats', stats: 'stats', records: 'stats', logic: 'logic', pct: 'pct', quad: 'quad', base: 'base', formulas: 'formulas', truth: 'truth', cal: 'cal', calendar: 'cal' };
   if (toolMap[h]) {
     setTool(toolMap[h], fromInit);
     setView('tools', fromInit);
@@ -4700,6 +6995,15 @@ if (!applyUrlHash(true)) {
 }
 renderHomeStats();
 unlock('first_open');
+const _splash = $('appSplash');
+if (_splash) {
+  requestAnimationFrame(() => {
+    setTimeout(() => {
+      _splash.classList.add('fade-out');
+      setTimeout(() => { if (_splash.parentNode) _splash.parentNode.removeChild(_splash); }, 420);
+    }, 60);
+  });
+}
 
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   let waitingSw = null;
