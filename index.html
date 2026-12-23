@@ -1285,7 +1285,7 @@ input[type="checkbox"] {
   }
 }
 
-/* === personal-hub-v26 === */
+/* === personal-hub-v28 === */
 .bnav-inner { grid-template-columns: repeat(5, 1fr) !important; }
 .bnav button { min-height: 50px; min-width: 44px; font-size: 11px; gap: 3px; }
 #c3dCanvas, #univCanvas, #s3dCanvas, #v24CadCanvas {
@@ -1404,9 +1404,81 @@ input[type="checkbox"] {
   height: 100%; background: var(--accent); width: 0%; transition: width 0.25s ease;
 }
 .univ-stage {
-  position: relative; width: 100%; aspect-ratio: 16 / 10;
+  position: relative; width: 100%;
+  height: 66vh; min-height: 430px; max-height: 640px;
   border: 1px solid var(--border); border-radius: var(--radius-sm);
-  overflow: hidden; background: #13314f;
+  overflow: hidden; background: #1b3650;
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .univ-stage { height: 68vh; min-height: 250px; max-height: 360px; }
+}
+
+
+.u-city-nav {
+  display: flex; align-items: center; gap: 5px; margin-bottom: 4px;
+}
+.u-city-nav button {
+  min-width: 34px; min-height: 34px; padding: 0 8px;
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--surface); color: var(--text);
+  font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.u-city-nav select {
+  flex: 1; min-height: 34px; padding: 0 8px;
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--surface); color: var(--text);
+  font-size: 16px;
+}
+.u-hist-bar {
+  display: flex; align-items: center; gap: 6px;
+  margin-top: 6px; padding: 5px 8px;
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--surface); font-size: 11.5px;
+}
+.u-hist-bar input[type=range] {
+  flex: 1; accent-color: var(--accent); margin: 0;
+}
+
+.u-city-picker {
+  display: flex; gap: 5px; overflow-x: auto; padding: 2px 0 6px;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.u-city-picker::-webkit-scrollbar { display: none; }
+.u-city-chip {
+  flex: 0 0 auto; padding: 5px 10px; min-height: 32px;
+  border: 1px solid var(--border); border-radius: 999px;
+  background: var(--surface); color: var(--text);
+  font-size: 12px; font-weight: 500; cursor: pointer;
+  white-space: nowrap;
+}
+.u-city-chip.active {
+  background: var(--accent); color: #fff; border-color: var(--accent);
+}
+.u-tod-seg {
+  display: inline-flex; border: 1px solid var(--border);
+  border-radius: 999px; overflow: hidden; background: var(--surface);
+}
+.u-tod-seg button {
+  padding: 4px 8px; min-height: 30px; border: 0;
+  background: transparent; color: var(--text);
+  font-size: 11px; font-weight: 600; cursor: pointer;
+}
+.u-tod-seg button.active {
+  background: var(--accent); color: #fff;
+}
+.u-city-meta {
+  font-size: 11.5px; color: var(--muted); padding: 0 2px 4px;
+}
+
+.u-map-zoom {
+  position: absolute; left: 8px; bottom: 8px; z-index: 6;
+  display: flex; gap: 4px; align-items: center;
+}
+.u-map-zoom button {
+  min-width: 34px; min-height: 34px; padding: 0 9px;
+  border: 1px solid var(--border); border-radius: 999px;
+  background: var(--surface); color: var(--text);
+  font-size: 13px; font-weight: 600; cursor: pointer;
 }
 #univCanvas { width: 100%; height: 100%; display: block; }
 .era-toast {
@@ -1515,7 +1587,7 @@ input[type="checkbox"] {
 .u-layer-row { display: flex; align-items: center; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
 
 
-/* === personal-hub-v26 === */
+/* === personal-hub-v28 === */
 .u-float-ctrl {
   position: absolute; right: 8px; top: 8px; z-index: 8;
   display: flex; gap: 4px; align-items: center;
@@ -1573,6 +1645,19 @@ input[type="checkbox"] {
 .u-leg-it { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
 .u-leg-line { display: inline-block; width: 12px; height: 2px; border-radius: 1px; }
 .u-leg-dash { display: inline-block; width: 12px; height: 0; border-top: 2px dashed; }
+
+
+/* === personal-hub-v28 === */
+.u-city-ctrl {
+  position: absolute; left: 8px; bottom: 8px; z-index: 8;
+  display: flex; gap: 4px; align-items: center; flex-wrap: wrap;
+}
+.u-city-ctrl button {
+  min-height: 32px; min-width: 32px; padding: 3px 8px; font-size: 11px; font-weight: 600;
+  border: 1px solid var(--border); border-radius: 999px;
+  background: var(--surface); color: var(--text);
+}
+.u-city-ctrl button:active { background: var(--surface-2); }
 
 </style>
 </head>
@@ -2689,9 +2774,9 @@ input[type="checkbox"] {
     <!-- 3D ПЕСОЧНИЦА -->
     <section class="view" id="view-3d">
       <div class="v3d-switch" id="v3dModeSwitch" role="tablist">
-        <button type="button" data-v3d="cad" class="active" role="tab">CAD / Детали</button>
-        <button type="button" data-v3d="world3d" role="tab">3D Мир</button>
-        <button type="button" data-v3d="map" role="tab">Карта</button>
+        <button type="button" data-v3d="cad" class="active" role="tab">Детали</button>
+        <button type="button" data-v3d="world3d" role="tab">3D Город</button>
+        <button type="button" data-v3d="map" role="tab">Европа</button>
       </div>
 
       <div id="v3dPaneCad">
@@ -2764,13 +2849,36 @@ input[type="checkbox"] {
             <div class="univ-era-track"><div class="univ-era-fill" id="uEraProgFill"></div></div>
             <span class="mono" id="uYearLbl">Год 1</span>
           </div>
+          <div class="u-city-nav" id="uCityNav">
+            <button type="button" id="uCityPrevBtn" aria-label="Предыдущая столица">←</button>
+            <select id="uCitySelect" aria-label="Выбор столицы"></select>
+            <button type="button" id="uCityNextBtn" aria-label="Следующая столица">→</button>
+          </div>
+          <div class="u-city-picker" id="uCityPicker" aria-label="Быстрый выбор столицы"></div>
+          <div class="u-city-meta hidden" id="uCityMeta"></div>
           <div class="univ-stage">
             <canvas id="univCanvas"></canvas>
             <div class="era-toast" id="eraToast">Новая эра</div>
+            <div class="u-city-ctrl hidden" id="uCityCtrl">
+              <div class="u-tod-seg" id="uTodSeg" aria-label="Время суток">
+                <button type="button" data-tod="day" class="active">День</button>
+                <button type="button" data-tod="sunset">Закат</button>
+                <button type="button" data-tod="night">Ночь</button>
+              </div>
+              <button type="button" id="uCityZoomIn" aria-label="Приблизить">+</button>
+              <button type="button" id="uCityZoomOut" aria-label="Отдалить">−</button>
+              <button type="button" id="uCityFocusBuilders">К строителям</button>
+              <button type="button" id="uCitySpawn10">+10 чудиков</button>
+            </div>
+            <div class="u-map-zoom" id="uMapZoomCtrl">
+              <button type="button" id="uMapZoomIn" aria-label="Приблизить карту">+</button>
+              <button type="button" id="uMapZoomOut" aria-label="Отдалить карту">−</button>
+              <button type="button" id="uDiscoverBtn" title="Перейти к XV веку и открытию Америки">XV в.</button>
+            </div>
             <div class="u-float-ctrl" id="uFloatCtrl">
               <button type="button" id="uFloatPlay">Пауза</button>
               <button type="button" id="uFloatSpeed">1×</button>
-              <button type="button" id="uFloatReset">Вся Европа</button>
+              <button type="button" id="uFloatReset">Вся карта</button>
             </div>
           </div>
           <div class="u-layer-row">
@@ -2787,6 +2895,12 @@ input[type="checkbox"] {
             <span class="u-leg-it"><i class="u-leg-dash" style="border-color:rgba(90,220,190,0.85)"></i>Торговля</span>
             <span class="u-leg-it"><i class="u-leg-line" style="background:rgba(235,80,70,0.9)"></i>Война</span>
             <span class="u-leg-it"><i class="u-leg-dash" style="border-color:var(--muted)"></i>Вассал [В]</span>
+            <span class="u-leg-it"><i class="u-leg-dash" style="border-color:#d9a441"></i>Колония</span>
+          </div>
+          <div class="u-hist-bar" id="uHistBar">
+            <span class="mono" id="uHistLbl">Год 1</span>
+            <input type="range" id="uHistRange" min="0" max="0" value="0" aria-label="Таймлайн истории">
+            <button type="button" class="btn btn-sm" id="uHistNowBtn">Сейчас</button>
           </div>
           <div class="u-choice-card hidden" id="uCatchupCard">
             <div class="between" style="gap:8px;align-items:flex-start">
@@ -2816,7 +2930,7 @@ input[type="checkbox"] {
             <button type="button" class="btn btn-sm" id="uSpeedBtn">1×</button>
             <button type="button" class="btn btn-sm" id="uSpawn10Btn">+10 чудиков</button>
             <button type="button" class="btn btn-sm" id="uBoostEraBtn">Ускорить эру</button>
-            <button type="button" class="btn btn-sm btn-accent" id="uArrowsBtn">Стрелки / юниты</button>
+            <button type="button" class="btn btn-sm" id="uArrowsBtn">Отряды</button>
           </div>
           <div class="univ-bar">
             <button type="button" class="btn btn-sm btn-accent" data-ugen="europe">Европа</button>
@@ -3169,7 +3283,7 @@ input[type="checkbox"] {
           </div>
         </div>
         <div class="small muted mt-8" id="lastBackupInfo">Последний бэкап: ещё не делался</div>
-        <div class="small muted mt-8">Сервис-воркер: <span class="mono">personal-hub-v26</span>. Все данные хранятся локально в браузере.</div>
+        <div class="small muted mt-8">Сервис-воркер: <span class="mono">personal-hub-v28</span>. Все данные хранятся локально в браузере.</div>
       </div>
 
       <div class="card mt-12">
@@ -3375,7 +3489,7 @@ const REF_ITEMS = [
   { t: 'ОФП и отдых', tags: 'офп тренировка отдых таймер день а б в', body: '<ul><li>Базовый отдых между подходами: 60-90 секунд; на сложных подходах 120 секунд.</li><li>Двойной тап по цифрам таймера ставит паузу или продолжает отсчёт.</li><li>Кнопка Авто 60с запускает таймер сразу при отметке упражнения.</li></ul>' },
   { t: 'Формулы (алгебра и логика)', tags: 'формулы алгебра логика not and or де морган квадрат', body: '<ul><li>ФСУ: (a+b)² = a² + 2ab + b², (a-b)² = a² - 2ab + b², a²-b² = (a-b)(a+b).</li><li>Дискриминант: D = b² - 4ac, корни: (-b ± sqrt(D)) / (2a).</li><li>Де Морган: NOT (A AND B) = NOT A OR NOT B; NOT (A OR B) = NOT A AND NOT B.</li><li>Приоритет логики: скобки -> NOT -> AND -> OR.</li></ul>' },
   { t: 'Жесты и горячие клавиши (3D)', tags: 'жесты клавиши 3d песочница undo redo', body: '<ul><li>Перетаскивание мышью/пальцем: вращение камеры (инструмент Выбрать или вне объекта).</li><li>Колёсико / щипок: масштаб.</li><li><span class="kbd">Ctrl+Z</span> / <span class="kbd">Ctrl+Y</span>: отмена и повтор в 3D.</li><li><span class="kbd">Delete</span>: удалить выбранный объект. <span class="kbd">R</span>: поворот на 45°.</li></ul>' },
-  { t: 'Установка как PWA', tags: 'pwa офлайн manifest sw.js iphone safari', body: '<ul><li>Скачай manifest.json, icon.png и sw.js из блока выше в одну папку с index.html.</li><li>Размести папку на HTTPS (или localhost). На iPhone в Safari: Поделиться -> На экран Домой.</li><li>Версия кэша сервис-воркера: <span class="mono">personal-hub-v26</span>.</li></ul>' }
+  { t: 'Установка как PWA', tags: 'pwa офлайн manifest sw.js iphone safari', body: '<ul><li>Скачай manifest.json, icon.png и sw.js из блока выше в одну папку с index.html.</li><li>Размести папку на HTTPS (или localhost). На iPhone в Safari: Поделиться -> На экран Домой.</li><li>Версия кэша сервис-воркера: <span class="mono">personal-hub-v28</span>.</li></ul>' }
 ];
 
 const TROPHIES = [
@@ -6996,7 +7110,7 @@ $('btnDlIcon').addEventListener('click', () => {
   }, 'image/png');
 });
 $('btnDlSw').addEventListener('click', () => {
-  const sw = `const CACHE = 'personal-hub-v26';
+  const sw = `const CACHE = 'personal-hub-v28';
 const ASSETS = ['./', './index.html', './manifest.json', './icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
@@ -9882,7 +9996,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 })();
 
 
-/* === personal-hub-v26 init === */
+/* === personal-hub-v28 init === */
 (function initV24() {
   // 1. Copy text helper (HTTPS + file:// fallback)
   function copyPlainText(text, okMsg) {
@@ -10311,7 +10425,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   let uChronOpen = false;
   let uLayer = "nations";
   let uPendingWar = null;
-  let uShowArrows = true;
+  let uShowArrows = false;
   let uUnits = [];       // pooled units: {nat, type:'inf'|'cav'|'art'|'nav', x,y, tx,ty, intent:'attack'|'march'|'naval'|'def', t:0}
   let uPowerHist = [];   // up to 40 yearly slices: {y, vals:[pct x9]}
   let uAutoSaveTimer = 0;
@@ -10618,7 +10732,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
           if (uOwner[ni] === -1) {
             uOwner[ni] = n.id;
             const cityChance = n.perk === 'city_fast' ? 0.08 : (n.perk === 'dip_ally' ? 0.065 : 0.04);
-            if (Math.random() < cityChance) { uCity[ni] = n.era + 1; addChronicle(`${n.name} основал город`); }
+            if (Math.random() < cityChance && v28TryConsumeEvent()) { uCity[ni] = n.era + 1; addChronicle(`${n.name} основал город`); }
             break;
           } else if (uOwner[ni] !== n.id) {
             const en = uNations[uOwner[ni]];
@@ -10634,8 +10748,8 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
             }
           }
         }
-        // Diplomacy dynamics
-        if (Math.random() < 0.05) {
+        // Diplomacy dynamics (calm ~16-24s real-time cooldown on 1x)
+        if (v28TryConsumeEvent()) {
           const j = (Math.random()*uNations.length)|0;
           if (j !== n.id && uNations[j].cells > 0) {
             const cur = getDiplo(n.id, j);
@@ -10693,7 +10807,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
           n.res -= trib; uNations[n.vassalOf].res += trib;
         }
         // Rebellion if very low stability
-        if ((n.stab ?? 85) < 28 && n.cities > 1 && Math.random() < 0.25) {
+        if ((n.stab ?? 85) < 28 && n.cities > 1 && v28TryConsumeEvent()) {
           for (let i = 0; i < GN; i++) {
             if (uOwner[i] === n.id && uCity[i] > 0 && (i % GW !== n.cx || ((i/GW)|0) !== n.cy)) {
               const rival = (n.id + 1 + ((Math.random()*3)|0)) % uNations.length;
@@ -10881,17 +10995,17 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   }
 
   function tileColor(t, elev, tick, idx) {
-    if (t === T_DEEP) return '#153a61';
-    if (t === T_WATER) return (Math.sin(tick*0.09 + idx*0.7) > 0.72) ? '#5ca7d8' : '#2e7bb5';
-    if (t === T_SAND) return '#dcc37c';
-    if (t === T_GRASS) return elev > 0.48 ? '#4c9646' : '#58a84f';
-    if (t === T_FOREST) return '#2f6e36';
-    if (t === T_MOUNT) return '#7c828a';
-    if (t === T_SNOW) return '#e6edf4';
-    if (t === T_LAVA) return (tick % 16 < 8) ? '#e85b1c' : '#ff7b24';
-    if (t === T_STONE) return '#585d66';
-    if (t === T_FIRE) return (tick % 8 < 4) ? '#ff9900' : '#ff5500';
-    return '#58a84f';
+    if (t === T_DEEP) return '#1f3f5c';
+    if (t === T_WATER) return (Math.sin(tick*0.06 + idx*0.25) > 0.85) ? '#3c6e91' : '#2e5d7e';
+    if (t === T_SAND) return '#cbb98d';
+    if (t === T_GRASS) return elev > 0.48 ? '#658f60' : '#6f9968';
+    if (t === T_FOREST) return '#4b744d';
+    if (t === T_MOUNT) return '#848b91';
+    if (t === T_SNOW) return '#d8e0e6';
+    if (t === T_LAVA) return (tick % 18 < 9) ? '#d96236' : '#e87a42';
+    if (t === T_STONE) return '#666b73';
+    if (t === T_FIRE) return (tick % 10 < 5) ? '#e89535' : '#d96230';
+    return '#6f9968';
   }
 
   let renderUniverse = function() {
@@ -11318,7 +11432,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   qsa('#v3dModeSwitch button').forEach(btn => btn.addEventListener('click', () => setV3dMode(btn.dataset.v3d)));
 
 
-  // === personal-hub-v26 polish ===
+  // === personal-hub-v28 polish ===
   let uAutoPath = true;
   let uRing = null; // {gx, gy, start}
   let uLastTap = { t: 0, x: 0, y: 0 };
@@ -11498,7 +11612,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   }
 
 
-  // === personal-hub-v26: Offline catch-up + lastTickAt persistence ===
+  // === personal-hub-v28: Offline catch-up + lastTickAt persistence ===
   let uLastSavedTickAt = 0;
   let uCatchupDone = false;
 
@@ -11602,6 +11716,1713 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   };
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') saveOnLeave(); });
   window.addEventListener('pagehide', saveOnLeave);
+
+
+  // === personal-hub-v28: Clean Europe Borders/LOD + Cozy 3D Город Diorama ===
+  function focusBuilders() {
+    if (!uAgents.length) return;
+    // Find cluster around average of first active group / city
+    let bestX = GW/2, bestY = GH/2, bestCnt = -1;
+    for (let i = 0; i < Math.min(uAgents.length, 24); i++) {
+      const a = uAgents[i];
+      let c = 0;
+      for (const b of uAgents) if (Math.hypot(a.x - b.x, a.y - b.y) < 4.5) c++;
+      if (c > bestCnt) { bestCnt = c; bestX = a.x; bestY = a.y; }
+    }
+    const px = GW/2 - bestX, py = GH/2 - bestY;
+    const tz = 2.05;
+    if (reduceMotion) { camPanX = px; camPanY = py; camZoom = tz; camPitch = 0.72; camYaw = 0.52; }
+    else {
+      trFrom = { pitch: camPitch, zoom: camZoom, yaw: camYaw, alpha: mapAlpha, panX: camPanX, panY: camPanY };
+      trTo   = { pitch: 0.72, zoom: tz, yaw: 0.52, alpha: 0.0, panX: px, panY: py };
+      trStart = performance.now(); trActive = true;
+    }
+    uRing = { gx: bestX, gy: bestY, start: performance.now() };
+    if (currentView === '3d') startUnivLoop();
+  }
+
+  if ($('uCityZoomIn')) $('uCityZoomIn').addEventListener('click', () => { camZoom = Math.min(2.8, camZoom * 1.22); renderUniverse(); });
+  if ($('uCityZoomOut')) $('uCityZoomOut').addEventListener('click', () => { camZoom = Math.max(0.75, camZoom / 1.22); renderUniverse(); });
+  if ($('uCityFocusBuilders')) $('uCityFocusBuilders').addEventListener('click', focusBuilders);
+  if ($('uCitySpawn10')) $('uCitySpawn10').addEventListener('click', () => {
+    const cx = GW/2 - camPanX, cy = GH/2 - camPanY;
+    for (let i = 0; i < 10; i++) {
+      spawnAgent(cx + (Math.random()-0.5)*3.2, cy + (Math.random()-0.5)*3.2, (Math.random()*uNations.length)|0);
+    }
+    renderUniverse();
+  });
+
+  // Replace renderUniverse with crisp v27 renderer (matte borders + anti-overlap LOD + cozy 3D diorama)
+  renderUniverse = function() {
+    const cv = $('univCanvas'); if (!cv) return;
+    const rect = cv.getBoundingClientRect();
+    const w = Math.max(240, rect.width || 340), h = Math.max(160, rect.height || 220);
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    if (cv.width !== Math.round(w*dpr) || cv.height !== Math.round(h*dpr)) { cv.width = Math.round(w*dpr); cv.height = Math.round(h*dpr); }
+    const ctx = cv.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    ctx.fillStyle = isDark ? '#1a334a' : '#244d6e';
+    ctx.fillRect(0, 0, w, h);
+
+    const cy = Math.cos(camYaw), sy = Math.sin(camYaw);
+    const squash = 1 - Math.sin(camPitch) * 0.44;
+    const elevScale = Math.sin(camPitch) * 24;
+    const baseTile = Math.min(w / (GW * 1.04), h / (GH * 1.04)) * camZoom;
+    const proj = (gx, gy, gz) => {
+      const dx = gx - GW/2 + camPanX, dy = gy - GH/2 + camPanY;
+      const rx = dx*cy - dy*sy, ry = dx*sy + dy*cy;
+      return [w/2 + rx*baseTile, h/2 + ry*baseTile*squash - gz*elevScale*camZoom];
+    };
+
+    const order = [];
+    for (let y = 0; y < GH; y++) for (let x = 0; x < GW; x++) {
+      const dx = x - GW/2, dy = y - GH/2;
+      order.push({ x, y, depth: dx*sy + dy*cy });
+    }
+    order.sort((a,b) => a.depth - b.depth);
+
+    for (const c of order) {
+      const i = c.y*GW + c.x, t = uTile[i], elev = uElev[i];
+      const isSea = (t === T_DEEP || t === T_WATER);
+      const z = isSea ? 0 : Math.max(0.05, (elev - 0.25) * 1.35);
+      const p0 = proj(c.x, c.y, z), p1 = proj(c.x+1, c.y, z), p2 = proj(c.x+1, c.y+1, z), p3 = proj(c.x, c.y+1, z);
+      ctx.fillStyle = tileColor(t, elev, uTick, i);
+      ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]); ctx.lineTo(p3[0], p3[1]); ctx.closePath(); ctx.fill();
+
+      // Matte nation tint on Europe map mode
+      const o = uOwner[i];
+      if (mapAlpha > 0.02 && o >= 0 && uNations[o]) {
+        let _lc = uNations[o].col;
+        if (uLayer === 'eras') _lc = (ERAS[uNations[o].era] && ERAS[uNations[o].era].tint) || _lc;
+        else if (uLayer === 'diplo') {
+          const _hasW = uNations.some(x => x.id !== o && getDiplo(o, x.id) === 'war');
+          const _hasA = uNations.some(x => x.id !== o && getDiplo(o, x.id) === 'alliance');
+          _lc = _hasW ? '#c94f45' : (_hasA ? '#487ec2' : '#589c7f');
+        }
+        ctx.save();
+        ctx.globalAlpha = (o === uFocusNat ? 0.62 : 0.42) * mapAlpha;
+        ctx.fillStyle = _lc;
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Soft terrain side skirt in 3D view
+      if (!isSea && z > 0.10 && camPitch > 0.12) {
+        ctx.fillStyle = 'rgba(0,0,0,0.18)';
+        const sk = z * elevScale * camZoom * 0.48;
+        ctx.beginPath(); ctx.moveTo(p3[0], p3[1]); ctx.lineTo(p2[0], p2[1]); ctx.lineTo(p2[0], p2[1]+sk); ctx.lineTo(p3[0], p3[1]+sk); ctx.closePath(); ctx.fill();
+      }
+
+      // Crisp outer border lines ONLY where neighbor owner differs (no grid soup!)
+      if (mapAlpha > 0.25 && o >= 0 && uNations[o]) {
+        ctx.strokeStyle = 'rgba(255,255,255,0.62)';
+        ctx.lineWidth = Math.max(0.8, Math.min(1.8, baseTile * 0.12));
+        if (c.x === 0 || uOwner[i - 1] !== o) { ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p3[0], p3[1]); ctx.stroke(); }
+        if (c.x === GW-1 || uOwner[i + 1] !== o) { ctx.beginPath(); ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]); ctx.stroke(); }
+        if (c.y === 0 || uOwner[i - GW] !== o) { ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]); ctx.stroke(); }
+        if (c.y === GH-1 || uOwner[i + GW] !== o) { ctx.beginPath(); ctx.moveTo(p3[0], p3[1]); ctx.lineTo(p2[0], p2[1]); ctx.stroke(); }
+      }
+
+      // Soft tree tufts in 3D Город close-up
+      if (t === T_FOREST && mapAlpha < 0.45 && baseTile >= 10) {
+        const pc = proj(c.x+0.5, c.y+0.5, z);
+        ctx.fillStyle = 'rgba(0,0,0,0.18)';
+        ctx.beginPath(); ctx.ellipse(pc[0], pc[1]+1, baseTile*0.28, baseTile*0.14, 0, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = '#3c613e';
+        ctx.beginPath(); ctx.arc(pc[0], pc[1]-baseTile*0.22, baseTile*0.24, 0, Math.PI*2); ctx.fill();
+      }
+
+      // Evolving buildings/cities (with contact shadow in 3D)
+      const lvl = uCity[i];
+      if (lvl > 0 && (mapAlpha < 0.65 || camZoom >= 1.25 || (uNations[o] && uNations[o].cx === c.x && uNations[o].cy === c.y))) {
+        const era = ERAS[Math.min(ERAS.length-1, lvl-1)];
+        const pc = proj(c.x+0.5, c.y+0.5, z);
+        const bw = Math.max(4, baseTile * (mapAlpha < 0.4 ? 0.62 : 0.46));
+        const bh = Math.max(3.5, era.h * baseTile * (0.35 + 0.65*(1-mapAlpha)));
+        if (mapAlpha < 0.5) {
+          ctx.fillStyle = 'rgba(0,0,0,0.22)';
+          ctx.beginPath(); ctx.ellipse(pc[0], pc[1]+1, bw*0.65, Math.max(2, bw*0.28), 0, 0, Math.PI*2); ctx.fill();
+        }
+        ctx.fillStyle = (o >= 0 && mapAlpha > 0.35) ? uNations[o].col : era.color;
+        ctx.fillRect(pc[0]-bw/2, pc[1]-bh, bw, bh);
+        ctx.fillStyle = era.roof;
+        if (lvl >= 8) {
+          // Future dome
+          ctx.beginPath(); ctx.arc(pc[0], pc[1]-bh, bw*0.5, Math.PI, 0); ctx.fill();
+        } else {
+          ctx.fillRect(pc[0]-bw/2, pc[1]-bh-2.5, bw, Math.max(2.5, bw*0.28));
+        }
+      }
+    }
+
+    // Diplomacy lines & caravans only when Diplomacy layer active OR zoomed in
+    if (mapAlpha > 0.2 && (uLayer === 'diplo' || camZoom >= 1.32)) {
+      ctx.save(); ctx.globalAlpha = mapAlpha * 0.85;
+      for (let i = 0; i < uNations.length; i++) for (let j = i+1; j < uNations.length; j++) {
+        const st = getDiplo(i, j);
+        if (st === 'neutral' || st === 'truce') continue;
+        const a = uNations[i], b = uNations[j];
+        if (!a || !b || a.cells === 0 || b.cells === 0) continue;
+        const pa = proj(a.cx+0.5, a.cy+0.5, 0.3), pb = proj(b.cx+0.5, b.cy+0.5, 0.3);
+        ctx.strokeStyle = st === 'war' ? 'rgba(220,76,68,0.85)' : (st === 'alliance' ? 'rgba(72,162,240,0.88)' : 'rgba(92,200,175,0.65)');
+        ctx.lineWidth = st === 'alliance' ? 1.6 : 1.1;
+        ctx.setLineDash(st === 'trade' ? [3,3] : []);
+        ctx.beginPath(); ctx.moveTo(pa[0], pa[1]); ctx.lineTo(pb[0], pb[1]); ctx.stroke();
+      }
+      ctx.setLineDash([]);
+      for (const cvn of uCaravans) {
+        const na = uNations[cvn.a], nb = uNations[cvn.b];
+        if (!na || !nb) continue;
+        const p = proj(na.cx+(nb.cx-na.cx)*cvn.t+0.5, na.cy+(nb.cy-na.cy)*cvn.t+0.5, 0.35);
+        ctx.fillStyle = '#f0d27d'; ctx.beginPath(); ctx.arc(p[0], p[1], 2.2, 0, Math.PI*2); ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // Units & arrows ONLY when Отряды toggle is ON or zoomed in closely
+    if (mapAlpha > 0.2 && (uShowArrows || camZoom >= 1.48)) {
+      ctx.save(); ctx.globalAlpha = mapAlpha;
+      for (const u of uUnits) {
+        const sx = u.x + (u.tx - u.x)*u.t, syp = u.y + (u.ty - u.y)*u.t;
+        const ps = proj(sx+0.5, syp+0.5, 0.38), pt = proj(u.tx+0.5, u.ty+0.5, 0.38);
+        ctx.strokeStyle = u.intent === 'attack' ? 'rgba(225,74,64,0.9)' : (u.intent === 'naval' ? 'rgba(82,165,245,0.9)' : 'rgba(235,195,78,0.85)');
+        ctx.lineWidth = 1.3; ctx.setLineDash(u.intent === 'naval' ? [3,3] : []);
+        ctx.beginPath(); ctx.moveTo(ps[0], ps[1]); ctx.lineTo(pt[0], pt[1]); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = uNations[u.nat]?.col || '#fff'; ctx.strokeStyle = '#111'; ctx.lineWidth = 0.8;
+        ctx.beginPath();
+        if (u.type === 'inf') ctx.rect(ps[0]-3, ps[1]-3, 6, 6);
+        else if (u.type === 'cav') { ctx.moveTo(ps[0],ps[1]-4); ctx.lineTo(ps[0]+4,ps[1]); ctx.lineTo(ps[0],ps[1]+4); ctx.lineTo(ps[0]-4,ps[1]); ctx.closePath(); }
+        else if (u.type === 'art') { ctx.moveTo(ps[0],ps[1]-4); ctx.lineTo(ps[0]+4,ps[1]+3); ctx.lineTo(ps[0]-4,ps[1]+3); ctx.closePath(); }
+        else { ctx.moveTo(ps[0]-4.5,ps[1]); ctx.lineTo(ps[0]+4.5,ps[1]); ctx.lineTo(ps[0]+2.5,ps[1]+3); ctx.lineTo(ps[0]-2.5,ps[1]+3); ctx.closePath(); }
+        ctx.fill(); ctx.stroke();
+        if (camZoom >= 1.25 || uShowArrows) {
+          const lbl = u.intent === 'attack' ? 'Штурм' : (u.intent === 'naval' ? 'Десант' : (u.intent === 'def' ? 'Оборона' : 'Марш'));
+          ctx.font = 'bold 7.5px -apple-system, Arial, sans-serif'; ctx.textAlign = 'center';
+          ctx.fillStyle = 'rgba(0,0,0,0.70)'; ctx.fillRect(ps[0]-14, ps[1]-12, 28, 8.5);
+          ctx.fillStyle = '#fff'; ctx.fillText(lbl, ps[0], ps[1]-5.5);
+        }
+      }
+      ctx.restore();
+    }
+
+    // 9 clean nation labels with automatic anti-overlap nudging
+    if (mapAlpha > 0.25) {
+      ctx.save(); ctx.globalAlpha = mapAlpha;
+      ctx.font = '600 10px -apple-system, Arial, sans-serif'; ctx.textAlign = 'center';
+      const placed = [];
+      for (const n of uNations) {
+        if (n.cells === 0) continue;
+        const p = proj(n.cx+0.5, n.cy+0.5, 0.35);
+        const tw = ctx.measureText(n.name).width + 8, th = 14;
+        let lx = p[0], ly = p[1] - 6;
+        for (let tries = 0; tries < 6; tries++) {
+          const hit = placed.find(b => Math.abs(lx - b.x) < (tw + b.w)/2 + 2 && Math.abs(ly - b.y) < th + 1);
+          if (!hit) break;
+          ly += (tries % 2 === 0 ? -15 : 15);
+        }
+        placed.push({ x: lx, y: ly, w: tw });
+        ctx.fillStyle = n.id === uFocusNat ? '#2563eb' : 'rgba(20,24,30,0.74)';
+        ctx.fillRect(lx - tw/2, ly - th + 3, tw, th);
+        ctx.fillStyle = '#fff';
+        ctx.fillText(n.name, lx, ly - 1);
+      }
+      ctx.restore();
+    }
+
+    // Bouncing 3D builders (head + torso + contact shadow + wood/stone bundle) in 3D Город
+    if (mapAlpha < 0.78) {
+      ctx.save(); ctx.globalAlpha = 1 - mapAlpha * 0.9;
+      for (const a of uAgents) {
+        const i = Math.min(GN-1, ((a.y|0)*GW) + (a.x|0));
+        const z = Math.max(0.06, (uElev[i]-0.25)*1.35);
+        const hop = Math.abs(Math.sin(a.hop)) * 0.22;
+        const pg = proj(a.x, a.y, z);
+        const p  = proj(a.x, a.y, z + hop);
+        const sz = Math.max(2.6, Math.min(9.5, baseTile * 0.22));
+        // Contact shadow
+        ctx.fillStyle = 'rgba(0,0,0,0.24)';
+        ctx.beginPath(); ctx.ellipse(pg[0], pg[1]+1, sz*0.75, Math.max(1.4, sz*0.35), 0, 0, Math.PI*2); ctx.fill();
+        // Torso
+        ctx.fillStyle = uNations[a.nat]?.col || '#4a7ec7';
+        ctx.fillRect(p[0]-sz*0.42, p[1]-sz*1.35, sz*0.84, sz*1.05);
+        // Head
+        ctx.fillStyle = '#f2d3b1';
+        ctx.beginPath(); ctx.arc(p[0], p[1]-sz*1.65, sz*0.42, 0, Math.PI*2); ctx.fill();
+        // Resource bundle (wood/stone) when carrying
+        if (a.res > 0) {
+          ctx.fillStyle = '#8b5e34';
+          ctx.fillRect(p[0]+sz*0.35, p[1]-sz*1.1, sz*0.55, sz*0.38);
+        }
+      }
+      ctx.restore();
+    }
+
+    // Soft click-to-follow ring (~1.2s)
+    if (uRing) {
+      const elapsed = performance.now() - uRing.start;
+      if (elapsed > 1250) uRing = null;
+      else {
+        const pr = proj(uRing.gx, uRing.gy, 0.35), pp = elapsed / 1250;
+        ctx.save(); ctx.strokeStyle = `rgba(59,130,246,${(1-pp).toFixed(2)})`; ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.arc(pr[0], pr[1], 8 + pp*26, 0, Math.PI*2); ctx.stroke(); ctx.restore();
+      }
+    }
+
+    // Update HUD
+    let cityCount = 0; for (let i = 0; i < GN; i++) if (uCity[i] > 0) cityCount++;
+    if ($('uHudEra')) $('uHudEra').textContent = ERAS[uGlobalEra].name;
+    if ($('uHudPop')) $('uHudPop').textContent = uAgents.length;
+    if ($('uHudCities')) $('uHudCities').textContent = cityCount;
+    if ($('uHudFps')) $('uHudFps').textContent = uFpsVal;
+    const nextEra = ERAS[uGlobalEra + 1], curNeed = ERAS[uGlobalEra].need;
+    const pct = nextEra ? Math.min(100, Math.round((uScience - curNeed) / (nextEra.need - curNeed) * 100)) : 100;
+    if ($('uEraProgLbl')) $('uEraProgLbl').textContent = nextEra ? `Наука: ${Math.max(0,pct)}%` : 'Макс. эра';
+    if ($('uEraProgFill')) $('uEraProgFill').style.width = `${Math.max(0, pct)}%`;
+    if ($('uYearLbl')) $('uYearLbl').textContent = `Год ${uYear}`;
+  };
+
+  // Show #uCityCtrl only in 3D Город mode + close initial camera on builders!
+  const _origSetV3dV26 = setV3dMode;
+  setV3dMode = function(mode) {
+    _origSetV3dV26(mode);
+    if ($('uCityCtrl')) $('uCityCtrl').classList.toggle('hidden', mode !== 'world3d');
+    if (mode === 'world3d') {
+      // Immediately frame close-up cozy builder diorama
+      setTimeout(focusBuilders, 20);
+    }
+  };
+  // Rebind mode switch buttons to updated setV3dMode
+  qsa('#v3dModeSwitch button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if ($('uCityCtrl')) $('uCityCtrl').classList.toggle('hidden', btn.dataset.v3d !== 'world3d');
+    });
+  });
+
+  // Allow direct single-finger drag orbit in 3D Город mode (no Shift needed!)
+  if (uCv) {
+    let _oX = 0, _oY = 0, _oDown = false;
+    uCv.addEventListener('pointerdown', e => {
+      if (v3dMode === 'world3d') { _oDown = true; _oX = e.clientX; _oY = e.clientY; }
+    });
+    uCv.addEventListener('pointermove', e => {
+      if (v3dMode === 'world3d' && _oDown && uTouches.size === 1) {
+        const dx = e.clientX - _oX, dy = e.clientY - _oY;
+        _oX = e.clientX; _oY = e.clientY;
+        camYaw += dx * 0.009;
+        camPitch = Math.max(0.32, Math.min(1.18, camPitch + dy * 0.006));
+        renderUniverse();
+      }
+    });
+    const _endO = () => { _oDown = false; };
+    uCv.addEventListener('pointerup', _endO);
+    uCv.addEventListener('pointercancel', _endO);
+  }
+
+
+  // === personal-hub-v28: Vector Europe + Americas, Provinces, Frontline Arrows & Fixed 3D City Orbit ===
+  const VW = 1000, VH = 540; // World vector canvas coordinates
+  let uProvs = [];           // ~45 European + ~18 American provinces
+  let uProvNeighbors = [];   // adjacency lists per province index
+  let uColShips = [];        // transatlantic exploration/colonization ships
+  let uAmericaDiscovered = false;
+  let uAmericaMistAlpha = 1.0;
+  let uAgeOfDiscovery = false;
+  let uVelYaw = 0, uVelPitch = 0; // smooth inertia for 3D Город orbit
+  let uOrbActive = false, uPanActive = false, uGestureMoved = false;
+  let uGStartX = 0, uGStartY = 0, uGLastX = 0, uGLastY = 0;
+  let uMapCam = { cx: 705, cy: 265, zoom: 1.48 }; // default focus on Europe; zoom out shows Atlantic & Americas
+  let uMapTr = null; // {from:{cx,cy,zoom}, to:{cx,cy,zoom}, start, dur}
+
+  // Smooth vector continent outlines (normalized to VW=1000, VH=540)
+  const V28_LAND_POLYS = {
+    // Europe mainland (Iberia, France, Low Countries, Germany, Poland, Balkans, Greece, Italy, Russia)
+    eu_main: [
+      [505,365],[494,352],[492,326],[502,302],[528,298],[548,296], // Iberia N/W
+      [560,280],[564,252],[546,238],[554,222],[578,214],[596,204], // France Atlantic/Channel
+      [616,184],[634,174],[648,162],[664,176],[678,184],[694,172], // Low Countries, Denmark base, Baltic S
+      [718,166],[740,158],[758,142],[778,132],[794,118],[822,108], // Poland/Baltics
+      [860,92],[908,74],[960,64],[988,82],[992,285],[968,312],    // Russia N -> E -> Caspian
+      [930,322],[895,316],[868,324],[838,312],[814,320],[792,336], // Black Sea N/W
+      [784,360],[764,372],[742,378],[728,392],[714,414],[700,402], // Balkans & Greece
+      [690,378],[672,356],[656,338],[646,356],[658,384],[674,408], // Adriatic & Italy E
+      [666,422],[648,412],[634,386],[618,358],[606,336],[586,334], // Italy W & Riviera
+      [570,342],[556,364],[536,386],[514,386],[502,374]            // Spain S/Med
+    ],
+    eu_uk: [
+      [540,192],[534,176],[538,154],[548,138],[562,134],[570,150],
+      [576,172],[582,190],[574,202],[556,204],[544,200]
+    ],
+    eu_ire: [
+      [512,182],[510,166],[520,156],[530,164],[528,180],[518,188]
+    ],
+    eu_scand: [
+      [632,144],[622,124],[626,96],[640,68],[668,46],[708,38],[746,44],
+      [772,58],[776,78],[762,92],[748,108],[736,132],[714,148],[696,158],
+      [682,142],[672,120],[658,128],[646,146]
+    ],
+    // North America (smooth silhouette)
+    am_north: [
+      [48,142],[58,98],[98,74],[162,62],[232,68],[286,92],[318,124],
+      [304,158],[284,186],[262,214],[244,238],[226,252],[204,248],
+      [188,266],[172,272],[154,252],[132,238],[102,226],[76,204],[56,174]
+    ],
+    // Central America isthmus
+    am_central: [
+      [172,268],[194,274],[214,286],[232,302],[226,312],[206,304],[186,288],[166,276]
+    ],
+    // South America
+    am_south: [
+      [226,308],[254,306],[296,318],[336,348],[346,378],[324,418],
+      [296,456],[268,492],[246,506],[236,488],[232,442],[216,396],
+      [208,354],[212,324]
+    ]
+  };
+
+  // Geographic decorations: rivers & mountain ridges
+  const V28_RIVERS = [
+    [[614,252],[602,238],[592,222],[580,214]], // Seine
+    [[658,284],[648,256],[640,224],[634,194]], // Rhine
+    [[668,288],[706,294],[744,312],[786,322]], // Danube
+    [[862,130],[888,164],[906,214],[918,268],[936,310]], // Volga
+    [[636,312],[656,318],[672,328]], // Po
+    [[724,228],[716,202],[706,178]], // Vistula
+    [[118,176],[164,186],[198,214],[206,246]], // Mississippi
+    [[236,346],[274,352],[318,358]] // Amazon
+  ];
+  const V28_MOUNTAINS = [
+    [608,308],[622,304],[638,302],[652,306], // Alps
+    [544,296],[558,300],[572,298],           // Pyrenees
+    [716,262],[732,268],[746,276],[754,288], // Carpathians
+    [648,88],[660,76],[678,66],[700,56],     // Scandinavian Alps
+    [944,116],[952,148],[956,184],[952,218], // Urals
+    [104,132],[112,164],[122,194],           // Rockies
+    [224,334],[232,374],[238,418],[242,462]  // Andes
+  ];
+
+  // European province seeds (45 provinces = 5 per nation, organic Voronoi polygons)
+  const V28_EU_PROVS = [
+    // 0: Норвегия (5)
+    {n:'Осло', nat:0, x:656, y:126, cap:true}, {n:'Берген', nat:0, x:634, y:110},
+    {n:'Тронхейм', nat:0, x:654, y:84}, {n:'Тромсё', nat:0, x:692, y:56}, {n:'Ставангер', nat:0, x:642, y:136},
+    // 1: Швеция (5)
+    {n:'Стокгольм', nat:1, x:712, y:126, cap:true}, {n:'Гётеборг', nat:1, x:684, y:142},
+    {n:'Мальмё', nat:1, x:688, y:158}, {n:'Умео', nat:1, x:722, y:92}, {n:'Кируна', nat:1, x:734, y:62},
+    // 2: Франция (5)
+    {n:'Париж', nat:2, x:590, y:236, cap:true}, {n:'Лион', nat:2, x:602, y:286},
+    {n:'Марсель', nat:2, x:596, y:318}, {n:'Бордо', nat:2, x:568, y:282}, {n:'Нант', nat:2, x:564, y:248},
+    // 3: Британия (5)
+    {n:'Лондон', nat:3, x:564, y:186, cap:true}, {n:'Эдинбург', nat:3, x:554, y:148},
+    {n:'Манчестер', nat:3, x:556, y:168}, {n:'Кардифф', nat:3, x:544, y:184}, {n:'Дублин', nat:3, x:520, y:172},
+    // 4: Польша (5)
+    {n:'Варшава', nat:4, x:722, y:214, cap:true}, {n:'Краков', nat:4, x:714, y:246},
+    {n:'Гданьск', nat:4, x:700, y:184}, {n:'Берлин-В.', nat:4, x:672, y:208}, {n:'Вена-С.', nat:4, x:676, y:256},
+    // 5: Россия (5)
+    {n:'Москва', nat:5, x:860, y:162, cap:true}, {n:'Петербург', nat:5, x:794, y:134},
+    {n:'Смоленск', nat:5, x:802, y:186}, {n:'Казань', nat:5, x:928, y:174}, {n:'Ростов', nat:5, x:874, y:268},
+    // 6: Испания (5)
+    {n:'Мадрид', nat:6, x:530, y:338, cap:true}, {n:'Лиссабон', nat:6, x:502, y:342},
+    {n:'Барселона', nat:6, x:562, y:328}, {n:'Севилья', nat:6, x:522, y:368}, {n:'Бильбао', nat:6, x:534, y:308},
+    // 7: Италия (5)
+    {n:'Рим', nat:7, x:640, y:364, cap:true}, {n:'Милан', nat:7, x:628, y:318},
+    {n:'Венеция', nat:7, x:656, y:322}, {n:'Неаполь', nat:7, x:658, y:386}, {n:'Палермо', nat:7, x:646, y:408},
+    // 8: Греция (5)
+    {n:'Афины', nat:8, x:714, y:392, cap:true}, {n:'Салоники', nat:8, x:706, y:358},
+    {n:'София', nat:8, x:734, y:334}, {n:'Бухарест', nat:8, x:764, y:314}, {n:'Белград', nat:8, x:704, y:314}
+  ];
+
+  // American province seeds (18 provinces: 8 North, 3 Central, 7 South)
+  const V28_AM_PROVS = [
+    {n:'Канада-В.', x:246, y:108, poly:'am_north', coastal:true},
+    {n:'Квебек', x:282, y:126, poly:'am_north', coastal:true},
+    {n:'Атлантик', x:264, y:172, poly:'am_north', coastal:true},
+    {n:'Флорида', x:236, y:228, poly:'am_north', coastal:true},
+    {n:'Миссисипи', x:196, y:208, poly:'am_north', coastal:false},
+    {n:'Прерии', x:142, y:146, poly:'am_north', coastal:false},
+    {n:'Скалистые', x:96, y:158, poly:'am_north', coastal:false},
+    {n:'Аляска-Ю.', x:76, y:108, poly:'am_north', coastal:true},
+    {n:'Мексика', x:180, y:276, poly:'am_central', coastal:true},
+    {n:'Юкатан', x:204, y:290, poly:'am_central', coastal:true},
+    {n:'Панама', x:222, y:302, poly:'am_central', coastal:true},
+    {n:'Гвиана', x:270, y:322, poly:'am_south', coastal:true},
+    {n:'Бразилия', x:318, y:366, poly:'am_south', coastal:true},
+    {n:'Амазония', x:268, y:368, poly:'am_south', coastal:false},
+    {n:'Колумбия', x:228, y:338, poly:'am_south', coastal:true},
+    {n:'Перу', x:228, y:392, poly:'am_south', coastal:true},
+    {n:'Ла-Плата', x:282, y:438, poly:'am_south', coastal:true},
+    {n:'Патагония', x:250, y:476, poly:'am_south', coastal:true}
+  ];
+
+  // Point-in-polygon helper
+  function v28Pip(x, y, poly) {
+    let inside = false;
+    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      const xi = poly[i][0], yi = poly[i][1], xj = poly[j][0], yj = poly[j][1];
+      if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi + 1e-9) + xi)) inside = !inside;
+    }
+    return inside;
+  }
+
+  // Build organic Voronoi-like polygon around a seed bounded by its distance to other seeds
+  function v28BuildPoly(seed, allSeeds, maxR) {
+    const pts = [];
+    const segs = 18;
+    for (let s = 0; s < segs; s++) {
+      const ang = (s / segs) * Math.PI * 2;
+      const dx = Math.cos(ang), dy = Math.sin(ang);
+      let r = maxR;
+      for (const o of allSeeds) {
+        if (o === seed) continue;
+        const ox = o.x - seed.x, oy = o.y - seed.y;
+        const d2 = ox*ox + oy*oy;
+        const dot = ox*dx + oy*dy;
+        if (dot > 1e-3) {
+          const hit = (0.5 * d2) / dot;
+          if (hit < r) r = hit;
+        }
+      }
+      // Slight organic jitter so borders look natural, not mechanical
+      const jit = 1 + 0.03 * Math.sin(ang * 3 + seed.x * 0.1 + seed.y * 0.1);
+      pts.push([seed.x + dx * r * jit, seed.y + dy * r * jit]);
+    }
+    return pts;
+  }
+
+  function v28InitProvinces() {
+    uProvs = [];
+    uProvNeighbors = [];
+    uColShips = [];
+    uAmericaDiscovered = false;
+    uAmericaMistAlpha = 1.0;
+    uAgeOfDiscovery = false;
+
+    // 45 European provinces
+    V28_EU_PROVS.forEach((p, idx) => {
+      const poly = v28BuildPoly(p, V28_EU_PROVS, 68);
+      uProvs.push({
+        id: idx, name: p.n, cont: 'EU', owner: p.nat,
+        x: p.x, y: p.y, cap: !!p.cap, colony: false, coastal: true,
+        poly, pop: p.cap ? 26 : 12
+      });
+    });
+
+    // 18 American provinces
+    const amStart = uProvs.length;
+    V28_AM_PROVS.forEach((p, idx) => {
+      const poly = v28BuildPoly(p, V28_AM_PROVS, 66);
+      uProvs.push({
+        id: amStart + idx, name: p.n, cont: 'AM', owner: -1,
+        x: p.x, y: p.y, cap: false, colony: true, coastal: !!p.coastal,
+        poly, pop: 6
+      });
+    });
+
+    // Build adjacency graph per continent
+    for (let i = 0; i < uProvs.length; i++) {
+      const nb = [];
+      for (let j = 0; j < uProvs.length; j++) {
+        if (i === j || uProvs[i].cont !== uProvs[j].cont) continue;
+        const d = Math.hypot(uProvs[i].x - uProvs[j].x, uProvs[i].y - uProvs[j].y);
+        if (d < 84) nb.push(j);
+      }
+      uProvNeighbors.push(nb);
+    }
+
+    // Give coastal maritime powers starting naval rank (so they naturally explore in XV century!)
+    const navalStart = { 0: 1, 2: 1, 3: 2, 6: 2, 7: 1 }; // Norway, France, Britain, Spain, Italy
+    uNations.forEach(n => {
+      n.naval = navalStart[n.id] || 0;
+    });
+  }
+
+  function v28SmoothPoly(ctx, pts, scaleX, scaleY) {
+    if (!pts.length) return;
+    ctx.beginPath();
+    const len = pts.length;
+    const mx0 = (pts[len - 1][0] + pts[0][0]) * 0.5;
+    const my0 = (pts[len - 1][1] + pts[0][1]) * 0.5;
+    ctx.moveTo(mx0 * scaleX, my0 * scaleY);
+    for (let i = 0; i < len; i++) {
+      const p = pts[i], n = pts[(i + 1) % len];
+      const mx = (p[0] + n[0]) * 0.5, my = (p[1] + n[1]) * 0.5;
+      ctx.quadraticCurveTo(p[0] * scaleX, p[1] * scaleY, mx * scaleX, my * scaleY);
+    }
+    ctx.closePath();
+  }
+
+  function v28SyncNationStats() {
+    if (!uProvs.length || !uNations.length) return;
+    uNations.forEach(n => { n.cells = 0; n.cities = 0; n.pop = 0; });
+    for (const p of uProvs) {
+      if (p.owner >= 0 && uNations[p.owner]) {
+        const n = uNations[p.owner];
+        n.cells++;
+        if (p.cap || p.pop >= 20) n.cities++;
+        n.pop += p.pop;
+      }
+    }
+  }
+
+  function v28TriggerAgeOfDiscovery() {
+    if (uAgeOfDiscovery) return;
+    uAgeOfDiscovery = true;
+    addChronicleEx('XV век: морские державы готовят экспедиции за Атлантику', -1);
+    showEraToast('XV век: Эпоха открытий');
+    // Immediately launch initial expedition ship from Spain/Britain/France/Norway
+    uNations.forEach(n => {
+      if ((n.naval || 0) >= 1 && uColShips.length < 6) {
+        v28LaunchShip(n.id);
+      }
+    });
+  }
+
+  function v28LaunchShip(natId) {
+    const n = uNations[natId];
+    if (!n || n.cells <= 0) return;
+    const amTargets = uProvs.filter(p => p.cont === 'AM' && p.owner === -1);
+    if (!amTargets.length) return;
+    const coastal = amTargets.filter(p => p.coastal);
+    const pool = coastal.length ? coastal : amTargets;
+    const tgt = pool[(Math.random() * pool.length) | 0];
+    const startProv = uProvs.find(p => p.cont === 'EU' && p.owner === natId && p.cap) || uProvs.find(p => p.cont === 'EU' && p.owner === natId);
+    const sx = startProv ? startProv.x : 530;
+    const sy = startProv ? startProv.y : 290;
+    uColShips.push({
+      nat: natId, sx, sy, tx: tgt.x, ty: tgt.y,
+      provId: tgt.id, t: 0, spd: 0.0045 + Math.random() * 0.0025
+    });
+  }
+
+  function v28StepWorld() {
+    // Check Age of Discovery threshold (XV century: era >= 3 OR year >= 1492)
+    if (!uAgeOfDiscovery && (uGlobalEra >= 3 || uYear >= 1492)) {
+      v28TriggerAgeOfDiscovery();
+    }
+    // Smooth mist reveal once America is discovered
+    if (uAmericaDiscovered && uAmericaMistAlpha > 0) {
+      uAmericaMistAlpha = Math.max(0, uAmericaMistAlpha - 0.015);
+    }
+    // Advance transatlantic expedition & colonization ships
+    for (let i = uColShips.length - 1; i >= 0; i--) {
+      const sh = uColShips[i];
+      sh.t += sh.spd * uSpeed;
+      if (sh.t >= 1) {
+        const pr = uProvs[sh.provId];
+        const nat = uNations[sh.nat];
+        if (!uAmericaDiscovered) {
+          uAmericaDiscovered = true;
+          addChronicleEx(`${nat ? nat.name : 'Экспедиция'} открыл Америку!`, sh.nat);
+          showEraToast(`Открыта Америка (${nat ? nat.name : ''})`);
+        }
+        if (pr && pr.owner === -1 && nat) {
+          pr.owner = sh.nat;
+          pr.colony = true;
+          addChronicleEx(`${nat.name} основал колонию: ${pr.name}`, sh.nat);
+          v28SyncNationStats();
+        }
+        uColShips.splice(i, 1);
+      }
+    }
+    // Periodically send more ships during Age of Discovery
+    if (uAgeOfDiscovery && uColShips.length < 7 && v28TryConsumeEvent()) {
+      const navalNats = uNations.filter(n => n.cells > 0 && (n.naval || 0) >= 1);
+      const unowned = uProvs.some(p => p.cont === 'AM' && p.owner === -1);
+      if (navalNats.length && unowned) {
+        const pick = navalNats[(Math.random() * navalNats.length) | 0];
+        v28LaunchShip(pick.id);
+      }
+    }
+    // Province-by-province frontline warfare (only between nations at war)
+    if (uTick % 55 === 0) {
+      for (const p of uProvs) {
+        if (p.cont !== 'EU' || p.owner < 0) continue;
+        const nbs = uProvNeighbors[p.id] || [];
+        for (const nid of nbs) {
+          const op = uProvs[nid];
+          if (!op || op.owner < 0 || op.owner === p.owner) continue;
+          if (getDiplo(p.owner, op.owner) === 'war' && Math.random() < 0.08) {
+            const att = uNations[p.owner], def = uNations[op.owner];
+            if (!att || !def) continue;
+            const winChance = (att.perk === 'east_exp' || att.era > def.era) ? 0.56 : 0.44;
+            if (Math.random() < winChance) {
+              const oldName = def.name;
+              op.owner = p.owner;
+              v28SyncNationStats();
+              if (op.cap) addChronicleEx(`${att.name} занял ${op.name} (${oldName})`, att.id);
+            }
+            break;
+          }
+        }
+      }
+    }
+  }
+
+  // Wrap initUniverse so provinces always initialize for Europe
+  const _v27InitUniv = initUniverse;
+  initUniverse = function(type, seed) {
+    _v27InitUniv(type, seed);
+    v28InitProvinces();
+    v28SyncNationStats();
+    uMapCam = { cx: 705, cy: 265, zoom: 1.48 };
+    renderUniverse();
+  };
+
+  // Wrap stepUniverse to run v28 provinces/ships + 3D City orbit inertia
+  const _v27StepUniv = stepUniverse;
+  stepUniverse = function() {
+    _v27StepUniv();
+    v28StepWorld();
+    if (v3dMode === 'world3d' && !uOrbActive) {
+      if (Math.abs(uVelYaw) > 0.0002 || Math.abs(uVelPitch) > 0.0002) {
+        camYaw += uVelYaw;
+        camPitch = Math.max(0.28, Math.min(1.22, camPitch + uVelPitch));
+        uVelYaw *= 0.90;
+        uVelPitch *= 0.90;
+      }
+    }
+  };
+
+  // Smooth camera transition for vector map
+  function v28AnimateMap(toCx, toCy, toZoom, dur) {
+    const clampedZ = Math.max(0.78, Math.min(3.4, toZoom));
+    if (reduceMotion) { uMapCam = { cx: toCx, cy: toCy, zoom: clampedZ }; uMapTr = null; return; }
+    uMapTr = {
+      from: { cx: uMapCam.cx, cy: uMapCam.cy, zoom: uMapCam.zoom },
+      to: { cx: toCx, cy: toCy, zoom: clampedZ },
+      start: performance.now(), dur: dur || 420
+    };
+    if (currentView === '3d') startUnivLoop();
+  }
+
+  // Override focusNation & clearFocus cleanly for vector map
+  const _v27FocusNat = focusNation;
+  focusNation = function(natId) {
+    if (v3dMode !== 'map' || !uProvs.length) return _v27FocusNat(natId);
+    const n = uNations[natId]; if (!n) return;
+    uFocusNat = natId;
+    renderFocusPanel();
+    const capP = uProvs.find(p => p.cont === 'EU' && p.owner === natId && p.cap) || uProvs.find(p => p.owner === natId);
+    if (capP) v28AnimateMap(capP.x, capP.y, 2.25, 420);
+  };
+  const _v27ClearFocus = clearFocus;
+  clearFocus = function() {
+    if (v3dMode !== 'map') return _v27ClearFocus();
+    uFocusNat = -1; renderFocusPanel();
+    if (uAmericaDiscovered) v28AnimateMap(500, 270, 0.96, 420);
+    else v28AnimateMap(705, 265, 1.48, 420);
+  };
+
+  // Vector Map Renderer (Europe + Americas + Provinces + Frontline Arrows + Mist)
+  function v28RenderVectorMap(ctx, w, h) {
+    if (uMapTr) {
+      const k = Math.min(1, (performance.now() - uMapTr.start) / uMapTr.dur);
+      const e = 1 - Math.pow(1 - k, 3);
+      uMapCam.cx = uMapTr.from.cx + (uMapTr.to.cx - uMapTr.from.cx) * e;
+      uMapCam.cy = uMapTr.from.cy + (uMapTr.to.cy - uMapTr.from.cy) * e;
+      uMapCam.zoom = uMapTr.from.zoom + (uMapTr.to.zoom - uMapTr.from.zoom) * e;
+      if (k >= 1) uMapTr = null;
+    }
+
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const baseScale = Math.min(w / VW, h / VH);
+    const sc = baseScale * uMapCam.zoom;
+    const ox = w * 0.5 - uMapCam.cx * sc;
+    const oy = h * 0.5 - uMapCam.cy * sc;
+
+    // Matte ocean background with subtle gradient
+    const og = ctx.createLinearGradient(0, 0, 0, h);
+    og.addColorStop(0, isDark ? '#142b3f' : '#254e6e');
+    og.addColorStop(1, isDark ? '#102436' : '#1d405b');
+    ctx.fillStyle = og;
+    ctx.fillRect(0, 0, w, h);
+
+    ctx.save();
+    ctx.translate(ox, oy);
+
+    // Subtle ocean graticule lines
+    ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+    ctx.lineWidth = 0.8;
+    for (let gx = 0; gx <= VW; gx += 100) {
+      ctx.beginPath(); ctx.moveTo(gx * sc, 0); ctx.lineTo(gx * sc, VH * sc); ctx.stroke();
+    }
+    for (let gy = 0; gy <= VH; gy += 90) {
+      ctx.beginPath(); ctx.moveTo(0, gy * sc); ctx.lineTo(VW * sc, gy * sc); ctx.stroke();
+    }
+
+    // Draw smooth continent base fills
+    const landFill = isDark ? '#3a4a3f' : '#7b9972';
+    const coastStroke = isDark ? 'rgba(180,210,235,0.22)' : 'rgba(230,242,248,0.42)';
+    const landKeys = ['eu_main', 'eu_uk', 'eu_ire', 'eu_scand', 'am_north', 'am_central', 'am_south'];
+    for (const k of landKeys) {
+      v28SmoothPoly(ctx, V28_LAND_POLYS[k], sc, sc);
+      ctx.fillStyle = landFill;
+      ctx.fill();
+      ctx.strokeStyle = coastStroke;
+      ctx.lineWidth = 2.0;
+      ctx.stroke();
+    }
+
+    // Clip and render provinces inside continent silhouettes
+    ctx.save();
+    ctx.beginPath();
+    for (const k of landKeys) {
+      const pts = V28_LAND_POLYS[k];
+      const len = pts.length;
+      ctx.moveTo(((pts[len-1][0]+pts[0][0])*0.5)*sc, ((pts[len-1][1]+pts[0][1])*0.5)*sc);
+      for (let i = 0; i < len; i++) {
+        const p = pts[i], n = pts[(i+1)%len];
+        ctx.quadraticCurveTo(p[0]*sc, p[1]*sc, ((p[0]+n[0])*0.5)*sc, ((p[1]+n[1])*0.5)*sc);
+      }
+      ctx.closePath();
+    }
+    ctx.clip();
+
+    // Fill each province polygon by owner / layer
+    for (const p of uProvs) {
+      v28SmoothPoly(ctx, p.poly, sc, sc);
+      let fill = isDark ? 'rgba(92,110,96,0.35)' : 'rgba(148,170,136,0.42)';
+      let alpha = 0.72;
+      if (p.owner >= 0 && uNations[p.owner]) {
+        const nat = uNations[p.owner];
+        fill = nat.col;
+        if (uLayer === 'eras') fill = (ERAS[nat.era] && ERAS[nat.era].tint) || fill;
+        else if (uLayer === 'diplo') {
+          const hw = uNations.some(x => x.id !== p.owner && getDiplo(p.owner, x.id) === 'war');
+          const ha = uNations.some(x => x.id !== p.owner && getDiplo(p.owner, x.id) === 'alliance');
+          fill = hw ? '#c94f45' : (ha ? '#487ec2' : '#589c7f');
+        }
+        alpha = (p.owner === uFocusNat) ? 0.78 : (p.colony ? 0.56 : 0.62);
+      }
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = fill;
+      ctx.fill();
+      ctx.restore();
+
+      // Thin internal province border
+      ctx.strokeStyle = p.colony ? 'rgba(240,200,100,0.42)' : 'rgba(255,255,255,0.26)';
+      ctx.lineWidth = p.colony ? 1.0 : 0.65;
+      if (p.colony && p.owner >= 0) ctx.setLineDash([3, 3]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    // Rivers
+    ctx.strokeStyle = isDark ? 'rgba(90,150,200,0.38)' : 'rgba(56,120,168,0.45)';
+    ctx.lineWidth = Math.max(0.8, sc * 1.1);
+    for (const rv of V28_RIVERS) {
+      ctx.beginPath();
+      ctx.moveTo(rv[0][0]*sc, rv[0][1]*sc);
+      for (let i = 1; i < rv.length; i++) ctx.lineTo(rv[i][0]*sc, rv[i][1]*sc);
+      ctx.stroke();
+    }
+
+    // Soft mountain contour ridges
+    ctx.strokeStyle = isDark ? 'rgba(230,235,240,0.28)' : 'rgba(70,65,58,0.30)';
+    ctx.lineWidth = Math.max(0.9, sc * 1.2);
+    for (const m of V28_MOUNTAINS) {
+      const mx = m[0]*sc, my = m[1]*sc, s = Math.max(3.5, 5.5*sc);
+      ctx.beginPath(); ctx.moveTo(mx-s, my+s*0.5); ctx.lineTo(mx, my-s*0.6); ctx.lineTo(mx+s, my+s*0.5); ctx.stroke();
+    }
+
+    // Crisp outer nation borders between different owners
+    ctx.strokeStyle = 'rgba(255,255,255,0.78)';
+    ctx.lineWidth = Math.max(1.1, Math.min(2.2, sc * 1.6));
+    for (const p of uProvs) {
+      if (p.owner < 0) continue;
+      const nbs = uProvNeighbors[p.id] || [];
+      for (const nid of nbs) {
+        if (nid <= p.id) continue;
+        const op = uProvs[nid];
+        if (!op || op.owner === p.owner) continue;
+        // Draw crisp segment approximated near midpoint perpendicular
+        const mx = (p.x + op.x) * 0.5, my = (p.y + op.y) * 0.5;
+        const dx = op.x - p.x, dy = op.y - p.y;
+        const len = Math.hypot(dx, dy) || 1;
+        const px = -dy / len * (len * 0.42), py = dx / len * (len * 0.42);
+        ctx.beginPath();
+        ctx.moveTo((mx - px) * sc, (my - py) * sc);
+        ctx.lineTo((mx + px) * sc, (my + py) * sc);
+        ctx.stroke();
+      }
+    }
+    ctx.restore(); // end land clip
+
+    // Transatlantic colonial trade lines (subtle dashed gold)
+    if (uAmericaDiscovered) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(217,164,65,0.48)';
+      ctx.lineWidth = 1.1;
+      ctx.setLineDash([4, 4]);
+      for (const p of uProvs) {
+        if (p.cont === 'AM' && p.owner >= 0) {
+          const cap = uProvs.find(x => x.cont === 'EU' && x.owner === p.owner && x.cap);
+          if (!cap) continue;
+          const cx = (cap.x + p.x) * 0.5, cy = Math.min(cap.y, p.y) - 36;
+          ctx.beginPath();
+          ctx.moveTo(cap.x * sc, cap.y * sc);
+          ctx.quadraticCurveTo(cx * sc, cy * sc, p.x * sc, p.y * sc);
+          ctx.stroke();
+        }
+      }
+      ctx.setLineDash([]);
+      ctx.restore();
+    }
+
+    // Active exploration/colonization ships across the Atlantic
+    for (const sh of uColShips) {
+      const t = sh.t;
+      const cx = (sh.sx + sh.tx) * 0.5, cy = Math.min(sh.sy, sh.ty) - 44;
+      const bx = (1-t)*(1-t)*sh.sx + 2*(1-t)*t*cx + t*t*sh.tx;
+      const by = (1-t)*(1-t)*sh.sy + 2*(1-t)*t*cy + t*t*sh.ty;
+      const nat = uNations[sh.nat];
+      ctx.save();
+      ctx.strokeStyle = 'rgba(240,205,120,0.55)'; ctx.lineWidth = 1; ctx.setLineDash([3,3]);
+      ctx.beginPath(); ctx.moveTo(sh.sx*sc, sh.sy*sc); ctx.quadraticCurveTo(cx*sc, cy*sc, sh.tx*sc, sh.ty*sc); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = nat ? nat.col : '#e2b857';
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = 0.8;
+      ctx.beginPath();
+      ctx.moveTo((bx-5)*sc, by*sc); ctx.lineTo((bx+5)*sc, by*sc);
+      ctx.lineTo((bx+3)*sc, (by+3.5)*sc); ctx.lineTo((bx-3)*sc, (by+3.5)*sc);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.restore();
+    }
+
+    // Frontline directional arrows on active war borders (visible even on calm map!)
+    const drawnFronts = new Set();
+    for (const p of uProvs) {
+      if (p.cont !== 'EU' || p.owner < 0) continue;
+      const nbs = uProvNeighbors[p.id] || [];
+      for (const nid of nbs) {
+        const op = uProvs[nid];
+        if (!op || op.owner < 0 || op.owner === p.owner) continue;
+        if (getDiplo(p.owner, op.owner) !== 'war') continue;
+        const fKey = p.owner < op.owner ? `${p.id}-${op.id}` : `${op.id}-${p.id}`;
+        if (drawnFronts.has(fKey)) continue;
+        drawnFronts.add(fKey);
+        const ax = p.x * sc, ay = p.y * sc;
+        const tx = (p.x + (op.x - p.x) * 0.72) * sc, ty = (p.y + (op.y - p.y) * 0.72) * sc;
+        const ang = Math.atan2(ty - ay, tx - ax);
+        ctx.save();
+        ctx.strokeStyle = uShowArrows ? 'rgba(235,72,62,0.92)' : 'rgba(235,72,62,0.68)';
+        ctx.lineWidth = uShowArrows ? 2.1 : 1.35;
+        ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(tx, ty); ctx.stroke();
+        const hs = uShowArrows ? 7 : 5;
+        ctx.fillStyle = ctx.strokeStyle;
+        ctx.beginPath();
+        ctx.moveTo(tx, ty);
+        ctx.lineTo(tx - hs * Math.cos(ang - 0.5), ty - hs * Math.sin(ang - 0.5));
+        ctx.lineTo(tx - hs * Math.cos(ang + 0.5), ty - hs * Math.sin(ang + 0.5));
+        ctx.closePath(); ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    // Diplomacy lines on diplo layer
+    if (uLayer === 'diplo') {
+      ctx.save();
+      for (let i = 0; i < uNations.length; i++) for (let j = i+1; j < uNations.length; j++) {
+        const st = getDiplo(i, j);
+        if (st === 'neutral' || st === 'truce') continue;
+        const a = uProvs.find(p => p.cont === 'EU' && p.owner === i && p.cap);
+        const b = uProvs.find(p => p.cont === 'EU' && p.owner === j && p.cap);
+        if (!a || !b) continue;
+        ctx.strokeStyle = st === 'war' ? 'rgba(230,76,68,0.85)' : (st === 'alliance' ? 'rgba(72,162,240,0.88)' : 'rgba(92,200,175,0.65)');
+        ctx.lineWidth = st === 'alliance' ? 1.8 : 1.1;
+        ctx.setLineDash(st === 'trade' ? [4,4] : []);
+        ctx.beginPath(); ctx.moveTo(a.x*sc, a.y*sc); ctx.lineTo(b.x*sc, b.y*sc); ctx.stroke();
+      }
+      ctx.setLineDash([]);
+      ctx.restore();
+    }
+
+    // Major cities ONLY (9 European capitals + major centers, crisp dots + anti-overlap labels)
+    ctx.save();
+    ctx.font = '600 10.5px -apple-system, Arial, sans-serif';
+    ctx.textAlign = 'center';
+    const placed = [];
+    for (const p of uProvs) {
+      if (p.cont === 'AM' && (!uAmericaDiscovered || uMapCam.zoom < 1.15)) continue;
+      if (p.cont === 'EU' && !p.cap) continue;
+      const sx = p.x * sc, sy = p.y * sc;
+      // Capital dot
+      ctx.fillStyle = p.owner >= 0 && uNations[p.owner] ? uNations[p.owner].col : '#d9a441';
+      ctx.strokeStyle = '#fff';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.arc(sx, sy, p.cap ? 3.8 : 2.6, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+
+      const lbl = p.cap && uNations[p.owner] ? uNations[p.owner].name : p.name;
+      const tw = ctx.measureText(lbl).width + 8, th = 14;
+      let lx = sx, ly = sy - 8;
+      for (let tr = 0; tr < 6; tr++) {
+        const hit = placed.find(b => Math.abs(lx - b.x) < (tw + b.w)*0.5 + 2 && Math.abs(ly - b.y) < th + 2);
+        if (!hit) break;
+        ly += (tr % 2 === 0 ? -15 : 15);
+      }
+      placed.push({ x: lx, y: ly, w: tw });
+      ctx.fillStyle = (p.cap && p.owner === uFocusNat) ? '#2563eb' : 'rgba(18,22,28,0.78)';
+      ctx.fillRect(lx - tw/2, ly - th + 3, tw, th);
+      ctx.fillStyle = '#fff';
+      ctx.fillText(lbl, lx, ly - 1);
+    }
+    ctx.restore();
+
+    // Soft mist / fog of war over Americas until XV century discovery
+    if (uAmericaMistAlpha > 0.02) {
+      ctx.save();
+      ctx.globalAlpha = uAmericaMistAlpha;
+      const fg = ctx.createLinearGradient(0, 0, 445 * sc, 0);
+      fg.addColorStop(0, isDark ? '#1b2c3d' : '#355978');
+      fg.addColorStop(0.75, isDark ? 'rgba(27,44,61,0.92)' : 'rgba(53,89,120,0.90)');
+      fg.addColorStop(1, 'rgba(53,89,120,0)');
+      ctx.fillStyle = fg;
+      ctx.fillRect(0, 0, 445 * sc, VH * sc);
+      ctx.fillStyle = 'rgba(235,244,252,0.82)';
+      ctx.font = '600 12px -apple-system, Arial, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('Неизведанные земли (XV в.)', 195 * sc, 260 * sc);
+      ctx.restore();
+    }
+
+    // Highlight ring on click-to-follow
+    if (uRing) {
+      const elapsed = performance.now() - uRing.start;
+      if (elapsed > 1250) uRing = null;
+      else {
+        const pr = uProvs.find(p => p.cont === 'EU' && p.owner === uFocusNat && p.cap);
+        const rx = (pr ? pr.x : 705) * sc, ry = (pr ? pr.y : 265) * sc;
+        const pp = elapsed / 1250;
+        ctx.save();
+        ctx.strokeStyle = `rgba(59,130,246,${(1-pp).toFixed(2)})`;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.arc(rx, ry, 8 + pp*28, 0, Math.PI*2); ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    ctx.restore(); // end world transform
+
+    // Update HUD
+    if ($('uHudEra')) $('uHudEra').textContent = ERAS[uGlobalEra].name;
+    if ($('uHudPop')) $('uHudPop').textContent = uNations.reduce((s, n) => s + (n.pop || 0), 0);
+    if ($('uHudCities')) $('uHudCities').textContent = uProvs.filter(p => p.owner >= 0).length;
+    if ($('uHudFps')) $('uHudFps').textContent = uFpsVal;
+    const nextEra = ERAS[uGlobalEra + 1], curNeed = ERAS[uGlobalEra].need;
+    const pct = nextEra ? Math.min(100, Math.round((uScience - curNeed) / (nextEra.need - curNeed) * 100)) : 100;
+    if ($('uEraProgLbl')) $('uEraProgLbl').textContent = nextEra ? `Наука: ${Math.max(0,pct)}%` : 'Макс. эра';
+    if ($('uEraProgFill')) $('uEraProgFill').style.width = `${Math.max(0, pct)}%`;
+    if ($('uYearLbl')) $('uYearLbl').textContent = uAgeOfDiscovery ? `Год ${uYear} · XV+` : `Год ${uYear}`;
+  }
+
+  // Dispatch renderUniverse: vector map for 'map', cozy 3D diorama for 'world3d'
+  const _v27RenderUniv = renderUniverse;
+  renderUniverse = function() {
+    if (v3dMode === 'map' && uProvs.length) {
+      const cv = $('univCanvas'); if (!cv) return;
+      const rect = cv.getBoundingClientRect();
+      const w = Math.max(240, rect.width || 340), h = Math.max(180, rect.height || 430);
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      if (cv.width !== Math.round(w*dpr) || cv.height !== Math.round(h*dpr)) {
+        cv.width = Math.round(w*dpr); cv.height = Math.round(h*dpr);
+      }
+      const ctx = cv.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      v28RenderVectorMap(ctx, w, h);
+    } else {
+      _v27RenderUniv();
+    }
+  };
+
+  // Show/hide map zoom vs 3D city controls cleanly
+  const _v27SetV3d = setV3dMode;
+  setV3dMode = function(mode) {
+    _v27SetV3d(mode);
+    if ($('uCityCtrl')) $('uCityCtrl').classList.toggle('hidden', mode !== 'world3d');
+    if ($('uMapZoomCtrl')) $('uMapZoomCtrl').classList.toggle('hidden', mode !== 'map');
+    if (mode === 'map' && !uProvs.length) { v28InitProvinces(); v28SyncNationStats(); }
+    if (mode === 'world3d') {
+      // Cancel transition after framing so user orbit NEVER snaps back!
+      uVelYaw = 0; uVelPitch = 0;
+    }
+  };
+
+  // Replace ALL conflicting pointer listeners on #univCanvas with ONE clean v28 controller
+  if (uCv) {
+    const _v28Cv = uCv.cloneNode(true);
+    uCv.parentNode.replaceChild(_v28Cv, uCv);
+    const cv28 = $('univCanvas');
+    const _ptrs = new Map();
+    let _pDist = 0, _lastTap28 = { t: 0, x: 0, y: 0 };
+
+    cv28.addEventListener('pointerdown', e => {
+      try { cv28.setPointerCapture(e.pointerId); } catch (_) {}
+      _ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      // Immediately cancel auto-camera transition so user ALWAYS wins
+      trActive = false;
+      uMapTr = null;
+      uGestureMoved = false;
+      uGStartX = uGLastX = e.clientX;
+      uGStartY = uGLastY = e.clientY;
+      uVelYaw = 0; uVelPitch = 0;
+
+      if (_ptrs.size === 2) {
+        const pts = Array.from(_ptrs.values());
+        _pDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        uOrbActive = false; uPanActive = false;
+      } else if (_ptrs.size === 1) {
+        if (v3dMode === 'world3d') uOrbActive = true;
+        else if (v3dMode === 'map') uPanActive = true;
+        // Double-tap zoom on map
+        const now = performance.now();
+        if (v3dMode === 'map' && now - _lastTap28.t < 310 && Math.hypot(e.clientX - _lastTap28.x, e.clientY - _lastTap28.y) < 28) {
+          if (uMapCam.zoom > 2.0) clearFocus();
+          else v28AnimateMap(uMapCam.cx, uMapCam.cy, uMapCam.zoom * 1.55, 360);
+          _lastTap28.t = 0;
+        } else {
+          _lastTap28 = { t: now, x: e.clientX, y: e.clientY };
+        }
+      }
+    });
+
+    cv28.addEventListener('pointermove', e => {
+      if (_ptrs.has(e.pointerId)) _ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (_ptrs.size === 2 && _pDist > 10) {
+        const pts = Array.from(_ptrs.values());
+        const d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        const factor = d / _pDist;
+        _pDist = d;
+        if (v3dMode === 'map') uMapCam.zoom = Math.max(0.78, Math.min(3.4, uMapCam.zoom * factor));
+        else camZoom = Math.max(0.75, Math.min(3.0, camZoom * factor));
+        uGestureMoved = true;
+        renderUniverse();
+        return;
+      }
+      if (_ptrs.size !== 1) return;
+      const dx = e.clientX - uGLastX, dy = e.clientY - uGLastY;
+      uGLastX = e.clientX; uGLastY = e.clientY;
+      if (Math.hypot(e.clientX - uGStartX, e.clientY - uGStartY) > 4) uGestureMoved = true;
+
+      if (v3dMode === 'world3d' && uOrbActive) {
+        const dyaw = dx * 0.010;
+        const dpitch = dy * 0.007;
+        camYaw += dyaw;
+        camPitch = Math.max(0.28, Math.min(1.22, camPitch + dpitch));
+        uVelYaw = dyaw * 0.55;
+        uVelPitch = dpitch * 0.55;
+        renderUniverse();
+      } else if (v3dMode === 'map' && uPanActive) {
+        const rect = cv28.getBoundingClientRect();
+        const sc = Math.min(rect.width / VW, rect.height / VH) * uMapCam.zoom;
+        uMapCam.cx = Math.max(60, Math.min(940, uMapCam.cx - dx / sc));
+        uMapCam.cy = Math.max(40, Math.min(500, uMapCam.cy - dy / sc));
+        renderUniverse();
+      }
+    });
+
+    const _endPtr = e => {
+      _ptrs.delete(e.pointerId);
+      if (_ptrs.size < 2) _pDist = 0;
+      if (!uGestureMoved && _ptrs.size === 0 && v3dMode === 'map') {
+        const rect = cv28.getBoundingClientRect();
+        const sc = Math.min(rect.width / VW, rect.height / VH) * uMapCam.zoom;
+        const ox = rect.width * 0.5 - uMapCam.cx * sc;
+        const oy = rect.height * 0.5 - uMapCam.cy * sc;
+        const wx = (e.clientX - rect.left - ox) / sc;
+        const wy = (e.clientY - rect.top - oy) / sc;
+        let best = null, bestD = 52;
+        for (const p of uProvs) {
+          if (p.cont === 'AM' && !uAmericaDiscovered) continue;
+          const d = Math.hypot(p.x - wx, p.y - wy);
+          if (d < bestD) { bestD = d; best = p; }
+        }
+        if (best && best.owner >= 0) focusNation(best.owner);
+      }
+      if (_ptrs.size === 0) { uOrbActive = false; uPanActive = false; }
+    };
+    cv28.addEventListener('pointerup', _endPtr);
+    cv28.addEventListener('pointercancel', _endPtr);
+
+    cv28.addEventListener('wheel', e => {
+      e.preventDefault();
+      trActive = false; uMapTr = null;
+      const f = e.deltaY < 0 ? 1.12 : 0.89;
+      if (v3dMode === 'map') uMapCam.zoom = Math.max(0.78, Math.min(3.4, uMapCam.zoom * f));
+      else camZoom = Math.max(0.75, Math.min(3.0, camZoom * f));
+      renderUniverse();
+    }, { passive: false });
+  }
+
+  // Bind new map zoom & XV century Age of Discovery button
+  if ($('uMapZoomIn')) $('uMapZoomIn').addEventListener('click', () => {
+    v28AnimateMap(uMapCam.cx, uMapCam.cy, uMapCam.zoom * 1.25, 220);
+  });
+  if ($('uMapZoomOut')) $('uMapZoomOut').addEventListener('click', () => {
+    v28AnimateMap(uMapCam.cx, uMapCam.cy, uMapCam.zoom / 1.25, 220);
+  });
+  if ($('uDiscoverBtn')) $('uDiscoverBtn').addEventListener('click', () => {
+    if (uGlobalEra < 3) { uGlobalEra = 3; uScience = ERAS[3].need + 5; }
+    if (uYear < 1492) uYear = 1492;
+    v28TriggerAgeOfDiscovery();
+    // Zoom out to show Europe + Atlantic + Americas!
+    v28AnimateMap(500, 270, 0.96, 480);
+    // Speed up ship slightly for instant visible satisfaction
+    for (const sh of uColShips) sh.spd = 0.014;
+    renderUniverse();
+  });
+
+  // Expose lightweight read-only state inspector for QA
+  window._uDebug = () => ({
+    mode: v3dMode,
+    yaw: Number(camYaw.toFixed(4)),
+    pitch: Number(camPitch.toFixed(4)),
+    zoom: Number(camZoom.toFixed(3)),
+    mapCam: { cx: Math.round(uMapCam.cx), cy: Math.round(uMapCam.cy), zoom: Number(uMapCam.zoom.toFixed(3)) },
+    euProvs: uProvs.filter(p => p.cont === 'EU').length,
+    amProvs: uProvs.filter(p => p.cont === 'AM').length,
+    ageOfDiscovery: uAgeOfDiscovery,
+    americaDiscovered: uAmericaDiscovered,
+    ships: uColShips.length,
+    year: uYear,
+    era: uGlobalEra,
+    agents: uAgents.length
+  });
+
+  // Initialize provinces immediately if nations already exist
+  if (uNations.length && !uProvs.length) { v28InitProvinces(); v28SyncNationStats(); }
+  // Make sure save/load persists v28 provinces & America discovery cleanly
+  const _v27PackSnap = packWorldSnapshot;
+  packWorldSnapshot = function() {
+    const s = _v27PackSnap();
+    s.v = 28;
+    s.americaDiscovered = uAmericaDiscovered;
+    s.ageOfDiscovery = uAgeOfDiscovery;
+    s.provOwners = uProvs.map(p => p.owner);
+    return s;
+  };
+  const _v27LoadSlot = loadWorldFromSlot;
+  loadWorldFromSlot = function(slotIdx) {
+    _v27LoadSlot(slotIdx);
+    const snap = Array.isArray(state.worldSaves) ? state.worldSaves[slotIdx] : null;
+    if (!uProvs.length) v28InitProvinces();
+    if (snap && Array.isArray(snap.provOwners) && snap.provOwners.length === uProvs.length) {
+      for (let i = 0; i < uProvs.length; i++) uProvs[i].owner = snap.provOwners[i];
+      uAmericaDiscovered = !!snap.americaDiscovered;
+      uAgeOfDiscovery = !!snap.ageOfDiscovery;
+      uAmericaMistAlpha = uAmericaDiscovered ? 0 : 1;
+      v28SyncNationStats();
+    }
+    renderUniverse();
+  };
+
+
+  // === personal-hub-v28: 9-Capital Selector, Biome Dioramas & Time of Day (День / Закат / Ночь) ===
+  const V28_CAPITALS = [
+    { nat: 0, city: 'Осло',      biome: 'fjord',   label: 'Фьорды и снежные пики', skyDay: '#2c4c68', skySun: '#6e4e55', skyNight: '#121d2b', ground: '#627e68' },
+    { nat: 1, city: 'Стокгольм', biome: 'arch',    label: 'Архипелаг и проливы',   skyDay: '#2c536e', skySun: '#72554e', skyNight: '#132030', ground: '#66876a' },
+    { nat: 2, city: 'Париж',     biome: 'river',   label: 'Река и зелёные берега', skyDay: '#355f80', skySun: '#84594c', skyNight: '#152232', ground: '#6f9664' },
+    { nat: 3, city: 'Лондон',    biome: 'coast',   label: 'Морской берег и залив', skyDay: '#31546b', skySun: '#6d5454', skyNight: '#141f2c', ground: '#61875d' },
+    { nat: 4, city: 'Варшава',   biome: 'plain',   label: 'Широкие равнины',       skyDay: '#36627e', skySun: '#855a4a', skyNight: '#162130', ground: '#739864' },
+    { nat: 5, city: 'Москва',    biome: 'river_n', label: 'Северная река и лес',   skyDay: '#2f5670', skySun: '#78524e', skyNight: '#131e2c', ground: '#5c825a' },
+    { nat: 6, city: 'Мадрид',    biome: 'plateau', label: 'Тёплое сухое плато',    skyDay: '#3f6e8c', skySun: '#9a5f42', skyNight: '#1a202d', ground: '#9c8b63' },
+    { nat: 7, city: 'Рим',       biome: 'hills',   label: 'Семь холмов и сосны',   skyDay: '#38688a', skySun: '#945d44', skyNight: '#17202e', ground: '#7e9360' },
+    { nat: 8, city: 'Афины',     biome: 'med',     label: 'Средиземный берег',     skyDay: '#2c6890', skySun: '#8d5b49', skyNight: '#142334', ground: '#8c946b' }
+  ];
+  let uSelCityNat = 2; // Default Paris (nice river diorama)
+  let uSelColonyId = -1;
+  let uTod = 'day'; // 'day' | 'sunset' | 'night'
+
+  function getSelectedCapInfo() {
+    if (uSelColonyId >= 0 && uProvs[uSelColonyId] && uProvs[uSelColonyId].owner >= 0) {
+      const p = uProvs[uSelColonyId];
+      return { nat: p.owner, city: p.name, biome: 'coast', label: 'Колониальный порт Нового Света', skyDay: '#2c5c7a', skySun: '#8a5948', skyNight: '#132030', ground: '#6d9164', isColony: true, prov: p };
+    }
+    return V28_CAPITALS.find(c => c.nat === uSelCityNat) || V28_CAPITALS[2];
+  }
+
+  function renderCityPicker() {
+    const el = $('uCityPicker'); if (!el) return;
+    const cols = uAmericaDiscovered ? uProvs.filter(p => p.cont === 'AM' && p.owner >= 0) : [];
+    const items = V28_CAPITALS.map(c => {
+      const act = (uSelColonyId < 0 && uSelCityNat === c.nat) ? ' active' : '';
+      return `<button type="button" class="u-city-chip${act}" data-ucap="${c.nat}">${c.city}</button>`;
+    });
+    if (cols.length) {
+      const col = cols[0];
+      const act = (uSelColonyId === col.id) ? ' active' : '';
+      items.push(`<button type="button" class="u-city-chip${act}" data-ucol="${col.id}">${esc(col.name)} (НС)</button>`);
+    }
+    el.innerHTML = items.join('');
+    qsa('#uCityPicker [data-ucap]').forEach(btn => btn.addEventListener('click', () => {
+      const nid = Number(btn.dataset.ucap);
+      uSelCityNat = nid;
+      uSelColonyId = -1;
+      renderCityPicker();
+      updateCityMeta();
+      if (v3dMode === 'map') {
+        focusNation(nid);
+      } else {
+        // Focus camera onto this nation's capital cluster in 3D Город
+        const nat = uNations[nid];
+        if (nat) {
+          trActive = false;
+          camPanX = GW/2 - nat.cx;
+          camPanY = GH/2 - nat.cy;
+          camZoom = 2.05;
+          uRing = { gx: nat.cx + 0.5, gy: nat.cy + 0.5, start: performance.now() };
+        }
+        renderUniverse();
+      }
+    }));
+    qsa('#uCityPicker [data-ucol]').forEach(btn => btn.addEventListener('click', () => {
+      const pid = Number(btn.dataset.ucol);
+      uSelColonyId = pid;
+      renderCityPicker();
+      updateCityMeta();
+      const pr = uProvs[pid];
+      if (v3dMode === 'map' && pr) {
+        uFocusNat = pr.owner;
+        renderFocusPanel();
+        v28AnimateMap(pr.x, pr.y, 2.1, 420);
+      } else renderUniverse();
+    }));
+    updateCityMeta();
+  }
+
+  function updateCityMeta() {
+    const el = $('uCityMeta'); if (!el) return;
+    if (v3dMode !== 'world3d') { el.classList.add('hidden'); return; }
+    const info = getSelectedCapInfo();
+    const nat = uNations[info.nat];
+    const eraName = nat ? (ERAS[nat.era]?.name || '') : '';
+    const pop = nat ? nat.pop : 0;
+    const todLbl = uTod === 'day' ? 'День' : (uTod === 'sunset' ? 'Закат' : 'Ночь');
+    el.textContent = `${info.city} (${nat ? nat.name : '—'}) · ${info.label} · ${eraName} · Насел. ${pop} · ${todLbl}`;
+    el.classList.remove('hidden');
+  }
+
+  // Bind Time-of-Day segmented toggle (День / Закат / Ночь)
+  qsa('#uTodSeg button').forEach(btn => btn.addEventListener('click', () => {
+    uTod = btn.dataset.tod || 'day';
+    qsa('#uTodSeg button').forEach(b => b.classList.toggle('active', b === btn));
+    updateCityMeta();
+    renderUniverse();
+  }));
+
+  // Atmosphere + biome + warm house windows overlay in 3D Город mode
+  const _v28BaseRenderUniv = renderUniverse;
+  renderUniverse = function() {
+    _v28BaseRenderUniv();
+    if (v3dMode !== 'world3d') return;
+    const cv = $('univCanvas'); if (!cv) return;
+    const ctx = cv.getContext('2d');
+    const rect = cv.getBoundingClientRect();
+    const w = Math.max(240, rect.width || 340), h = Math.max(180, rect.height || 430);
+    const info = getSelectedCapInfo();
+    const nat = uNations[info.nat];
+
+    // Subtle atmospheric sky/tint wash matching selected capital biome & time of day
+    ctx.save();
+    const topCol = uTod === 'day' ? info.skyDay : (uTod === 'sunset' ? info.skySun : info.skyNight);
+    const grad = ctx.createLinearGradient(0, 0, 0, h * 0.45);
+    grad.addColorStop(0, topCol);
+    grad.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.globalAlpha = uTod === 'night' ? 0.62 : (uTod === 'sunset' ? 0.44 : 0.24);
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h * 0.45);
+
+    // Night/sunset warm vignette + soft glowing window specks in center diorama
+    if (uTod === 'night' || uTod === 'sunset') {
+      ctx.globalAlpha = uTod === 'night' ? 0.30 : 0.14;
+      ctx.fillStyle = uTod === 'night' ? '#0b1320' : '#a05832';
+      ctx.fillRect(0, 0, w, h);
+
+      // Flat warm window lights near center city cluster
+      ctx.globalAlpha = uTod === 'night' ? 0.92 : 0.65;
+      ctx.fillStyle = '#f5cc72';
+      const cy = Math.cos(camYaw), sy = Math.sin(camYaw);
+      const squash = 1 - Math.sin(camPitch) * 0.44;
+      const elevScale = Math.sin(camPitch) * 24;
+      const baseTile = Math.min(w / (GW * 1.04), h / (GH * 1.04)) * camZoom;
+      const proj = (gx, gy, gz) => {
+        const dx = gx - GW/2 + camPanX, dy = gy - GH/2 + camPanY;
+        const rx = dx*cy - dy*sy, ry = dx*sy + dy*cy;
+        return [w/2 + rx*baseTile, h/2 + ry*baseTile*squash - gz*elevScale*camZoom];
+      };
+      for (let i = 0; i < GN; i++) {
+        if (uCity[i] <= 0) continue;
+        const cx = i % GW, cyg = (i / GW) | 0;
+        const p = proj(cx + 0.5, cyg + 0.5, Math.max(0.06, (uElev[i] - 0.25) * 1.35));
+        if (p[0] < -20 || p[0] > w + 20 || p[1] < -20 || p[1] > h + 20) continue;
+        const ws = Math.max(1.8, Math.min(3.5, baseTile * 0.11));
+        ctx.fillRect(p[0] - ws * 1.4, p[1] - ws * 2.2, ws, ws);
+        ctx.fillRect(p[0] + ws * 0.4, p[1] - ws * 2.2, ws, ws);
+      }
+    }
+
+    // Minimalist biome/flag badge in top-left corner of 3D Город
+    ctx.globalAlpha = 0.88;
+    const badgeTxt = `${info.city} · ${nat ? ERAS[nat.era].name : ''}`;
+    ctx.font = '600 10.5px -apple-system, Arial, sans-serif';
+    const bw = ctx.measureText(badgeTxt).width + 18;
+    ctx.fillStyle = uTod === 'night' ? 'rgba(12,18,28,0.82)' : 'rgba(20,26,34,0.72)';
+    ctx.fillRect(8, 8, bw, 20);
+    ctx.fillStyle = nat ? nat.col : '#d9a441';
+    ctx.fillRect(8, 8, 4, 20);
+    ctx.fillStyle = '#fff';
+    ctx.textAlign = 'left';
+    ctx.fillText(badgeTxt, 17, 22);
+    ctx.restore();
+  };
+
+  // Sync city picker when switching modes
+  const _v28BaseSetV3d = setV3dMode;
+  setV3dMode = function(mode) {
+    _v28BaseSetV3d(mode);
+    renderCityPicker();
+    updateCityMeta();
+  };
+
+  // Extend QA debug hook
+  const _prevDbg = window._uDebug;
+  window._uDebug = () => Object.assign(_prevDbg ? _prevDbg() : {}, {
+    selCity: getSelectedCapInfo().city,
+    tod: uTod
+  });
+
+  renderCityPicker();
+
+
+  // === personal-hub-v28 final: 9 Landmarks, <-/-> Jumper, Latitude Weather, Trade Ships & History Scrubber ===
+  let uHistSnaps = []; // up to 60 snapshots: {year, era, owners:Int8Array/Array}
+  let uHistIdx = -1;   // -1 = live present
+  // Calm real-time event pacing: ~20s (16-24s randomized) on 1x, scaled by dt * uSpeed
+  let uEventCdMs = 16000 + Math.random() * 8000;
+  let uLastPaceT = performance.now();
+  function v28TickEventCd() {
+    const now = performance.now();
+    const dt = Math.min(250, Math.max(0, now - uLastPaceT));
+    uLastPaceT = now;
+    if (uRunning) uEventCdMs = Math.max(0, uEventCdMs - dt * uSpeed);
+  }
+  function v28TryConsumeEvent() {
+    if (uEventCdMs > 0) return false;
+    uEventCdMs = 16000 + Math.random() * 8000;
+    return true;
+  }
+  let uTradeShips = []; // living back-and-forth transatlantic trade ships
+  const uWeatherPool = Array.from({ length: 28 }, () => ({
+    x: Math.random(), y: Math.random(), spd: 0.4 + Math.random() * 0.6, sz: 1.2 + Math.random() * 1.4
+  }));
+
+  function v28PushHistorySnap() {
+    if (!uProvs.length) return;
+    if (uHistSnaps.length && uHistSnaps[uHistSnaps.length - 1].year === uYear) return;
+    uHistSnaps.push({ year: uYear, era: uGlobalEra, owners: uProvs.map(p => p.owner) });
+    if (uHistSnaps.length > 60) uHistSnaps.shift();
+    syncHistoryUI();
+  }
+
+  function syncHistoryUI() {
+    const rng = $('uHistRange'), lbl = $('uHistLbl'), bar = $('uHistBar');
+    if (!rng || !lbl) return;
+    if (bar) bar.classList.toggle('hidden', v3dMode !== 'map');
+    const maxIdx = Math.max(0, uHistSnaps.length - 1);
+    rng.max = String(maxIdx);
+    if (uHistIdx < 0 || uHistIdx > maxIdx) {
+      rng.value = String(maxIdx);
+      lbl.textContent = `Год ${uYear}`;
+    } else {
+      rng.value = String(uHistIdx);
+      const sn = uHistSnaps[uHistIdx];
+      lbl.textContent = sn ? `Год ${sn.year} (архив)` : `Год ${uYear}`;
+    }
+  }
+
+  if ($('uHistRange')) $('uHistRange').addEventListener('input', () => {
+    const idx = Number($('uHistRange').value);
+    if (idx >= uHistSnaps.length - 1) uHistIdx = -1;
+    else uHistIdx = Math.max(0, idx);
+    syncHistoryUI();
+    renderUniverse();
+  });
+  if ($('uHistNowBtn')) $('uHistNowBtn').addEventListener('click', () => {
+    uHistIdx = -1;
+    syncHistoryUI();
+    renderUniverse();
+  });
+
+  // Sync <- | select | -> capital jumper
+  function syncCitySelect() {
+    const sel = $('uCitySelect'); if (!sel) return;
+    const cols = uAmericaDiscovered ? uProvs.filter(p => p.cont === 'AM' && p.owner >= 0) : [];
+    const opts = V28_CAPITALS.map(c => `<option value="cap:${c.nat}">${c.city} (${uNations[c.nat]?.name || ''})</option>`);
+    if (cols.length) opts.push(`<option value="col:${cols[0].id}">${esc(cols[0].name)} (Новый Свет)</option>`);
+    sel.innerHTML = opts.join('');
+    sel.value = uSelColonyId >= 0 ? `col:${uSelColonyId}` : `cap:${uSelCityNat}`;
+  }
+
+  function selectCapitalByIdx(idx) {
+    const n = V28_CAPITALS.length;
+    const i = ((idx % n) + n) % n;
+    const cap = V28_CAPITALS[i];
+    uSelCityNat = cap.nat;
+    uSelColonyId = -1;
+    renderCityPicker();
+    syncCitySelect();
+    updateCityMeta();
+    if (v3dMode === 'map') focusNation(cap.nat);
+    else {
+      const nat = uNations[cap.nat];
+      if (nat) {
+        trActive = false;
+        camPanX = GW/2 - nat.cx;
+        camPanY = GH/2 - nat.cy;
+        camZoom = 2.05;
+        uRing = { gx: nat.cx + 0.5, gy: nat.cy + 0.5, start: performance.now() };
+      }
+      renderUniverse();
+    }
+  }
+
+  if ($('uCityPrevBtn')) $('uCityPrevBtn').addEventListener('click', () => {
+    const cur = V28_CAPITALS.findIndex(c => c.nat === uSelCityNat);
+    selectCapitalByIdx((cur < 0 ? 0 : cur) - 1);
+  });
+  if ($('uCityNextBtn')) $('uCityNextBtn').addEventListener('click', () => {
+    const cur = V28_CAPITALS.findIndex(c => c.nat === uSelCityNat);
+    selectCapitalByIdx((cur < 0 ? 0 : cur) + 1);
+  });
+  if ($('uCitySelect')) $('uCitySelect').addEventListener('change', () => {
+    const val = $('uCitySelect').value;
+    if (val.startsWith('cap:')) {
+      const nid = Number(val.slice(4));
+      const idx = V28_CAPITALS.findIndex(c => c.nat === nid);
+      if (idx >= 0) selectCapitalByIdx(idx);
+    } else if (val.startsWith('col:')) {
+      uSelColonyId = Number(val.slice(4));
+      renderCityPicker(); updateCityMeta(); renderUniverse();
+    }
+  });
+
+  // Draw unique 3D vector landmark («чудо» столицы) in 3D Город
+  function v28DrawLandmark(ctx, x, y, sc, natId, eraIdx, col) {
+    const h = Math.max(18, Math.min(54, sc * (1.2 + eraIdx * 0.24)));
+    ctx.save();
+    // Soft ambient occlusion contact shadow
+    ctx.fillStyle = 'rgba(0,0,0,0.28)';
+    ctx.beginPath(); ctx.ellipse(x, y + 3, h * 0.48, h * 0.16, 0, 0, Math.PI*2); ctx.fill();
+
+    if (natId === 2) {
+      // Париж: tall lattice tower
+      ctx.fillStyle = '#6c6862'; ctx.strokeStyle = '#3b3732'; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(x - h*0.28, y); ctx.lineTo(x - h*0.04, y - h); ctx.lineTo(x + h*0.04, y - h); ctx.lineTo(x + h*0.28, y); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = '#d6cfc4'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(x - h*0.18, y - h*0.35); ctx.lineTo(x + h*0.18, y - h*0.35);
+      ctx.moveTo(x - h*0.11, y - h*0.65); ctx.lineTo(x + h*0.11, y - h*0.65); ctx.stroke();
+    } else if (natId === 7) {
+      // Рим: arched amphitheater ring / dome
+      ctx.fillStyle = '#d2c2a8'; ctx.strokeStyle = '#7e705c'; ctx.lineWidth = 1.1;
+      ctx.beginPath(); ctx.ellipse(x, y - h*0.18, h*0.44, h*0.26, 0, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#b4a288';
+      ctx.beginPath(); ctx.ellipse(x, y - h*0.26, h*0.32, h*0.16, 0, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = '#5c4d3e';
+      for (let a = -2; a <= 2; a++) ctx.fillRect(x + a*h*0.12 - 2, y - h*0.16, 4, h*0.12);
+    } else if (natId === 8) {
+      // Афины: marble temple with colonnade
+      ctx.fillStyle = '#e5dfd2'; ctx.strokeStyle = '#8b8375'; ctx.lineWidth = 1;
+      ctx.fillRect(x - h*0.42, y - h*0.12, h*0.84, h*0.12);
+      for (let c = -3; c <= 3; c++) ctx.fillRect(x + c*h*0.11 - 2, y - h*0.52, 4, h*0.40);
+      ctx.beginPath(); ctx.moveTo(x - h*0.46, y - h*0.52); ctx.lineTo(x, y - h*0.76); ctx.lineTo(x + h*0.46, y - h*0.52); ctx.closePath(); ctx.fill(); ctx.stroke();
+    } else if (natId === 5) {
+      // Москва: crenellated tower & wall
+      ctx.fillStyle = '#9e473e'; ctx.strokeStyle = '#5c2621'; ctx.lineWidth = 1;
+      ctx.fillRect(x - h*0.42, y - h*0.26, h*0.84, h*0.26);
+      ctx.fillRect(x - h*0.18, y - h*0.72, h*0.36, h*0.72);
+      ctx.fillStyle = '#3c6e47';
+      ctx.beginPath(); ctx.moveTo(x - h*0.20, y - h*0.72); ctx.lineTo(x, y - h*1.0); ctx.lineTo(x + h*0.20, y - h*0.72); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#d9b44a'; ctx.beginPath(); ctx.arc(x, y - h*1.0, 2.5, 0, Math.PI*2); ctx.fill();
+    } else if (natId === 3) {
+      // Лондон: clock tower
+      ctx.fillStyle = '#b9a88e'; ctx.strokeStyle = '#6c604e'; ctx.lineWidth = 1;
+      ctx.fillRect(x - h*0.14, y - h*0.82, h*0.28, h*0.82);
+      ctx.fillStyle = '#f2ead9'; ctx.beginPath(); ctx.arc(x, y - h*0.66, h*0.09, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = '#3e4a57';
+      ctx.beginPath(); ctx.moveTo(x - h*0.16, y - h*0.82); ctx.lineTo(x, y - h*1.04); ctx.lineTo(x + h*0.16, y - h*0.82); ctx.closePath(); ctx.fill();
+    } else if (natId === 6) {
+      // Мадрид: sunlit palace/fortress with arches
+      ctx.fillStyle = '#e0cfa9'; ctx.strokeStyle = '#8b7b5b'; ctx.lineWidth = 1;
+      ctx.fillRect(x - h*0.44, y - h*0.46, h*0.88, h*0.46);
+      ctx.fillStyle = '#9c5a3c';
+      ctx.fillRect(x - h*0.46, y - h*0.54, h*0.92, h*0.09);
+      ctx.fillStyle = '#5e4b38';
+      for (let a = -2; a <= 2; a++) ctx.fillRect(x + a*h*0.14 - 3, y - h*0.24, 6, h*0.24);
+    } else if (natId === 4) {
+      // Варшава: castle bastion with spire
+      ctx.fillStyle = '#c87e6b'; ctx.strokeStyle = '#754135'; ctx.lineWidth = 1;
+      ctx.fillRect(x - h*0.34, y - h*0.42, h*0.68, h*0.42);
+      ctx.fillRect(x - h*0.12, y - h*0.70, h*0.24, h*0.32);
+      ctx.fillStyle = '#476862';
+      ctx.beginPath(); ctx.moveTo(x - h*0.14, y - h*0.70); ctx.lineTo(x, y - h*0.98); ctx.lineTo(x + h*0.14, y - h*0.70); ctx.closePath(); ctx.fill();
+    } else if (natId === 0) {
+      // Осло: northern lighthouse / fjord hall
+      ctx.fillStyle = '#d4dce3'; ctx.strokeStyle = '#5a6875'; ctx.lineWidth = 1;
+      ctx.fillRect(x - h*0.22, y - h*0.36, h*0.44, h*0.36);
+      ctx.fillRect(x - h*0.10, y - h*0.82, h*0.20, h*0.46);
+      ctx.fillStyle = '#b94842'; ctx.fillRect(x - h*0.12, y - h*0.88, h*0.24, h*0.08);
+      ctx.fillStyle = '#f5d27a'; ctx.beginPath(); ctx.arc(x, y - h*0.92, 3.2, 0, Math.PI*2); ctx.fill();
+    } else {
+      // Стокгольм: brick city hall with golden spire
+      ctx.fillStyle = '#9e5645'; ctx.strokeStyle = '#5a2e24'; ctx.lineWidth = 1;
+      ctx.fillRect(x - h*0.38, y - h*0.34, h*0.76, h*0.34);
+      ctx.fillRect(x + h*0.10, y - h*0.84, h*0.18, h*0.84);
+      ctx.fillStyle = '#d4b035';
+      ctx.beginPath(); ctx.moveTo(x + h*0.12, y - h*0.84); ctx.lineTo(x + h*0.19, y - h*1.02); ctx.lineTo(x + h*0.26, y - h*0.84); ctx.closePath(); ctx.fill();
+    }
+    // Small waving nation flag atop or beside landmark
+    ctx.strokeStyle = 'rgba(255,255,255,0.75)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(x + h*0.36, y); ctx.lineTo(x + h*0.36, y - h*0.48); ctx.stroke();
+    ctx.fillStyle = col || '#4a7ec7';
+    ctx.fillRect(x + h*0.36, y - h*0.48, 9, 5.5);
+    ctx.restore();
+  }
+
+  // Latitude-aware light Canvas weather (snow / rain / sun+clouds)
+  function v28DrawWeather(ctx, w, h, natId) {
+    const isSnow = (natId === 0 || natId === 1 || natId === 5);
+    const isRain = (natId === 2 || natId === 3 || natId === 4);
+    ctx.save();
+    if (isSnow) {
+      ctx.fillStyle = uTod === 'night' ? 'rgba(220,235,255,0.58)' : 'rgba(255,255,255,0.72)';
+      for (const p of uWeatherPool) {
+        p.y = (p.y + 0.004 * p.spd) % 1;
+        p.x = (p.x + 0.0008 * Math.sin(uTick * 0.04 + p.sz)) % 1;
+        if (p.x < 0) p.x += 1;
+        ctx.beginPath(); ctx.arc(p.x * w, p.y * h, p.sz, 0, Math.PI*2); ctx.fill();
+      }
+    } else if (isRain) {
+      ctx.strokeStyle = uTod === 'night' ? 'rgba(165,205,245,0.34)' : 'rgba(195,220,245,0.44)';
+      ctx.lineWidth = 1;
+      for (const p of uWeatherPool) {
+        p.y = (p.y + 0.018 * p.spd) % 1;
+        p.x = (p.x + 0.004 * p.spd) % 1;
+        const rx = p.x * w, ry = p.y * h;
+        ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx + 4, ry + 11); ctx.stroke();
+      }
+    } else {
+      // Warm sun & soft drifting clouds (Madrid, Rome, Athens)
+      if (uTod !== 'night') {
+        ctx.fillStyle = uTod === 'sunset' ? 'rgba(245,165,98,0.22)' : 'rgba(255,232,165,0.20)';
+        ctx.beginPath(); ctx.arc(w * 0.84, h * 0.16, 44, 0, Math.PI*2); ctx.fill();
+      }
+      ctx.fillStyle = uTod === 'night' ? 'rgba(190,205,225,0.08)' : 'rgba(255,255,255,0.16)';
+      for (let i = 0; i < 3; i++) {
+        const cx = ((uTick * 0.12 + i * 165) % (w + 120)) - 60;
+        const cy = h * (0.14 + i * 0.07);
+        ctx.beginPath(); ctx.ellipse(cx, cy, 42, 13, 0, 0, Math.PI*2); ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+
+  // Living back-and-forth transatlantic trade ships
+  function v28StepTradeShips() {
+    if (!uAmericaDiscovered) return;
+    const cols = uProvs.filter(p => p.cont === 'AM' && p.owner >= 0);
+    if (cols.length && uTradeShips.length < Math.min(5, cols.length)) {
+      const col = cols[uTradeShips.length % cols.length];
+      const cap = uProvs.find(p => p.cont === 'EU' && p.owner === col.owner && p.cap);
+      if (cap) uTradeShips.push({ nat: col.owner, ax: cap.x, ay: cap.y, bx: col.x, by: col.y, t: Math.random(), dir: 1, spd: 0.004 });
+    }
+    for (const ts of uTradeShips) {
+      ts.t += ts.dir * ts.spd * uSpeed;
+      if (ts.t >= 1) { ts.t = 1; ts.dir = -1; }
+      else if (ts.t <= 0) {
+        ts.t = 0; ts.dir = 1;
+        if (uNations[ts.nat]) uNations[ts.nat].res += 2;
+      }
+    }
+  }
+
+  // Hook into stepUniverse for history snapshots (every 25 years) & living trade ships
+  const _v28PreStep = stepUniverse;
+  stepUniverse = function() {
+    const prevEra = uGlobalEra;
+    v28TickEventCd();
+    _v28PreStep();
+    if (uYear % 25 === 0 || uGlobalEra !== prevEra) v28PushHistorySnap();
+    v28StepTradeShips();
+  };
+
+  // Wrap renderUniverse to add landmark + weather (in 3D Город) & trade ships + history preview (in Европа)
+  const _v28PreRender = renderUniverse;
+  renderUniverse = function() {
+    // Temporarily swap province owners when previewing a history snapshot
+    let _savedOwners = null;
+    if (v3dMode === 'map' && uHistIdx >= 0 && uHistSnaps[uHistIdx] && uProvs.length) {
+      const sn = uHistSnaps[uHistIdx];
+      _savedOwners = uProvs.map(p => p.owner);
+      for (let i = 0; i < uProvs.length && i < sn.owners.length; i++) uProvs[i].owner = sn.owners[i];
+    }
+    _v28PreRender();
+    if (_savedOwners) {
+      for (let i = 0; i < uProvs.length; i++) uProvs[i].owner = _savedOwners[i];
+    }
+
+    const cv = $('univCanvas'); if (!cv) return;
+    const ctx = cv.getContext('2d');
+    const rect = cv.getBoundingClientRect();
+    const w = Math.max(240, rect.width || 340), h = Math.max(180, rect.height || 430);
+
+    if (v3dMode === 'world3d') {
+      const info = getSelectedCapInfo();
+      const nat = uNations[info.nat];
+      const baseTile = Math.min(w / (GW * 1.04), h / (GH * 1.04)) * camZoom;
+      v28DrawLandmark(ctx, w * 0.5, h * 0.54, baseTile * 2.1, info.nat, nat ? nat.era : 0, nat ? nat.col : '#4a7ec7');
+      v28DrawWeather(ctx, w, h, info.nat);
+    } else if (v3dMode === 'map' && uAmericaDiscovered && uTradeShips.length) {
+      const sc = Math.min(w / VW, h / VH) * uMapCam.zoom;
+      const ox = w * 0.5 - uMapCam.cx * sc;
+      const oy = h * 0.5 - uMapCam.cy * sc;
+      ctx.save();
+      ctx.translate(ox, oy);
+      for (const ts of uTradeShips) {
+        const t = ts.t;
+        const cx = (ts.ax + ts.bx) * 0.5, cy = Math.min(ts.ay, ts.by) - 34;
+        const bx = (1-t)*(1-t)*ts.ax + 2*(1-t)*t*cx + t*t*ts.bx;
+        const by = (1-t)*(1-t)*ts.ay + 2*(1-t)*t*cy + t*t*ts.by;
+        ctx.fillStyle = uNations[ts.nat]?.col || '#d9a441';
+        ctx.strokeStyle = '#fff'; ctx.lineWidth = 0.8;
+        ctx.beginPath();
+        ctx.moveTo((bx-4)*sc, by*sc); ctx.lineTo((bx+4)*sc, by*sc);
+        ctx.lineTo((bx+2.4)*sc, (by+2.8)*sc); ctx.lineTo((bx-2.4)*sc, (by+2.8)*sc);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+      }
+      ctx.restore();
+    }
+  };
+
+  // Keep UI synced on mode switch
+  const _v28PreSetV3d = setV3dMode;
+  setV3dMode = function(mode) {
+    _v28PreSetV3d(mode);
+    syncCitySelect();
+    syncHistoryUI();
+    if (mode === 'map' && !uHistSnaps.length && uProvs.length) v28PushHistorySnap();
+  };
+
+  // Extend QA debug hook
+  const _prevDbg2 = window._uDebug;
+  window._uDebug = () => Object.assign(_prevDbg2 ? _prevDbg2() : {}, {
+    histSnaps: uHistSnaps.length,
+    histIdx: uHistIdx,
+    tradeShips: uTradeShips.length,
+    eventCdSec: Number((uEventCdMs / 1000).toFixed(1))
+  });
+
+  if (uProvs.length && !uHistSnaps.length) v28PushHistorySnap();
+  syncCitySelect();
+  syncHistoryUI();
 
   window._v24On3dEnter = () => {
     if (v3dMode === 'cad') setTimeout(renderV24Cad, 25);
