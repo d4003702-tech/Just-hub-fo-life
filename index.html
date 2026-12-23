@@ -3368,6 +3368,844 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
   word-break: break-all;
 }
 
+
+/* === v4.5.2 HOTFIX: iOS Map Lock & Clean Utils Layout === */
+.v33-map-stage,
+.v36-omap-wrap {
+  position: relative !important;
+  overflow: hidden !important;
+  touch-action: none !important;
+  overscroll-behavior: contain !important;
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  -webkit-touch-callout: none !important;
+}
+#wmCanvas,
+.v36-omap-svg {
+  touch-action: none !important;
+  overscroll-behavior: contain !important;
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  -webkit-touch-callout: none !important;
+}
+.v33-map-zoom {
+  z-index: 6;
+  pointer-events: auto;
+}
+#v45UtilsHub {
+  margin-bottom: 14px;
+}
+.v45-fav-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 10px !important;
+  margin-bottom: 12px !important;
+}
+@media (min-width: 560px) {
+  .v45-fav-grid { grid-template-columns: repeat(4, 1fr) !important; }
+}
+.v45-fav-card {
+  min-height: 52px !important;
+  padding: 10px 10px !important;
+  border-radius: 12px !important;
+  border: 1px solid var(--border-2) !important;
+  background: var(--bg-2) !important;
+  color: var(--text) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  transition: border-color 0.15s, background 0.15s;
+}
+.v45-fav-card:active {
+  border-color: var(--accent) !important;
+  background: var(--surface-2, var(--bg)) !important;
+}
+#v45CatalogFold {
+  margin-bottom: 12px !important;
+  border-radius: 12px !important;
+  border: 1px solid var(--border) !important;
+  background: var(--bg-2) !important;
+  padding: 8px 12px !important;
+}
+#v45CatalogFold > summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+}
+.v45-util-search {
+  min-height: 44px !important;
+  margin: 8px 0 10px !important;
+  padding: 8px 12px !important;
+  border-radius: 10px !important;
+}
+.v45-cat-list {
+  gap: 8px !important;
+  padding: 8px 0 4px !important;
+}
+.v45-util-row {
+  min-height: 48px !important;
+  padding: 6px 10px !important;
+  gap: 10px !important;
+  border: none !important;
+  border-bottom: 1px solid var(--border) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+.v45-util-row:last-child {
+  border-bottom: none !important;
+}
+.v45-util-open {
+  min-height: 44px !important;
+  display: flex !important;
+  align-items: center !important;
+  font-size: 13px !important;
+  line-height: 1.3 !important;
+}
+.v45-pin-btn {
+  min-height: 44px !important;
+  padding: 6px 12px !important;
+  border-radius: 10px !important;
+  font-size: 12px !important;
+}
+#toolTabs {
+  display: flex !important;
+  gap: 8px !important;
+  padding: 6px 0 10px !important;
+  margin-bottom: 8px !important;
+}
+#toolTabs .subtab {
+  min-height: 44px !important;
+  padding: 8px 14px !important;
+  flex: 0 0 auto !important;
+}
+.tools-wiki-banner,
+.ls-entry-banner {
+  margin-top: 10px !important;
+  gap: 10px !important;
+}
+
+
+/* === v4.6 STYLES === */
+
+/* 1. Map 3-mode clean header & detailed Metro SPb route */
+#wmLayerTabs {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 8px !important;
+}
+#wmLayerTabs .ls-chip {
+  min-height: 44px !important;
+  justify-content: center !important;
+  text-align: center !important;
+  font-weight: 700 !important;
+  padding: 6px 8px !important;
+}
+.v46-quick-st {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.v46-quick-st button {
+  min-height: 36px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-2);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.v46-quick-st button:active {
+  border-color: var(--accent);
+}
+.v46-route-leg {
+  padding: 9px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  margin-top: 8px;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.v46-line-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+.v46-wagon-pill {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+/* 2. Survival separate virtual joystick + Hockey lock */
+.sv-stage,
+.hk-stage {
+  position: relative !important;
+  touch-action: none !important;
+  overscroll-behavior: contain !important;
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  -webkit-touch-callout: none !important;
+}
+#svCanvas,
+#hkCanvas {
+  touch-action: none !important;
+  overscroll-behavior: contain !important;
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  -webkit-touch-callout: none !important;
+}
+.v46-joy-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+}
+.v46-joy-base {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  border: 2px solid var(--border-2);
+  background: var(--bg-2);
+  touch-action: none !important;
+  overscroll-behavior: contain !important;
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  -webkit-touch-callout: none !important;
+  flex: 0 0 auto;
+}
+.v46-joy-knob {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 46px;
+  height: 46px;
+  margin-left: -23px;
+  margin-top: -23px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid #fff;
+  pointer-events: none;
+  transform: translate(0px, 0px);
+}
+.v46-joy-hint {
+  flex: 1;
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+/* 3. Utilities simple 1-column 3-tier list (Избранное / Нужное / Обычные) */
+#v46UtilsList {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.v46-tier-head {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+  padding-left: 2px;
+}
+.v46-tier-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.v46-u-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 50px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg-2);
+}
+.v46-u-open {
+  flex: 1;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 4px 2px;
+}
+.v46-u-tier-seg {
+  display: flex;
+  gap: 3px;
+  flex: 0 0 auto;
+}
+.v46-tbtn {
+  min-height: 36px;
+  padding: 4px 7px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.v46-tbtn.active {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+/* 4. Wiki simplified header */
+.v46-wiki-fold {
+  margin-top: 8px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-2);
+  padding: 4px 10px;
+}
+.v46-wiki-fold > summary {
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--muted);
+  cursor: pointer;
+}
+.v46-wiki-fold[open] > summary {
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+/* 5. Freeform 2D Circuit Lab */
+#v46ClabEditor {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.v46-clab-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.v46-clab-tools button {
+  min-height: 40px;
+  padding: 6px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--bg-2);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.v46-clab-tools button.active {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+#v46ClabCanvas {
+  width: 100%;
+  height: 280px;
+  display: block;
+  border-radius: 12px;
+  border: 1px solid var(--border-2);
+  background: #0d1522;
+  touch-action: none !important;
+  overscroll-behavior: contain !important;
+  -webkit-user-select: none !important;
+  user-select: none !important;
+}
+[data-theme="light"] #v46ClabCanvas {
+  background: #f1f5f9;
+}
+.v46-clab-parts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.v46-clab-parts button {
+  min-height: 42px;
+  padding: 5px 6px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  line-height: 1.2;
+}
+.v46-clab-parts button.active {
+  border-color: var(--accent);
+  background: var(--bg-2);
+  color: var(--accent);
+}
+.v46-clab-presets {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.v46-clab-presets button {
+  min-height: 42px;
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-2);
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.v46-clab-explain {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-2);
+  font-size: 12.5px;
+  line-height: 1.48;
+  color: var(--text);
+}
+
+
+/* === v4.6.2 STYLES === */
+.v462-reg-fold {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-2);
+  padding: 6px 8px;
+}
+.v462-reg-fold > summary {
+  list-style: none;
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text);
+  padding: 4px 4px;
+  user-select: none;
+}
+.v462-reg-fold > summary::-webkit-details-marker { display: none; }
+.v462-reg-fold > summary::after {
+  content: '+';
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+}
+.v462-reg-fold[open] > summary::after { content: '-'; }
+.v462-reg-fold[open] > .v46-tier-list { margin-top: 8px; }
+
+#v462HubBar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg-2);
+}
+#v462HubBar.hidden { display: none !important; }
+.v462-hub-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.v462-hub-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text);
+}
+.v462-hub-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.v462-hub-tab {
+  min-height: 40px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-2);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.v462-hub-tab.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.v462-primary-btn {
+  min-height: 46px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  width: 100%;
+}
+.v462-sec-btn {
+  min-height: 42px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.v462-sec-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.v462-calc-screen {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+.v462-calc-input {
+  width: 100%;
+  box-sizing: border-box;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 16px !important;
+  font-family: var(--mono, ui-monospace, monospace);
+  outline: none;
+  padding: 4px 0;
+}
+.v462-calc-res {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--accent);
+  font-family: var(--mono, ui-monospace, monospace);
+  text-align: right;
+  min-height: 30px;
+  word-break: break-all;
+}
+.v462-keypad {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.v462-key {
+  min-height: 46px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-2);
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.v462-key.op {
+  background: var(--bg);
+  color: var(--accent);
+}
+.v462-key.eq {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-size: 18px;
+}
+.v462-hist {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.v462-hist-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 13px;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+}
+
+.v462-frac-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.v462-frac-box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+}
+.v462-frac-box input {
+  width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+  font-size: 16px !important;
+  min-height: 44px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  padding: 6px 8px;
+}
+.v462-frac-bar {
+  width: 100%;
+  height: 2px;
+  background: var(--text);
+  opacity: 0.7;
+}
+.v462-frac-op {
+  min-height: 46px;
+  min-width: 52px;
+  font-size: 18px !important;
+  font-weight: 800;
+  text-align: center;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--accent);
+}
+.v462-frac-out {
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  font-family: var(--mono, ui-monospace, monospace);
+}
+.v462-frac-big {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+
+/* === v4.6.2 POLISH: NO BORDER-IN-BORDER + 1-ROW CHIPS + CLEAN AIR === */
+/* Single-row horizontal scrolling filter bars */
+#lsShelfModeTabs,
+#lsShelfVibes,
+.ls-scroll-chips,
+#trTabs,
+.v33-subtabs,
+#wikiGradeSeg,
+#wikiSubjTabs,
+#wikiRecentBar,
+.v462-hub-tabs,
+#wmLayerTabs,
+#lsTabs,
+#v38ConvTabs,
+.v38-conv-tabs {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  gap: 6px !important;
+  padding-bottom: 2px;
+}
+#lsShelfModeTabs::-webkit-scrollbar,
+#lsShelfVibes::-webkit-scrollbar,
+.ls-scroll-chips::-webkit-scrollbar,
+#trTabs::-webkit-scrollbar,
+.v33-subtabs::-webkit-scrollbar,
+#wikiGradeSeg::-webkit-scrollbar,
+#wikiSubjTabs::-webkit-scrollbar,
+#wikiRecentBar::-webkit-scrollbar,
+.v462-hub-tabs::-webkit-scrollbar,
+#wmLayerTabs::-webkit-scrollbar,
+#lsTabs::-webkit-scrollbar,
+#v38ConvTabs::-webkit-scrollbar,
+.v38-conv-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+#lsShelfModeTabs > *,
+#lsShelfVibes > *,
+.ls-scroll-chips > *,
+#trTabs > *,
+.v33-subtabs > *,
+#wikiGradeSeg > *,
+#wikiSubjTabs > *,
+#wikiRecentBar > *,
+.v462-hub-tabs > *,
+#wmLayerTabs > *,
+#lsTabs > *,
+.v38-conv-tabs > * {
+  flex: 0 0 auto !important;
+  white-space: nowrap !important;
+}
+
+/* Remove nested border-in-border ("матрёшка") */
+.v46-u-row {
+  border: none !important;
+  border-bottom: 1px solid var(--border) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  padding: 6px 2px !important;
+}
+.v46-u-row:last-child { border-bottom: none !important; }
+.v46-u-open {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.v46-tbtn {
+  border: none !important;
+  background: var(--bg) !important;
+  border-radius: 8px;
+}
+.v46-tbtn.active {
+  background: var(--accent) !important;
+  color: #fff !important;
+}
+
+.v462-reg-fold {
+  border: none !important;
+  border-top: 1px solid var(--border) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  padding: 4px 0 !important;
+}
+#v462HubBar {
+  border: none !important;
+  background: var(--bg-2) !important;
+  border-radius: 12px;
+  padding: 10px 10px !important;
+}
+.v462-calc-screen,
+.v462-frac-out,
+.v462-hist-item,
+.v38-leave-out,
+.v38-conv-res {
+  border: none !important;
+  background: var(--bg) !important;
+}
+.v462-hist-item {
+  border-bottom: 1px solid var(--border) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  padding: 8px 4px !important;
+}
+.v462-hist-item:last-child { border-bottom: none !important; }
+.v462-key {
+  border: none !important;
+  background: var(--bg) !important;
+}
+.v462-key.eq {
+  background: var(--accent) !important;
+  color: #fff !important;
+}
+.v462-sec-btn {
+  border: none !important;
+  background: var(--bg) !important;
+}
+.v462-hub-tab {
+  border: none !important;
+  background: var(--bg) !important;
+}
+.v462-hub-tab.active {
+  background: var(--accent) !important;
+  color: #fff !important;
+}
+
+/* Strip nested borders inside .card containers */
+.card .card {
+  border: none !important;
+  box-shadow: none !important;
+  background: var(--bg) !important;
+  padding: 10px !important;
+}
+.card .v46-wiki-fold,
+.card .ls-stat,
+.card .v37-route-card,
+.card .v38-tbl-wrap {
+  border: none !important;
+  background: var(--bg) !important;
+  border-radius: 10px;
+}
+.card details {
+  border: none !important;
+  border-top: 1px solid var(--border) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+.card .v38-tbl td,
+.card .v38-tbl th {
+  border-left: none !important;
+  border-right: none !important;
+}
+
+/* Prevent button wrapping to 2-3 lines on 393px */
+#view-tools button,
+#view-wiki .wiki-chip,
+#view-wiki .subtab,
+#view-more button,
+#ls-pane-shelf .ls-chip,
+#ls-pane-shelf .ls-tab,
+#view-translate button,
+#view-worldmap button {
+  white-space: nowrap;
+}
+#v46UtilsList .v46-u-open {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 </style>
 </head>
 <body>
@@ -4632,6 +5470,13 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
               <button type="button" class="btn btn-sm btn-accent" id="svGoRestartBtn">Сыграть снова</button>
             </div>
           </div>
+          <div class="v46-joy-row" id="v46SurvJoyRow">
+            <div class="v46-joy-base" id="svJoyBase" aria-label="Джойстик движения">
+              <div class="v46-joy-knob" id="svJoyKnob"></div>
+            </div>
+            <div class="v46-joy-hint"><strong>Джойстик:</strong> веди палец внутри круга для плавного движения 360°. Экран игры больше не дёргается и не скроллится.</div>
+          </div>
+          <div class="sv-stage-end-mark hidden"></div>
           <div class="small muted">Перетаскивай палец в любом месте поля (на ПК — WASD / стрелки). Атака автоматическая.</div>
         </div>
       </div>
@@ -4965,15 +5810,19 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
           </div>
         </div>
         <div class="small muted mt-8" id="lastBackupInfo">Последний бэкап: ещё не делался</div>
-        <div class="small muted mt-8">Версия: <strong class="mono">v4.5.1</strong> · Кэш SW: <span class="mono">personal-hub-v4.5.1</span>. Все данные хранятся локально в браузере.</div>
+        <div class="small muted mt-8">Версия: <strong class="mono">v4.6.2</strong> · Кэш SW: <span class="mono">personal-hub-v4.6.2</span>. Все данные хранятся локально в браузере.</div>
       </div>
 
       <div class="card mt-12" id="v44ChangelogCard">
         <div class="card-head">
-          <span class="card-title">Что нового в v4.5.1</span>
-          <span class="small muted mono">v4.5.1</span>
+          <span class="card-title">Что нового в v4.6.2</span>
+          <span class="small muted mono">v4.6.2</span>
         </div>
         <ul class="small" style="margin:0;padding-left:18px;line-height:1.55;color:var(--text-2);">
+          <li><strong>v4.6.2:</strong> объединён <strong>Конвертер</strong> (<strong>Величины 14</strong>, <strong>Скачивание</strong>, <strong>Базовый</strong>); добавлены объединённые разделы <strong>Часы</strong> (<strong>Таймер</strong> + <strong>Секундомер</strong>), <strong>Логика и таблицы</strong> и <strong>Мат. калькулятор</strong> (безопасный <strong>Калькулятор</strong> с историей без eval, <strong>Дроби</strong> с НОД и смешанными числами, проценты, квадратные, системы); в <strong>Утилитах</strong> группа <strong>Обычные</strong> свёрнута по умолчанию, ни одна редкая утилита не удалена; убраны «рамки в рамке», подписи кнопок сокращены до 1–4 слов, фильтры в <strong>Полке</strong>, <strong>Переводчике</strong> и <strong>Вики</strong> — в одну прокручиваемую строку.</li>
+          <li><strong>v4.6.1:</strong> добавлены <strong>все 73 реальные станции Метро СПб</strong> (линии 1–5, включая <strong>Горный институт</strong>, <strong>Зенит</strong>, <strong>Беговую</strong>, <strong>Шушары</strong> и все 7 пересадочных комплексов); в <strong>2D-лабу цепей</strong> встроен сворачиваемый <strong>Гайд по 2D-схемам и физике ПК</strong> (формулы, 9 деталей, 3 эксперимента с запуском пресетов).</li>
+          <li><strong>v4.6:</strong> упрощённая 3-режимная карта (<strong>Смоленск | Питер | Метро СПб</strong> без карты мира) с подробным маршрутом метро (линия, конечная направления, вагон); отдельный виртуальный <strong>джойстик в Выживании</strong> и блокировка скролла в <strong>Хоккее</strong>; чистый список <strong>Утилит</strong> (<strong>Избранное → Нужное → Обычные</strong>); упрощённая шапка <strong>Вики</strong>; свободный редактор <strong>2D-лабы цепей</strong> с 9 деталями, 3 пресетами и физикой для ПК; полная зачистка остатков TD. <strong>Питер</strong>, <strong>Переводчик (2 668)</strong> и <strong>Пароли (11)</strong> не тронуты.</li>
+          <li><strong>v4.5.2 (хотфикс):</strong> исправлены неработающие кнопки в <strong>Утилитах</strong> (<code>switchView → setView</code>); жёстко зафиксированы перетаскивание и щипок-зум в картах мира и СПб/Смоленска для iPhone 15 (<code>touch-action: none</code>, <code>overscroll-behavior: contain</code>, non-passive <code>touch</code> + клик/драг &lt; 8px); разгружена сетка <strong>Избранного</strong> (<code>gap: 10px</code>, кнопки <code>≥44–52px</code>).</li>
           <li><strong>v4.5.1:</strong> расширен встроенный и внешний словарь <strong>RU / EN / FR</strong> с 602 до <strong>2668</strong> реальных уникальных записей (11 тематических разделов, французские акценты сохранены, <code>dict-40k.json</code> синхронизирован с ядром).</li>
           <li>Чистая навигация: <strong>Утилиты</strong> (быстрый доступ, <strong>Алгоритмы</strong>, <strong>3D-плата + 2D-лаба</strong>) и <strong>Ещё</strong> (<strong>Игры 3</strong>, Досуг, ОФП, Питер).</li>
           <li><strong>Статья дня</strong> на Главной (из 1 529 статей Вики) + кнопка случайной статьи.</li>
@@ -7184,6 +8033,16 @@ function isToolFav(id) {
 function renderToolTabs() {
   const wrap = $('toolTabs');
   const prevScroll = wrap.scrollLeft;
+  const knownIds = new Set(TOOL_DEFS.map(t => t.id));
+  const preservedHead = [];
+  const preservedTail = [];
+  Array.from(wrap.querySelectorAll('button')).forEach(btn => {
+    if (btn.dataset.v36JumpPcb || btn.dataset.tool === 'uconv' || btn.dataset.tool === 'leave') {
+      preservedHead.push(btn);
+    } else if (btn.dataset.tool && !knownIds.has(btn.dataset.tool)) {
+      preservedTail.push(btn);
+    }
+  });
   const favs = TOOL_DEFS.filter(t => isToolFav(t.id));
   const rest = TOOL_DEFS.filter(t => !isToolFav(t.id));
   const ordered = favs.concat(rest);
@@ -7192,8 +8051,12 @@ function renderToolTabs() {
     const fav = isToolFav(t.id);
     return `<button type="button" class="subtab${on ? ' active' : ''}" data-tool="${t.id}">${fav ? STAR_SVG : ''}<span>${esc(t.name)}</span></button>`;
   }).join('');
-  wrap.scrollLeft = prevScroll;
   wrap.querySelectorAll('button').forEach(b => b.addEventListener('click', () => setTool(b.dataset.tool)));
+  for (let i = preservedHead.length - 1; i >= 0; i--) {
+    wrap.insertBefore(preservedHead[i], wrap.firstChild);
+  }
+  preservedTail.forEach(btn => wrap.appendChild(btn));
+  wrap.scrollLeft = prevScroll;
   updateToolFavBtn();
 }
 function updateToolFavBtn() {
@@ -13996,20 +14859,57 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         raf = requestAnimationFrame(loop);
       }
 
-      cv.addEventListener('pointerdown', e => {
-        const r = cv.getBoundingClientRect();
-        joy.active = true; joy.ox = e.clientX - r.left; joy.oy = e.clientY - r.top; joy.dx = 0; joy.dy = 0;
-        try { cv.setPointerCapture(e.pointerId); } catch (_) {}
-      });
-      cv.addEventListener('pointermove', e => {
-        if (!joy.active) return;
-        const r = cv.getBoundingClientRect();
-        const dx = (e.clientX - r.left) - joy.ox, dy = (e.clientY - r.top) - joy.oy;
-        const d = Math.hypot(dx, dy) || 1;
-        joy.dx = dx / Math.max(24, d); joy.dy = dy / Math.max(24, d);
-      });
-      const endJoy = () => { joy.active = false; joy.dx = 0; joy.dy = 0; };
-      cv.addEventListener('pointerup', endJoy); cv.addEventListener('pointercancel', endJoy);
+      // Lock svCanvas against iOS Safari scroll/jitter
+      cv.addEventListener('touchstart', e => { e.preventDefault(); e.stopPropagation(); }, { passive: false });
+      cv.addEventListener('touchmove', e => { e.preventDefault(); e.stopPropagation(); }, { passive: false });
+      cv.addEventListener('touchend', e => { e.stopPropagation(); }, { passive: false });
+
+      // Separate circular virtual joystick (#svJoyBase / #svJoyKnob)
+      const joyBase = document.getElementById('svJoyBase');
+      const joyKnob = document.getElementById('svJoyKnob');
+      const setKnob = (nx, ny) => {
+        if (joyKnob) joyKnob.style.transform = `translate(${nx.toFixed(1)}px, ${ny.toFixed(1)}px)`;
+      };
+      const updateJoyAt = (clientX, clientY) => {
+        if (!joyBase) return;
+        const r = joyBase.getBoundingClientRect();
+        const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        const maxR = Math.max(20, r.width / 2 - 22);
+        const dx = clientX - cx, dy = clientY - cy;
+        const dist = Math.hypot(dx, dy);
+        const cl = dist > maxR ? maxR / dist : 1;
+        const kx = dx * cl, ky = dy * cl;
+        joy.active = true;
+        joy.dx = kx / maxR;
+        joy.dy = ky / maxR;
+        setKnob(kx, ky);
+      };
+      const endJoy = () => { joy.active = false; joy.dx = 0; joy.dy = 0; setKnob(0, 0); };
+      if (joyBase) {
+        joyBase.addEventListener('pointerdown', e => {
+          if (e.pointerType === 'touch') return;
+          e.preventDefault(); e.stopPropagation();
+          try { joyBase.setPointerCapture(e.pointerId); } catch (_) {}
+          updateJoyAt(e.clientX, e.clientY);
+        });
+        joyBase.addEventListener('pointermove', e => {
+          if (!joy.active || e.pointerType === 'touch') return;
+          e.preventDefault(); e.stopPropagation();
+          updateJoyAt(e.clientX, e.clientY);
+        });
+        joyBase.addEventListener('pointerup', e => { if (e.pointerType !== 'touch') { e.stopPropagation(); endJoy(); } });
+        joyBase.addEventListener('pointercancel', endJoy);
+        joyBase.addEventListener('touchstart', e => {
+          e.preventDefault(); e.stopPropagation();
+          if (e.touches.length) updateJoyAt(e.touches[0].clientX, e.touches[0].clientY);
+        }, { passive: false });
+        joyBase.addEventListener('touchmove', e => {
+          e.preventDefault(); e.stopPropagation();
+          if (e.touches.length) updateJoyAt(e.touches[0].clientX, e.touches[0].clientY);
+        }, { passive: false });
+        joyBase.addEventListener('touchend', e => { e.preventDefault(); e.stopPropagation(); endJoy(); }, { passive: false });
+        joyBase.addEventListener('touchcancel', e => { e.stopPropagation(); endJoy(); }, { passive: false });
+      }
       window.addEventListener('keydown', e => { keys[e.code] = true; });
       window.addEventListener('keyup', e => { keys[e.code] = false; });
 
@@ -14194,10 +15094,29 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         player.vx = (nx - player.x) * 35; player.vy = (ny - player.y) * 35;
         player.x = nx; player.y = ny;
       };
-      cv.addEventListener('pointerdown', e => { player.drag = true; movePlayer(e); try { cv.setPointerCapture(e.pointerId); } catch (_) {} });
-      cv.addEventListener('pointermove', e => { if (player.drag) movePlayer(e); });
-      cv.addEventListener('pointerup', () => { player.drag = false; });
+      cv.addEventListener('pointerdown', e => {
+        if (e.pointerType === 'touch') return;
+        e.preventDefault(); e.stopPropagation();
+        player.drag = true; movePlayer(e);
+        try { cv.setPointerCapture(e.pointerId); } catch (_) {}
+      });
+      cv.addEventListener('pointermove', e => {
+        if (e.pointerType === 'touch' || !player.drag) return;
+        e.preventDefault(); e.stopPropagation();
+        movePlayer(e);
+      });
+      cv.addEventListener('pointerup', e => { if (e.pointerType !== 'touch') { e.stopPropagation(); player.drag = false; } });
       cv.addEventListener('pointercancel', () => { player.drag = false; });
+      cv.addEventListener('touchstart', e => {
+        e.preventDefault(); e.stopPropagation();
+        if (e.touches.length) { player.drag = true; movePlayer({ clientX: e.touches[0].clientX, clientY: e.touches[0].clientY }); }
+      }, { passive: false });
+      cv.addEventListener('touchmove', e => {
+        e.preventDefault(); e.stopPropagation();
+        if (player.drag && e.touches.length) movePlayer({ clientX: e.touches[0].clientX, clientY: e.touches[0].clientY });
+      }, { passive: false });
+      cv.addEventListener('touchend', e => { e.stopPropagation(); player.drag = false; }, { passive: false });
+      cv.addEventListener('touchcancel', e => { e.stopPropagation(); player.drag = false; }, { passive: false });
 
       qsa('#hkDiffTabs .td-mode-btn').forEach(btn => btn.addEventListener('click', () => {
         diff = btn.dataset.hkDiff;
@@ -14861,7 +15780,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   const WHEEL_PRESETS = {
     watch: ['Интерстеллар', 'Джентльмены', 'Достать ножи', 'Игра в имитацию', 'Прибытие', 'Остров проклятых', 'Бегущий по лезвию 2049', 'Начало'],
     todo: ['Спроектировать деталь в CAD', 'Погулять с музыкой', 'Решить 2 задачи Python', 'Размяться 15 минут', 'Посмотреть 1 серию', 'Разобрать рабочий стол'],
-    games: ['Tower Defense', 'Create 2D-фабрика', 'Выживание', 'Хоккей против бота', 'Шахматы блиц', 'Квесты / инди'],
+    games: ['Create 2D-фабрика', 'Выживание', 'Хоккей против бота', 'Шахматы блиц', 'Квесты / инди'],
     place: ['Длинная прогулка в парке', 'До кофейни и обратно', 'Вечерняя пробежка', 'К друзьям в гости', 'В магазин за мелочами', 'На набережную']
   };
   const WHEEL_COLORS = ['#2563eb', '#0891b2', '#059669', '#d97706', '#dc2626', '#7c3aed', '#0d9488', '#ea580c'];
@@ -18939,23 +19858,79 @@ const V33_DICT_RAW = [
     }
   }
 
-  let wmDrag = false, wmLastX = 0, wmLastY = 0;
+  let wmDrag = false, wmLastX = 0, wmLastY = 0, wmPinchDist = 0, wmPointerId = null;
   const wmCanvas = $('wmCanvas');
   if (wmCanvas) {
-    wmCanvas.addEventListener('pointerdown', e => {
-      wmDrag = true; wmLastX = e.clientX; wmLastY = e.clientY;
-    });
-    window.addEventListener('pointermove', e => {
-      if (!wmDrag || !wmActive) return;
-      const dx = e.clientX - wmLastX, dy = e.clientY - wmLastY;
-      wmLastX = e.clientX; wmLastY = e.clientY;
+    const panWmBy = (dx, dy) => {
       wmLon = Math.max(-180, Math.min(180, xToLon(lonToX(wmLon, wmZoom) - dx, wmZoom)));
       wmLat = Math.max(-75, Math.min(82, yToLat(latToY(wmLat, wmZoom) - dy, wmZoom)));
       drawWorldMap();
+    };
+    wmCanvas.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'touch') return; // handled by non-passive touch listeners for iOS Safari
+      e.preventDefault(); e.stopPropagation();
+      wmDrag = true; wmPointerId = e.pointerId; wmLastX = e.clientX; wmLastY = e.clientY;
+      try { wmCanvas.setPointerCapture(e.pointerId); } catch (_) {}
     });
-    window.addEventListener('pointerup', () => { wmDrag = false; });
+    wmCanvas.addEventListener('pointermove', e => {
+      if (!wmDrag || !wmActive || e.pointerType === 'touch') return;
+      e.preventDefault(); e.stopPropagation();
+      const dx = e.clientX - wmLastX, dy = e.clientY - wmLastY;
+      wmLastX = e.clientX; wmLastY = e.clientY;
+      panWmBy(dx, dy);
+    });
+    const endWmPtr = e => {
+      if (e.pointerType === 'touch') return;
+      if (wmDrag) { e.stopPropagation(); wmDrag = false; }
+      if (wmPointerId !== null) { try { wmCanvas.releasePointerCapture(wmPointerId); } catch (_) {} wmPointerId = null; }
+    };
+    wmCanvas.addEventListener('pointerup', endWmPtr);
+    wmCanvas.addEventListener('pointercancel', endWmPtr);
+    wmCanvas.addEventListener('touchstart', e => {
+      e.preventDefault(); e.stopPropagation();
+      if (e.touches.length === 1) {
+        wmDrag = true; wmPinchDist = 0;
+        wmLastX = e.touches[0].clientX; wmLastY = e.touches[0].clientY;
+      } else if (e.touches.length >= 2) {
+        wmDrag = false;
+        wmPinchDist = Math.hypot(
+          e.touches[1].clientX - e.touches[0].clientX,
+          e.touches[1].clientY - e.touches[0].clientY
+        );
+      }
+    }, { passive: false });
+    wmCanvas.addEventListener('touchmove', e => {
+      e.preventDefault(); e.stopPropagation();
+      if (!wmActive) return;
+      if (e.touches.length === 1 && wmDrag) {
+        const dx = e.touches[0].clientX - wmLastX, dy = e.touches[0].clientY - wmLastY;
+        wmLastX = e.touches[0].clientX; wmLastY = e.touches[0].clientY;
+        panWmBy(dx, dy);
+      } else if (e.touches.length >= 2) {
+        const d = Math.hypot(
+          e.touches[1].clientX - e.touches[0].clientX,
+          e.touches[1].clientY - e.touches[0].clientY
+        );
+        if (wmPinchDist > 10 && d > 10) {
+          const delta = (d - wmPinchDist) * 0.015;
+          wmZoom = Math.max(1, Math.min(11, wmZoom + delta));
+          drawWorldMap();
+        }
+        wmPinchDist = d;
+      }
+    }, { passive: false });
+    const endWmTouch = e => {
+      e.stopPropagation();
+      if (!e.touches || e.touches.length === 0) { wmDrag = false; wmPinchDist = 0; }
+      else if (e.touches.length === 1) {
+        wmPinchDist = 0; wmDrag = true;
+        wmLastX = e.touches[0].clientX; wmLastY = e.touches[0].clientY;
+      }
+    };
+    wmCanvas.addEventListener('touchend', endWmTouch, { passive: false });
+    wmCanvas.addEventListener('touchcancel', endWmTouch, { passive: false });
     wmCanvas.addEventListener('wheel', e => {
-      e.preventDefault();
+      e.preventDefault(); e.stopPropagation();
       wmZoom = Math.max(1, Math.min(11, wmZoom + (e.deltaY < 0 ? 0.45 : -0.45)));
       drawWorldMap();
     }, { passive: false });
@@ -20312,76 +21287,113 @@ const V33_DICT_RAW = [
   };
 
   const STATIONS = [
-    // Line 1 (Red)
-    { id: 'devyatkino',    name: 'Девяткино',                  l: 1, x: 465, y: 42,  quirk: 'Наземная станция с кросс-платформенной пересадкой прямо на пригородные электрички.', car: 'Наземная кросс-платформа с электричками: подходит любой вагон.' },
-    { id: 'pl_lenina',     name: 'Площадь Ленина',             l: 1, x: 428, y: 120, quirk: 'Прямой выход к Финляндскому вокзалу и площади с видом на Неву.' },
-    { id: 'chernyshev',    name: 'Чернышевская',               l: 1, x: 405, y: 170, quirk: 'Удобный выход к Таврическому саду и тихому центру.' },
-    { id: 'pl_vosstaniya', name: 'Площадь Восстания',          l: 1, x: 392, y: 215, quirk: 'Прямой выход на Московский вокзал, высокий поток пассажиров. Переход на «Маяковскую» (Л3) — в центре зала или через эскалатор.', car: 'Выход на Московский вокзал и переход на Л3 — удобнее из среднего вагона.' },
-    { id: 'vladimirskaya', name: 'Владимирская',               l: 1, x: 348, y: 262, quirk: 'Старинная станция 1955 года; прямой переход на «Достоевскую» (Л4).' },
-    { id: 'pushkinskaya',  name: 'Пушкинская',                 l: 1, x: 298, y: 298, quirk: 'Совмещена с Витебским вокзалом; переход на «Звенигородскую» (Л5).' },
-    { id: 'tech_1',        name: 'Технологический институт',   l: 1, x: 245, y: 318, quirk: 'Кросс-платформенная пересадка между Л1 и Л2 на одном уровне — не перепутай направление линии!', car: 'Кросс-платформа: переход прямо через зал, подходит любой вагон (лучше средний).' },
-    { id: 'baltiyskaya',   name: 'Балтийская',                 l: 1, x: 185, y: 358, quirk: 'Совмещена с Балтийским вокзалом (электрички на Петергоф и Ораниенбаум).' },
-    { id: 'veteranov',     name: 'Проспект Ветеранов',         l: 1, x: 122, y: 420, quirk: 'Южная конечная красной линии, один из самых загруженных узлов автобусов.' },
+    // ===== Линия 1 (Кировско-Выборгская, красная, 19 станций) =====
+    { id: 'devyatkino',      name: 'Девяткино',                  l: 1, x: 740, y: 40,  quirk: 'Наземная станция с кросс-платформенной пересадкой прямо на пригородные электрички.', car: 'Подходит любой вагон — платформа наземная.' },
+    { id: 'grazhdansky',     name: 'Гражданский проспект',       l: 1, x: 740, y: 78,  quirk: 'Крупный жилой район на севере (Калининский район).' },
+    { id: 'akademicheskaya', name: 'Академическая',              l: 1, x: 740, y: 116, quirk: 'Удобный выход к политехническим кварталам и Гражданскому проспекту.' },
+    { id: 'politekh',        name: 'Политехническая',            l: 1, x: 740, y: 154, quirk: 'Рядом Санкт-Петербургский политехнический университет и парк.' },
+    { id: 'pl_muzhestva',    name: 'Площадь Мужества',           l: 1, x: 740, y: 192, quirk: 'Исторический перегон к Лесной — знаменитый участок «Размыва».' },
+    { id: 'lesnaya',         name: 'Лесная',                     l: 1, x: 720, y: 230, quirk: 'Переходная зона к Выборгской стороне.' },
+    { id: 'vyborgskaya',     name: 'Выборгская',                 l: 1, x: 690, y: 268, quirk: 'Выход к промышленным и учебным кварталам у Большого Сампсониевского.' },
+    { id: 'pl_lenina',       name: 'Площадь Ленина',             l: 1, x: 655, y: 306, quirk: 'Прямой выход к Финляндскому вокзалу и набережной Невы.', car: 'К вокзалу удобнее средний вагон.' },
+    { id: 'chernyshev',      name: 'Чернышевская',               l: 1, x: 625, y: 344, quirk: 'Тихий исторический центр, выход к Таврическому саду.' },
+    { id: 'pl_vosstaniya',   name: 'Площадь Восстания',          l: 1, x: 600, y: 392, quirk: 'Прямой выход на Московский вокзал. Переход на «Маяковскую» (Л3).', car: 'Средний вагон — ближе к переходу Л3 и вокзалу.' },
+    { id: 'vladimirskaya',   name: 'Владимирская',               l: 1, x: 545, y: 452, quirk: 'Пересадка на «Достоевскую» (Л4) в конце зала.' },
+    { id: 'pushkinskaya',    name: 'Пушкинская',                 l: 1, x: 470, y: 500, quirk: 'Выход прямо к Витебскому вокзалу (старейший в России). Переход на «Звенигородскую» (Л5).' },
+    { id: 'ti1',             name: 'Технологический институт',   l: 1, x: 375, y: 540, quirk: 'Кросс-платформенная пересадка Л1 ↔ Л2: поезда на одном уровне через зал!' },
+    { id: 'baltiyskaya',     name: 'Балтийская',                 l: 1, x: 300, y: 590, quirk: 'Выход к Балтийскому вокзалу (электрички в Петергоф и Ораниенбаум).' },
+    { id: 'narvskaya',       name: 'Нарвская',                   l: 1, x: 255, y: 635, quirk: 'Выход к Нарвским Триумфальным воротам.' },
+    { id: 'kirov_zavod',     name: 'Кировский завод',            l: 1, x: 220, y: 680, quirk: 'Историческая станция у Кировского завода.' },
+    { id: 'avtovo',          name: 'Автово',                     l: 1, x: 195, y: 725, quirk: 'Одна из самых красивых станций мира — колонны облицованы литым стеклом и хрусталём!' },
+    { id: 'leninsky',        name: 'Ленинский проспект',         l: 1, x: 175, y: 770, quirk: 'Одна из самых загруженных станций юго-запада.' },
+    { id: 'pr_veteranov',    name: 'Проспект Ветеранов',         l: 1, x: 155, y: 815, quirk: 'Южная конечная Л1 с крупнейшим пассажиропотоком.' },
 
-    // Line 2 (Blue)
-    { id: 'prosvesh',      name: 'Проспект Просвещения',       l: 2, x: 298, y: 42,  quirk: 'Крупный пересадочный узел на севере синей линии.' },
-    { id: 'chernaya',      name: 'Чёрная речка',               l: 2, x: 288, y: 90,  quirk: 'Рядом место дуэли Пушкина и выход к Каменноостровскому.' },
-    { id: 'petrograd',     name: 'Петроградская',              l: 2, x: 282, y: 132, quirk: 'Станция закрытого типа («горизонтальный лифт»): двери платформы открываются вместе с дверями поезда.' },
-    { id: 'gorkovskaya',   name: 'Горьковская',                l: 2, x: 280, y: 168, quirk: 'Павильон-«летающая тарелка» у Александровского парка и Петропавловской крепости.' },
-    { id: 'nevsky',        name: 'Невский проспект',           l: 2, x: 290, y: 215, quirk: 'Два разных выхода: на Михайловскую улицу и на канал Грибоедова (к Казанскому собору).', car: 'Два выхода в противоположных концах зала: на канал Грибоедова и на Михайловскую ул.' },
-    { id: 'sennaya',       name: 'Сенная площадь',             l: 2, x: 274, y: 266, quirk: 'Часть единственного тройного узла СПб (Сенная / Садовая / Спасская) — легко уйти не на ту ветку!' },
-    { id: 'frunzenskaya',  name: 'Фрунзенская',                l: 2, x: 245, y: 356, quirk: 'Классическая пилонная станция на Московском проспекте.' },
-    { id: 'park_pobedy',   name: 'Парк Победы',                l: 2, x: 256, y: 392, quirk: 'Первая в мире станция закрытого типа («горизонтальный лифт» — с дополнительными дверями в стене).' },
-    { id: 'moskovskaya',   name: 'Московская',                 l: 2, x: 268, y: 422, quirk: 'Закрытого типа; отсюда отправляются автобусы до аэропорта Пулково.' },
-    { id: 'kupchino',      name: 'Купчино',                    l: 2, x: 280, y: 446, quirk: 'Наземная южная конечная синей линии с пересадкой на электрички.' },
+    // ===== Линия 2 (Московско-Петроградская, синяя, 18 станций) =====
+    { id: 'parnas',          name: 'Парнас',                     l: 2, x: 470, y: 40,  quirk: 'Самая северная станция метро России, наземная крытая.' },
+    { id: 'pr_prosvesh',     name: 'Проспект Просвещения',       l: 2, x: 470, y: 82,  quirk: 'Крупный жилой район на севере города.' },
+    { id: 'ozerki',          name: 'Озерки',                     l: 2, x: 470, y: 124, quirk: 'Выход к Суздальским озёрам.' },
+    { id: 'udelnaya',        name: 'Удельная',                   l: 2, x: 470, y: 166, quirk: 'Рядом платформа электричек и знаменитый блошиный рынок.' },
+    { id: 'pionerskaya',     name: 'Пионерская',                 l: 2, x: 470, y: 208, quirk: 'Оживлённый узел Приморского района.' },
+    { id: 'chernaya_rechka', name: 'Чёрная речка',               l: 2, x: 470, y: 250, quirk: 'Рядом место дуэли А. С. Пушкина.' },
+    { id: 'petrogradskaya',  name: 'Петроградская',              l: 2, x: 470, y: 292, quirk: 'Станция закрытого типа («горизонтальный лифт»): двери платформы открываются вместе с поездом.' },
+    { id: 'gorkovskaya',     name: 'Горьковская',                l: 2, x: 470, y: 334, quirk: 'Удобный выход к Петропавловской крепости и зоопарку.' },
+    { id: 'nevsky',          name: 'Невский проспект',           l: 2, x: 430, y: 392, quirk: 'Выход к Казанскому собору и каналу Грибоедова. Переход на «Гостиный двор» (Л3).' },
+    { id: 'sennaya',         name: 'Сенная площадь',             l: 2, x: 410, y: 452, quirk: 'Тройной пересадочный узел: Сенная (Л2) ↔ Спасская (Л4) ↔ Садовая (Л5). Следи за табличками!' },
+    { id: 'ti2',             name: 'Технологический институт',   l: 2, x: 395, y: 540, quirk: 'Кросс-платформенная пересадка Л2 ↔ Л1 на одном уровне.' },
+    { id: 'frunzenskaya',    name: 'Фрунзенская',                l: 2, x: 410, y: 600, quirk: 'Московский проспект, прямой путь в сторону юга.' },
+    { id: 'mosk_vorota',     name: 'Московские ворота',          l: 2, x: 410, y: 642, quirk: 'Выход к Московским Триумфальным воротам.' },
+    { id: 'elektrosila',     name: 'Электросила',                l: 2, x: 410, y: 684, quirk: 'Рядом парк Авиаторов и исторический завод.' },
+    { id: 'park_pobedy',     name: 'Парк Победы',                l: 2, x: 410, y: 726, quirk: 'Станция закрытого типа («горизонтальный лифт»), выход к Московскому парку Победы.' },
+    { id: 'moskovskaya',     name: 'Московская',                 l: 2, x: 410, y: 768, quirk: 'Автобусы прямо в аэропорт Пулково. Станция закрытого типа («горизонтальный лифт»).', car: 'Средний вагон удобнее к выходу на автобусы до Пулково.' },
+    { id: 'zvezdnaya',       name: 'Звёздная',                   l: 2, x: 410, y: 810, quirk: 'Станция закрытого типа («горизонтальный лифт»).' },
+    { id: 'kupchino',        name: 'Купчино',                    l: 2, x: 410, y: 852, quirk: 'Наземная южная конечная Л2 с пересадкой на электрички.' },
 
-    // Line 3 (Green)
-    { id: 'primorskaya',   name: 'Приморская',                 l: 3, x: 75,  y: 196, quirk: 'Конечная/транзитная на западе Васильевского острова, выход к заливу и реке Смоленке.' },
-    { id: 'vasileo',       name: 'Василеостровская',           l: 3, x: 162, y: 205, quirk: 'Станция закрытого типа («горизонтальный лифт»); в час пик высокий поток на вход.' },
-    { id: 'gostiny',       name: 'Гостиный двор',              l: 3, x: 318, y: 215, quirk: 'Станция закрытого типа («горизонтальный лифт»); прямой переход на «Невский проспект» (Л2).', car: 'Выход на Невский и переход на Л2 — удобнее средний вагон.' },
-    { id: 'mayakov',       name: 'Маяковская',                 l: 3, x: 392, y: 238, quirk: 'Станция закрытого типа («горизонтальный лифт»); прямой выход на Московский вокзал и переход на «Пл. Восстания» (Л1).', car: 'Закрытого типа («горизонтальный лифт»): двери строго напротив проёмов — ближе к центру состава.' },
-    { id: 'pan_3',         name: 'Площадь Александра Невского',l: 3, x: 472, y: 274, quirk: 'Пересадка на Л4; рядом Александро-Невская лавра и мост через Неву.' },
-    { id: 'rybatskoe',     name: 'Рыбацкое',                   l: 3, x: 545, y: 368, quirk: 'Наземная юго-восточная конечная зелёной линии.' },
+    // ===== Линия 3 (Невско-Василеостровская, зелёная, 12 станций) =====
+    { id: 'begovaya',        name: 'Беговая',                    l: 3, x: 95,  y: 265, quirk: 'Западная конечная Л3 у парка 300-летия и Финского залива.' },
+    { id: 'zenit',           name: 'Зенит',                      l: 3, x: 95,  y: 315, quirk: 'Станция рядом со стадионом «Газпром Арена» и Лахта Центром, стеклянные двери (горизонтальный лифт).' },
+    { id: 'primorskaya',     name: 'Приморская',                 l: 3, x: 145, y: 360, quirk: 'Западная часть Васильевского острова.' },
+    { id: 'vasileo',         name: 'Василеостровская',           l: 3, x: 245, y: 392, quirk: 'Станция закрытого типа («горизонтальный лифт»). Утром и вечером очень людно на эскалаторе.' },
+    { id: 'gostiny',         name: 'Гостиный двор',              l: 3, x: 465, y: 392, quirk: 'Невский проспект, станция закрытого типа. Переход на «Невский проспект» (Л2).' },
+    { id: 'mayakov',         name: 'Маяковская',                 l: 3, x: 565, y: 392, quirk: 'Станция закрытого типа. Переход на «Площадь Восстания» (Л1) и Московский вокзал.' },
+    { id: 'pan1',            name: 'Площадь Александра Невского',l: 3, x: 745, y: 455, quirk: 'Рядом Александро-Невская лавра. Переход на Л4.' },
+    { id: 'elizarovskaya',   name: 'Елизаровская',               l: 3, x: 775, y: 525, quirk: 'Станция закрытого типа («горизонтальный лифт»).' },
+    { id: 'lomonosovskaya',  name: 'Ломоносовская',              l: 3, x: 795, y: 585, quirk: 'Станция закрытого типа («горизонтальный лифт»).' },
+    { id: 'proletarskaya',   name: 'Пролетарская',               l: 3, x: 810, y: 645, quirk: 'Глубокая станция с двухкаскадным эскалатором.' },
+    { id: 'obukhovo',        name: 'Обухово',                    l: 3, x: 825, y: 705, quirk: 'Выход к железнодорожной платформе Обухово.' },
+    { id: 'rybatskoe',       name: 'Рыбацкое',                   l: 3, x: 840, y: 765, quirk: 'Наземная юго-восточная конечная Л3 с пересадкой на электрички.' },
 
-    // Line 4 (Orange)
-    { id: 'spasskaya',     name: 'Спасская',                   l: 4, x: 256, y: 282, quirk: 'Часть единственного трёхстанционного узла СПб (Спасская / Сенная / Садовая) — внимательно смотри указатели.' },
-    { id: 'dostoev',       name: 'Достоевская',                l: 4, x: 372, y: 274, quirk: 'Переход на «Владимирскую» (Л1), рядом Кузнечный рынок и музей Достоевского.' },
-    { id: 'ligovsky',      name: 'Лиговский проспект',         l: 4, x: 428, y: 278, quirk: 'Удобный доступ к Лиговскому проспекту и лофту Этажи.' },
-    { id: 'ladozhskaya',   name: 'Ладожская',                  l: 4, x: 530, y: 212, quirk: 'Совмещена с Ладожским вокзалом — поезда на восток и север страны.' },
-    { id: 'dybenko',       name: 'Улица Дыбенко',              l: 4, x: 590, y: 224, quirk: 'Восточная конечная оранжевой линии, правый берег Невы.' },
+    // ===== Линия 4 (Лахтинско-Правобережная, оранжевая, 9 станций) =====
+    { id: 'gorny',           name: 'Горный институт',            l: 4, x: 185, y: 468, quirk: 'Новая западная конечная Л4 (открыта в конце 2024 года) на Васильевском острове, рядом с Севкабель Портом.' },
+    { id: 'spasskaya',       name: 'Спасская',                   l: 4, x: 370, y: 452, quirk: 'Тройной пересадочный узел: Спасская (Л4) ↔ Сенная (Л2) ↔ Садовая (Л5).' },
+    { id: 'dostoev',         name: 'Достоевская',                l: 4, x: 575, y: 468, quirk: 'Выход рядом с музеем Достоевского. Переход на «Владимирскую» (Л1).' },
+    { id: 'ligovsky',        name: 'Лиговский проспект',         l: 4, x: 660, y: 468, quirk: 'Центральный участок оранжевой линии, удобный выход к Лиговскому проспекту.' },
+    { id: 'pan2',            name: 'Площадь Александра Невского',l: 4, x: 765, y: 468, quirk: 'Пересадка Л4 ↔ Л3, рядом Александро-Невская лавра.' },
+    { id: 'novocherk',       name: 'Новочеркасская',             l: 4, x: 840, y: 430, quirk: 'Симметричный круглый подземный вестибюль с 12 выходами.' },
+    { id: 'ladozhskaya',     name: 'Ладожская',                  l: 4, x: 875, y: 380, quirk: 'Прямой выход на Ладожский вокзал.', car: 'К вокзалу удобнее средний вагон.' },
+    { id: 'pr_bolshevikov',  name: 'Проспект Большевиков',       l: 4, x: 885, y: 325, quirk: 'Выход к Ледовому дворцу.' },
+    { id: 'ul_dybenko',      name: 'Улица Дыбенко',              l: 4, x: 890, y: 270, quirk: 'Восточная конечная оранжевой линии Л4.' },
 
-    // Line 5 (Purple)
-    { id: 'komendant',     name: 'Комендантский проспект',     l: 5, x: 155, y: 55,  quirk: 'Северная конечная фиолетовой линии.' },
-    { id: 'chkalovskaya',  name: 'Чкаловская',                 l: 5, x: 192, y: 122, quirk: 'Рядом выход на Петроградскую сторону и к музею-квартире.' },
-    { id: 'sportivnaya',   name: 'Спортивная',                 l: 5, x: 204, y: 168, quirk: 'Единственная двухъярусная станция метро СПб; длинный подземный переход с траволатором под Невой.' },
-    { id: 'admiral',       name: 'Адмиралтейская',             l: 5, x: 238, y: 220, quirk: 'Одна из самых глубоких станций мира (~86 м)! Спуск идёт в два каскада эскалаторов; ближайшая к Дворцовой площади.', car: 'Выход в город к Дворцовой площади — с одного торца зала; без привязки к направлению выбирай средний вагон.' },
-    { id: 'sadovaya',      name: 'Садовая',                    l: 5, x: 236, y: 266, quirk: 'Часть тройного узла Сенная / Садовая / Спасская — при пересадке сверяй цвет линии.' },
-    { id: 'zvenig',        name: 'Звенигородская',             l: 5, x: 318, y: 318, quirk: 'Переход на «Пушкинскую» (Л1) и Витебский вокзал.' },
-    { id: 'obvodny',       name: 'Обводный канал',             l: 5, x: 378, y: 356, quirk: 'Рядом автовокзал №2 на Обводном канале.' },
-    { id: 'mezhdunarod',   name: 'Международная',              l: 5, x: 438, y: 408, quirk: 'Южный участок фиолетовой линии (Фрунзенский район).' }
+    // ===== Линия 5 (Фрунзенско-Приморская, фиолетовая, 15 станций) =====
+    { id: 'komendant',       name: 'Комендантский проспект',     l: 5, x: 265, y: 120, quirk: 'Северная конечная фиолетовой линии Л5.' },
+    { id: 'staraya_derevnya',name: 'Старая Деревня',             l: 5, x: 265, y: 170, quirk: 'Пересадка на электрички к Сестрорецку и Курортному району.' },
+    { id: 'krestovsky',      name: 'Крестовский остров',         l: 5, x: 265, y: 220, quirk: 'Выход в Приморский парк Победы и к Диво-Острову.' },
+    { id: 'chkalovskaya',    name: 'Чкаловская',                 l: 5, x: 265, y: 270, quirk: 'Петроградская сторона, авиационная тематика оформления.' },
+    { id: 'sportivnaya',     name: 'Спортивная',                 l: 5, x: 265, y: 320, quirk: 'Единственная в мире двухэтажная пересадочная станция с траволатором под Невой!' },
+    { id: 'admiral',         name: 'Адмиралтейская',             l: 5, x: 315, y: 392, quirk: 'Одна из самых глубоких станций мира (~86 м), двойной эскалатор. Ближайшая к Эрмитажу и Исаакию!', car: 'Ближе к эскалатору — первый/второй вагон.' },
+    { id: 'sadovaya',        name: 'Садовая',                    l: 5, x: 390, y: 425, quirk: 'Тройной пересадочный узел: Садовая (Л5) ↔ Сенная (Л2) ↔ Спасская (Л4).' },
+    { id: 'zvenig',          name: 'Звенигородская',             l: 5, x: 500, y: 505, quirk: 'Переход на «Пушкинскую» (Л1) и Витебский вокзал.' },
+    { id: 'obvodny',         name: 'Обводный канал',             l: 5, x: 560, y: 555, quirk: 'Оформление в индустриальном стиле, рядом автовокзал.' },
+    { id: 'volkovskaya',     name: 'Волковская',                 l: 5, x: 600, y: 605, quirk: 'Фрунзенский радиус, переход к наземному транспорту.' },
+    { id: 'bukharestskaya',  name: 'Бухарестская',               l: 5, x: 625, y: 655, quirk: 'Южный участок фиолетовой линии Л5.' },
+    { id: 'mezhdunarod',     name: 'Международная',              l: 5, x: 645, y: 705, quirk: 'Фрунзенский район, оживлённый торговый узел.' },
+    { id: 'pr_slavy',        name: 'Проспект Славы',             l: 5, x: 660, y: 755, quirk: 'Удобный выход к парку Интернационалистов.' },
+    { id: 'dunayskaya',      name: 'Дунайская',                  l: 5, x: 675, y: 805, quirk: 'Станция с боковыми платформами.' },
+    { id: 'shushary',        name: 'Шушары',                     l: 5, x: 690, y: 855, quirk: 'Наземная южная конечная фиолетовой линии Л5 рядом с депо.' }
   ];
 
-  const ST_MAP = {};
+const ST_MAP = {};
   STATIONS.forEach(s => { ST_MAP[s.id] = s; });
 
   // Sequential track edges (weight = ~2.2 min)
   const LINE_SEQ = {
-    1: ['devyatkino','pl_lenina','chernyshev','pl_vosstaniya','vladimirskaya','pushkinskaya','tech_1','baltiyskaya','veteranov'],
-    2: ['prosvesh','chernaya','petrograd','gorkovskaya','nevsky','sennaya','tech_1','frunzenskaya','park_pobedy','moskovskaya','kupchino'],
-    3: ['primorskaya','vasileo','gostiny','mayakov','pan_3','rybatskoe'],
-    4: ['spasskaya','dostoev','ligovsky','pan_3','ladozhskaya','dybenko'],
-    5: ['komendant','chkalovskaya','sportivnaya','admiral','sadovaya','zvenig','obvodny','mezhdunarod']
+    1: ['devyatkino','grazhdansky','akademicheskaya','politekh','pl_muzhestva','lesnaya','vyborgskaya','pl_lenina','chernyshev','pl_vosstaniya','vladimirskaya','pushkinskaya','ti1','baltiyskaya','narvskaya','kirov_zavod','avtovo','leninsky','pr_veteranov'],
+    2: ['parnas','pr_prosvesh','ozerki','udelnaya','pionerskaya','chernaya_rechka','petrogradskaya','gorkovskaya','nevsky','sennaya','ti2','frunzenskaya','mosk_vorota','elektrosila','park_pobedy','moskovskaya','zvezdnaya','kupchino'],
+    3: ['begovaya','zenit','primorskaya','vasileo','gostiny','mayakov','pan1','elizarovskaya','lomonosovskaya','proletarskaya','obukhovo','rybatskoe'],
+    4: ['gorny','spasskaya','dostoev','ligovsky','pan2','novocherk','ladozhskaya','pr_bolshevikov','ul_dybenko'],
+    5: ['komendant','staraya_derevnya','krestovsky','chkalovskaya','sportivnaya','admiral','sadovaya','zvenig','obvodny','volkovskaya','bukharestskaya','mezhdunarod','pr_slavy','dunayskaya','shushary']
   };
 
-  // Explicit transfer edges (with real instructions)
+  // All 7 real SPb Metro transfer complexes
   const TRANSFERS = [
-    ['pl_vosstaniya','mayakov',   'Переход Л1 ↔ Л3: короткий эскалатор / лестница, рядом Московский вокзал. Куда садиться: средний вагон (на центр зала).', 3],
-    ['nevsky','gostiny',          'Переход Л2 ↔ Л3: в центре зала или по торцевому переходу (3 мин). Куда садиться: средний вагон для быстрого перехода.', 3],
-    ['vladimirskaya','dostoev',   'Переход Л1 ↔ Л4: переход в конце зала (~3 мин). Куда садиться: уточняй по направлению — переход у одного из торцов.', 3],
-    ['pushkinskaya','zvenig',     'Переход Л1 ↔ Л5: из торца зала (~3 мин), рядом Витебский вокзал. Куда садиться: конец/начало состава по ходу.', 3],
-    ['sennaya','sadovaya',        'Переход Л2 ↔ Л5 (тройной узел): внимательно смотри указатели! Куда садиться: средний вагон — ближе к пересадке.', 4],
-    ['sennaya','spasskaya',       'Переход Л2 ↔ Л4 (тройной узел): переход через эскалатор (~4 мин). Куда садиться: средний вагон.', 4],
-    ['sadovaya','spasskaya',      'Переход Л5 ↔ Л4 (тройной узел): следи за цветом линии. Куда садиться: средний вагон.', 4]
+    ['pl_vosstaniya','mayakov', 'Переход Л1 ↔ Л3: короткий эскалатор / лестница, рядом Московский вокзал. Вагон: средний (на центр зала).', 3],
+    ['vladimirskaya','dostoev', 'Переход Л1 ↔ Л4: переход в торце зала (~3 мин). Вагон: ближе к концу/началу состава по указателям.', 3],
+    ['pushkinskaya','zvenig',   'Переход Л1 ↔ Л5: из торца зала (~3 мин), рядом Витебский вокзал.', 3],
+    ['ti1','ti2',               'Кросс-платформенная пересадка Л1 ↔ Л2: переход на одном уровне (~1 мин) — просто перейди платформу!', 1.5],
+    ['nevsky','gostiny',        'Переход Л2 ↔ Л3: в центре зала или через торцевой эскалатор (~3 мин). Вагон: средний.', 3],
+    ['sennaya','sadovaya',      'Тройной узел Л2 ↔ Л5: следи за цветными указателями (~4 мин). Вагон: средний.', 4],
+    ['sennaya','spasskaya',     'Тройной узел Л2 ↔ Л4: переход через эскалатор (~4 мин). Вагон: средний.', 4],
+    ['sadovaya','spasskaya',    'Тройной узел Л5 ↔ Л4: переход через эскалатор (~4 мин). Вагон: средний.', 4],
+    ['pan1','pan2',             'Переход Л3 ↔ Л4: прямой переход (~3 мин), рядом Александро-Невская лавра. Вагон: средний.', 3]
   ];
 
   // Build adjacency list
@@ -20463,10 +21475,12 @@ const V33_DICT_RAW = [
   let drag = null;
 
   function applyVB() { svg.setAttribute('viewBox', `${vx.toFixed(1)} ${vy.toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}`); }
-  function resetView() { vx = 0; vy = 0; vw = 640; vh = 460; applyVB(); }
+  function resetView() { if (mode === 'metro') { vx = 0; vy = 0; vw = 960; vh = 900; } else { vx = 0; vy = 0; vw = 640; vh = 460; } applyVB(); }
   function zoom(factor) {
-    const nw = Math.max(220, Math.min(900, vw * factor));
-    const nh = (nw / 640) * 460;
+    const baseW = mode === 'metro' ? 960 : 640;
+    const baseH = mode === 'metro' ? 900 : 460;
+    const nw = Math.max(220, Math.min(baseW * 1.4, vw * factor));
+    const nh = (nw / baseW) * baseH;
     vx += (vw - nw) / 2; vy += (vh - nh) / 2;
     vw = nw; vh = nh;
     applyVB();
@@ -20478,7 +21492,7 @@ const V33_DICT_RAW = [
     const water = isLight ? '#7dd3fc' : '#0369a1';
     const road = isLight ? '#cbd5e1' : '#334155';
     const txt = isLight ? '#0f172a' : '#f1f5f9';
-    let out = `<rect x="0" y="0" width="640" height="460" fill="${bg}"/>`;
+    let out = `<rect x="0" y="0" width="960" height="900" fill="${bg}"/>`;
     out += `<path d="M 0,165 Q 150,130 280,142 T 510,158 T 640,140" fill="none" stroke="${water}" stroke-width="28" stroke-linecap="round"/>`;
     out += `<text x="95" y="148" font-size="11" fill="${isLight ? '#0c4a6e' : '#bae6fd'}" font-weight="700">р. Днепр</text>`;
     out += `<path d="M 335,100 L 300,190 L 260,255 L 175,365" fill="none" stroke="${road}" stroke-width="5"/>`;
@@ -20507,7 +21521,7 @@ const V33_DICT_RAW = [
     const water = isLight ? '#7dd3fc' : '#0369a1';
     const road = isLight ? '#cbd5e1' : '#334155';
     const txt = isLight ? '#0f172a' : '#f1f5f9';
-    let out = `<rect x="0" y="0" width="640" height="460" fill="${bg}"/>`;
+    let out = `<rect x="0" y="0" width="960" height="900" fill="${bg}"/>`;
     out += `<path d="M 0,198 Q 90,208 150,188 Q 245,168 330,175 T 640,158" fill="none" stroke="${water}" stroke-width="34"/>`;
     out += `<path d="M 0,268 Q 95,278 160,238 L 210,200" fill="none" stroke="${water}" stroke-width="20"/>`;
     out += `<text x="35" y="203" font-size="11" fill="${isLight ? '#0c4a6e' : '#bae6fd'}" font-weight="700">Финский залив</text>`;
@@ -20546,7 +21560,7 @@ const V33_DICT_RAW = [
     }
     const dim = !!activeRoute;
 
-    let out = `<rect x="0" y="0" width="640" height="460" fill="${bg}"/>`;
+    let out = `<rect x="0" y="0" width="960" height="900" fill="${bg}"/>`;
 
     // Draw line segments
     Object.entries(LINE_SEQ).forEach(([lid, arr]) => {
@@ -20574,7 +21588,7 @@ const V33_DICT_RAW = [
     });
 
     // Stations
-    const isHub = new Set(['pl_vosstaniya','mayakov','nevsky','gostiny','sennaya','sadovaya','spasskaya','vladimirskaya','dostoev','pushkinskaya','zvenig','tech_1','pan_3']);
+    const isHub = new Set(['pl_vosstaniya','mayakov','nevsky','gostiny','sennaya','sadovaya','spasskaya','vladimirskaya','dostoev','pushkinskaya','zvenig','ti1','ti2','pan1','pan2']);
     STATIONS.forEach(st => {
       const onPath = routeNodes.has(st.id);
       const op = dim ? (onPath ? '1' : '0.28') : '1';
@@ -20667,8 +21681,8 @@ const V33_DICT_RAW = [
     const usedIds = new Set();
     res.path.forEach(s => { usedIds.add(s.from); usedIds.add(s.to); });
     const quirks = [];
-    ['admiral','tech_1','sennaya','sadovaya','spasskaya','sportivnaya','vasileo','gostiny','mayakov','park_pobedy','pl_vosstaniya','baltiyskaya','ladozhskaya','pl_lenina','devyatkino','nevsky'].forEach(id => {
-      if (usedIds.has(id)) quirks.push(`<strong>${ST_MAP[id].name}:</strong> ${ST_MAP[id].quirk}`);
+    ['devyatkino','admiral','sportivnaya','gorny','avtovo','zenit','ti1','sennaya','sadovaya','spasskaya','pl_vosstaniya','baltiyskaya','pushkinskaya','ladozhskaya','pl_lenina','moskovskaya','vasileo','petrogradskaya','park_pobedy','zvezdnaya','elizarovskaya','lomonosovskaya'].forEach(id => {
+      if (usedIds.has(id) && ST_MAP[id]) quirks.push(`<strong>${ST_MAP[id].name}:</strong> ${ST_MAP[id].quirk}`);
     });
 
     let html = `<div class="v37-route-meta">
@@ -20676,9 +21690,32 @@ const V33_DICT_RAW = [
       <span>Остановок: ${stops}</span>
       <span>Пересадок: ${transfers.length}</span>
     </div>`;
+    const V46_LINE_ENDS = {
+      1: ['Девяткино', 'Проспект Ветеранов'],
+      2: ['Парнас', 'Купчино'],
+      3: ['Беговая', 'Рыбацкое'],
+      4: ['Горный институт', 'Улица Дыбенко'],
+      5: ['Комендантский проспект', 'Шушары']
+    };
+    const V46_DIR_FN = (line, startName, endName) => {
+      const ends = V46_LINE_ENDS[line];
+      if (!ends) return '';
+      const sSt = Object.values(ST_MAP).find(s => s.line === line && s.name === startName);
+      const eSt = Object.values(ST_MAP).find(s => s.line === line && s.name === endName);
+      if (!sSt || !eSt) return `в сторону ${ends[1]}`;
+      return (eSt.y >= sSt.y || eSt.x > sSt.x) ? ends[1] : ends[0];
+    };
+    const V46_WAGON = (endName) => {
+      if (['Технологический институт','Площадь Восстания','Маяковская','Гостиный двор','Невский проспект'].includes(endName)) return 'Вагон: средний (ближе к центру зала и переходу)';
+      if (['Сенная площадь','Садовая','Спасская'].includes(endName)) return 'Вагон: ближе к концу или середине состава — следи за табличками пересадки';
+      if (['Адмиралтейская'].includes(endName)) return 'Вагон: первый/второй (ближе к длинному эскалатору на выход)';
+      if (['Ладожская','Московская','Девяткино','Площадь Ленина'].includes(endName)) return 'Вагон: средний — удобный выход к вокзалу/выходу';
+      return 'Вагон: средний (оптимально для пересадки и выхода)';
+    };
     legs.forEach(lg => {
       const li = LINE_INFO[lg.line];
-      html += `<div class="v37-step"><span class="v37-badge" style="background:${li.color};">${li.short}</span> ${lg.start} &rarr; <strong>${lg.end}</strong> (${lg.count} ост.)</div>`;
+      const dir = V46_DIR_FN(lg.line, lg.start, lg.end);
+      html += `<div class="v46-route-leg"><span class="v37-badge" style="background:${li.color};">${li.short}</span> <strong>${lg.start}</strong> &rarr; <strong>${lg.end}</strong> (${lg.count} ост.)<div class="small muted">Направление: в сторону ст. <strong>«${dir}»</strong></div><span class="v46-wagon-pill">${V46_WAGON(lg.end)}</span></div>`;
     });
     transfers.forEach(tr => {
       html += `<div class="v37-step"><strong>Пересадка (${tr.from}${tr.to !== tr.from ? ' → ' + tr.to : ''}):</strong> ${tr.note}</div>`;
@@ -20686,7 +21723,7 @@ const V33_DICT_RAW = [
     if (quirks.length) {
       html += `<div class="v37-quirk"><strong>Особенности на пути:</strong><br>${quirks.slice(0, 4).join('<br>')}</div>`;
     }
-    html += `<div class="v37-st-actions"><button type="button" class="ls-btn ls-btn-sm ls-btn-primary" id="v38LeaveFromRouteBtn">Посчитать выход (${res.minutes} мин в метро)</button></div>`;
+    html += `<div class="v37-st-actions"><button type="button" class="ls-btn ls-btn-sm ls-btn-primary" id="v38LeaveFromRouteBtn">Посчитать выход</button></div>`;
     routeCard.classList.remove('hidden');
     routeCard.innerHTML = html;
     const lbtn = document.getElementById('v38LeaveFromRouteBtn');
@@ -20757,26 +21794,96 @@ const V33_DICT_RAW = [
   document.getElementById('v36OmapZoomOut').addEventListener('click', () => zoom(1.25));
   document.getElementById('v36OmapReset').addEventListener('click', resetView);
 
+  let svgPinch = 0, svgTouchStart = null, svgMoved = false, svgTapTarget = null;
   svg.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'touch') return;
     if (e.target.closest('.v36-pin') || e.target.closest('.v37-st')) return;
+    e.preventDefault(); e.stopPropagation();
     drag = { x: e.clientX, y: e.clientY, vx, vy };
-    svg.setPointerCapture(e.pointerId);
+    try { svg.setPointerCapture(e.pointerId); } catch (_) {}
   });
   svg.addEventListener('pointermove', e => {
-    if (!drag) return;
+    if (!drag || e.pointerType === 'touch') return;
+    e.preventDefault(); e.stopPropagation();
     const r = svg.getBoundingClientRect();
     if (!r.width || !r.height) return;
     vx = drag.vx - (e.clientX - drag.x) * (vw / r.width);
     vy = drag.vy - (e.clientY - drag.y) * (vh / r.height);
     applyVB();
   });
-  svg.addEventListener('pointerup', () => { drag = null; });
-  svg.addEventListener('pointercancel', () => { drag = null; });
+  const endSvgPtr = e => {
+    if (e.pointerType === 'touch') return;
+    if (drag) { e.stopPropagation(); drag = null; }
+  };
+  svg.addEventListener('pointerup', endSvgPtr);
+  svg.addEventListener('pointercancel', endSvgPtr);
+  svg.addEventListener('touchstart', e => {
+    if (e.touches.length === 1) {
+      const t = e.touches[0];
+      svgTapTarget = e.target.closest('.v36-pin, .v37-st');
+      svgTouchStart = { x: t.clientX, y: t.clientY, vx, vy };
+      svgMoved = false; svgPinch = 0;
+      e.preventDefault(); e.stopPropagation();
+    } else if (e.touches.length >= 2) {
+      svgTouchStart = null; svgTapTarget = null; svgMoved = true;
+      svgPinch = Math.hypot(
+        e.touches[1].clientX - e.touches[0].clientX,
+        e.touches[1].clientY - e.touches[0].clientY
+      );
+      e.preventDefault(); e.stopPropagation();
+    }
+  }, { passive: false });
+  svg.addEventListener('touchmove', e => {
+    e.preventDefault(); e.stopPropagation();
+    if (e.touches.length === 1 && svgTouchStart) {
+      const t = e.touches[0];
+      const dx = t.clientX - svgTouchStart.x, dy = t.clientY - svgTouchStart.y;
+      if (Math.hypot(dx, dy) >= 8) svgMoved = true;
+      if (svgMoved) {
+        const r = svg.getBoundingClientRect();
+        if (r.width && r.height) {
+          vx = svgTouchStart.vx - dx * (vw / r.width);
+          vy = svgTouchStart.vy - dy * (vh / r.height);
+          applyVB();
+        }
+      }
+    } else if (e.touches.length >= 2) {
+      const d = Math.hypot(
+        e.touches[1].clientX - e.touches[0].clientX,
+        e.touches[1].clientY - e.touches[0].clientY
+      );
+      if (svgPinch > 10 && d > 10) {
+        zoom(svgPinch / d);
+      }
+      svgPinch = d;
+    }
+  }, { passive: false });
+  svg.addEventListener('touchend', e => {
+    e.stopPropagation();
+    if (e.touches.length === 0) {
+      if (!svgMoved && svgTapTarget) {
+        svgTapTarget.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+      }
+      svgTouchStart = null; svgTapTarget = null; svgPinch = 0; svgMoved = false;
+    } else if (e.touches.length === 1) {
+      const t = e.touches[0];
+      svgPinch = 0; svgTapTarget = null; svgMoved = true;
+      svgTouchStart = { x: t.clientX, y: t.clientY, vx, vy };
+    }
+  }, { passive: false });
+  svg.addEventListener('touchcancel', e => {
+    e.stopPropagation();
+    svgTouchStart = null; svgTapTarget = null; svgPinch = 0; svgMoved = false;
+  }, { passive: false });
+  svg.addEventListener('wheel', e => {
+    e.preventDefault(); e.stopPropagation();
+    zoom(e.deltaY < 0 ? 0.85 : 1.18);
+  }, { passive: false });
 
   updateGuide('world');
 
   window.v36OpenMapMode = function (m) {
-    if (typeof switchView === 'function') switchView('worldmap');
+    if (typeof setView === 'function') setView('worldmap');
     else document.querySelector('[data-nav="worldmap"]')?.click();
     setTimeout(() => showOfflineMode(m), 60);
   };
@@ -20847,7 +21954,7 @@ const V33_DICT_RAW = [
     toolsSec.insertBefore(qbar, toolTabs);
     qbar.querySelectorAll('[data-nav]').forEach(btn => {
       btn.addEventListener('click', () => {
-        if (typeof switchView === 'function') switchView(btn.dataset.nav);
+        if (typeof setView === 'function') setView(btn.dataset.nav);
       });
     });
 
@@ -20859,7 +21966,7 @@ const V33_DICT_RAW = [
       pcbBtn.dataset.v36JumpPcb = '1';
       pcbBtn.textContent = '3D-плата';
       pcbBtn.addEventListener('click', () => {
-        if (typeof switchView === 'function') switchView('pcb3d');
+        if (typeof setView === 'function') setView('pcb3d');
       });
       toolTabs.insertBefore(pcbBtn, toolTabs.firstChild);
     }
@@ -21075,7 +22182,7 @@ const V33_DICT_RAW = [
   calcLeave();
 
   window.v38OpenLeaveCalc = function (metroMins) {
-    if (typeof switchView === 'function') switchView('tools');
+    if (typeof setView === 'function') setView('tools');
     else Array.from(document.querySelectorAll('.nav-btn, nav button')).find(b => b.innerText.includes('Утилиты'))?.click();
     setTimeout(() => {
       showV38Tool('leave');
@@ -21099,7 +22206,7 @@ const V33_DICT_RAW = [
         <span class="small muted">точный офлайн-расчёт</span>
       </div>
       <div class="v38-conv-tabs">
-        <button type="button" class="ls-chip active" data-v38-ctab="units">Величины (13)</button>
+        <button type="button" class="ls-chip active" data-v38-ctab="units">Величины (14)</button>
         <button type="button" class="ls-chip" data-v38-ctab="dl">Скачивание</button>
       </div>
 
@@ -21361,20 +22468,20 @@ const V33_DICT_RAW = [
     { id: 'worldmap',  cat: 'daily', label: 'Карта (Мир / Смоленск / СПб / Метро)', view: 'worldmap' },
     { id: 'translate', cat: 'daily', label: 'Переводчик RU / EN / FR',              view: 'translate' },
     { id: 'leave',     cat: 'daily', label: 'Во сколько выйти',                     tool: 'leave' },
-    { id: 'pwgen',     cat: 'daily', label: 'Генератор паролей (11 симв.)',         view: 'pwgen' },
+    { id: 'pwgen',     cat: 'daily', label: 'Пароли (11 симв.)',         view: 'pwgen' },
     { id: 'qr',        cat: 'daily', label: 'QR-коды (создать / скан)',             view: 'qr' },
     // Инженерия и код
-    { id: 'pcb3d',     cat: 'eng',   label: '3D-плата + 2D-лаба цепей',             view: 'pcb3d' },
+    { id: 'pcb3d',     cat: 'eng',   label: '3D-плата и 2D-лаба',             view: 'pcb3d' },
     { id: 'calc3d',    cat: 'eng',   label: '3D CAD (Bambu Lab A1)',                tool: 'calc3d' },
-    { id: 'algo',      cat: 'eng',   label: 'Алгоритмы (сортировки и пути)',        tool: 'algo' },
+    { id: 'algo',      cat: 'eng',   label: 'Алгоритмы',        tool: 'algo' },
     { id: 'circuit',   cat: 'eng',   label: 'Схема (головоломка)',                  tool: 'circuit' },
-    { id: 'pad',       cat: 'eng',   label: 'Тест геймпада (DualSense)',            tool: 'pad' },
+    { id: 'pad',       cat: 'eng',   label: 'Геймпад',            tool: 'pad' },
     // Справочники и расчёты
     { id: 'uconv',     cat: 'calc',  label: 'Величины (14) и скачивание',           tool: 'uconv' },
-    { id: 'grades',    cat: 'calc',  label: 'Калькулятор оценок',                   tool: 'grades' },
+    { id: 'grades',    cat: 'calc',  label: 'Оценки',                   tool: 'grades' },
     { id: 'pomo',      cat: 'calc',  label: 'Таймер учёбы (Помодоро)',              tool: 'pomo' },
     { id: 'pct',       cat: 'calc',  label: 'Проценты',                             tool: 'pct' },
-    { id: 'sound',     cat: 'calc',  label: 'Фоновый звук',                         tool: 'sound' },
+    { id: 'sound',     cat: 'calc',  label: 'Звук',                         tool: 'sound' },
     { id: 'note',      cat: 'calc',  label: 'Черновик',                             tool: 'note' }
   ];
   const CAT_LABELS = {
@@ -21398,7 +22505,7 @@ const V33_DICT_RAW = [
   function openUtil(u) {
     if (!u) return;
     if (u.view) {
-      if (typeof switchView === 'function') switchView(u.view);
+      if (typeof setView === 'function') setView(u.view);
     } else if (u.tool) {
       const tab = document.querySelector(`#toolTabs [data-tool="${u.tool}"]`);
       if (tab) tab.click();
@@ -21684,6 +22791,1070 @@ const V33_DICT_RAW = [
   }
 })();
 
+})();
+
+
+/* === v4.6 FEATURES === */
+(function initV46Features() {
+
+/* === v4.6.2 FEATURES === */
+(function initV462Features() {
+  const UGROUP_KEY = 'ph_v462_util_groups';
+  const OLD_UGROUP_KEY = 'ph_v46_util_groups';
+  const CALC_HIST_KEY = 'ph_v462_calc_hist';
+
+  // Safe recursive-descent expression parser (NO eval, NO new Function)
+  function evalSafeExpr(raw) {
+    const cleaned = String(raw || '')
+      .replace(/\s+/g, '')
+      .replace(/,/g, '.')
+      .replace(/×/g, '*')
+      .replace(/÷/g, '/')
+      .replace(/−/g, '-')
+      .replace(/sqrt\(/gi, '√(');
+    if (!cleaned) return { ok: false, err: 'Пустое выражение' };
+    if (/[^0-9+\-*/^()%√.]/.test(cleaned)) {
+      return { ok: false, err: 'Недопустимый символ' };
+    }
+
+    let pos = 0;
+    const len = cleaned.length;
+
+    function peek() { return cleaned[pos]; }
+    function consume() { return cleaned[pos++]; }
+
+    function parseExpr() {
+      let left = parseTerm();
+      while (pos < len && (peek() === '+' || peek() === '-')) {
+        const op = consume();
+        const right = parseTerm();
+        left = op === '+' ? left + right : left - right;
+      }
+      return left;
+    }
+
+    function parseTerm() {
+      let left = parsePower();
+      while (pos < len && (peek() === '*' || peek() === '/')) {
+        const op = consume();
+        const right = parsePower();
+        if (op === '/') {
+          if (right === 0) throw new Error('Деление на ноль');
+          left = left / right;
+        } else {
+          left = left * right;
+        }
+      }
+      return left;
+    }
+
+    function parsePower() {
+      let base = parseUnary();
+      if (pos < len && peek() === '^') {
+        consume();
+        const exp = parsePower(); // right-associative
+        base = Math.pow(base, exp);
+      }
+      return base;
+    }
+
+    function parseUnary() {
+      if (pos < len && peek() === '+') { consume(); return parseUnary(); }
+      if (pos < len && peek() === '-') { consume(); return -parseUnary(); }
+      if (pos < len && peek() === '√') {
+        consume();
+        const v = parseUnary();
+        if (v < 0) throw new Error('Корень из отрицательного числа');
+        return Math.sqrt(v);
+      }
+      return parsePostfix();
+    }
+
+    function parsePostfix() {
+      let v = parsePrimary();
+      while (pos < len && peek() === '%') {
+        consume();
+        v = v / 100;
+      }
+      return v;
+    }
+
+    function parsePrimary() {
+      if (peek() === '(') {
+        consume();
+        const v = parseExpr();
+        if (peek() !== ')') throw new Error('Не закрыта скобка');
+        consume();
+        return v;
+      }
+      const start = pos;
+      let dots = 0;
+      while (pos < len && ((peek() >= '0' && peek() <= '9') || peek() === '.')) {
+        if (peek() === '.') dots++;
+        if (dots > 1) throw new Error('Лишняя точка в числе');
+        consume();
+      }
+      if (pos === start || cleaned.slice(start, pos) === '.') {
+        throw new Error('Ожидалось число');
+      }
+      const num = Number(cleaned.slice(start, pos));
+      if (!Number.isFinite(num)) throw new Error('Некорректное число');
+      return num;
+    }
+
+    try {
+      const val = parseExpr();
+      if (pos !== len) return { ok: false, err: 'Лишние символы в конце' };
+      if (!Number.isFinite(val)) return { ok: false, err: 'Результат не конечен' };
+      return { ok: true, value: val };
+    } catch (e) {
+      return { ok: false, err: e.message || 'Ошибка выражения' };
+    }
+  }
+
+  function fmtCalc(n) {
+    if (!Number.isFinite(n)) return 'Ошибка';
+    if (Math.abs(n) < 1e-12) return '0';
+    const rounded = Number(n.toFixed(10));
+    return rounded.toString();
+  }
+
+  function gcd(a, b) {
+    a = Math.abs(Math.trunc(a));
+    b = Math.abs(Math.trunc(b));
+    while (b !== 0) { const t = a % b; a = b; b = t; }
+    return a || 1;
+  }
+
+  // Expose parser & fraction helper for self-check/debugging
+  window._v462EvalSafe = evalSafeExpr;
+  window._v462CalcFrac = function(a, b, op, c, d) {
+    a = Math.trunc(Number(a)); b = Math.trunc(Number(b));
+    c = Math.trunc(Number(c)); d = Math.trunc(Number(d));
+    if (!Number.isFinite(a) || !Number.isFinite(b) || !Number.isFinite(c) || !Number.isFinite(d)) {
+      return { ok: false, err: 'Введи целые числа' };
+    }
+    if (b === 0 || d === 0) return { ok: false, err: 'Знаменатель не может быть 0' };
+    let num = 0, den = 1;
+    if (op === '+') { num = a * d + c * b; den = b * d; }
+    else if (op === '-') { num = a * d - c * b; den = b * d; }
+    else if (op === '*') { num = a * c; den = b * d; }
+    else if (op === '/') {
+      if (c === 0) return { ok: false, err: 'Деление на ноль' };
+      num = a * d; den = b * c;
+    } else return { ok: false, err: 'Неизвестная операция' };
+    if (den < 0) { num = -num; den = -den; }
+    const g = gcd(num, den);
+    const rn = num / g;
+    const rd = den / g;
+    const dec = Number((rn / rd).toFixed(4)).toString();
+    const whole = Math.trunc(rn / rd);
+    const rem = Math.abs(rn % rd);
+    let exact = rd === 1 ? `${rn}` : `${rn}/${rd}`;
+    let mixed = '';
+    if (rd !== 1 && Math.abs(rn) > rd) {
+      mixed = `${whole} ${rem}/${rd}`;
+    }
+    return { ok: true, num: rn, den: rd, g, exact, mixed, dec };
+  };
+
+  // -------------------------------------------------------------------------
+  // Build merged hub switcher bar & new panes (Calculator, Fractions)
+  // -------------------------------------------------------------------------
+  const toolsSec = document.getElementById('view-tools');
+  const toolTabs = document.getElementById('toolTabs');
+  if (!toolsSec || !toolTabs) return;
+
+  // Hide old hub containers if any
+  ['v45UtilsHub', 'v36QuickBar'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.add('hidden');
+  });
+
+  // Hub bar right after #toolTabs
+  let hubBar = document.getElementById('v462HubBar');
+  if (!hubBar) {
+    hubBar = document.createElement('div');
+    hubBar.id = 'v462HubBar';
+    hubBar.className = 'hidden';
+    toolTabs.insertAdjacentElement('afterend', hubBar);
+  }
+
+  // New panes: Calculator & Fractions
+  const paneCalc = document.createElement('div');
+  paneCalc.id = 'v462PaneCalc';
+  paneCalc.className = 'tool-pane hidden';
+  paneCalc.innerHTML = `
+    <div class="card">
+      <div class="card-head">
+        <span class="card-title">Калькулятор</span>
+        <span class="small muted">безопасный парсер (без eval)</span>
+      </div>
+      <div class="v462-calc-screen">
+        <input id="v462CalcInput" class="v462-calc-input" type="text" inputmode="text" placeholder="(2+3)*4^2" aria-label="Выражение" autocomplete="off">
+        <div id="v462CalcRes" class="v462-calc-res">0</div>
+      </div>
+      <div class="small muted" id="v462CalcErr" style="min-height:18px;margin-bottom:6px;"></div>
+      <div class="v462-keypad">
+        <button type="button" class="v462-key op" data-k="(">(</button>
+        <button type="button" class="v462-key op" data-k=")">)</button>
+        <button type="button" class="v462-key op" data-k="^">^</button>
+        <button type="button" class="v462-key op" data-k="√(">√</button>
+        <button type="button" class="v462-key" data-k="7">7</button>
+        <button type="button" class="v462-key" data-k="8">8</button>
+        <button type="button" class="v462-key" data-k="9">9</button>
+        <button type="button" class="v462-key op" data-k="/">/</button>
+        <button type="button" class="v462-key" data-k="4">4</button>
+        <button type="button" class="v462-key" data-k="5">5</button>
+        <button type="button" class="v462-key" data-k="6">6</button>
+        <button type="button" class="v462-key op" data-k="*">*</button>
+        <button type="button" class="v462-key" data-k="1">1</button>
+        <button type="button" class="v462-key" data-k="2">2</button>
+        <button type="button" class="v462-key" data-k="3">3</button>
+        <button type="button" class="v462-key op" data-k="-">-</button>
+        <button type="button" class="v462-key" data-k="0">0</button>
+        <button type="button" class="v462-key" data-k=".">.</button>
+        <button type="button" class="v462-key op" data-k="%">%</button>
+        <button type="button" class="v462-key op" data-k="+">+</button>
+      </div>
+      <button type="button" class="v462-primary-btn" id="v462CalcEq">Посчитать (=)</button>
+      <div class="v462-sec-row">
+        <button type="button" class="v462-sec-btn" id="v462CalcBack">Стереть</button>
+        <button type="button" class="v462-sec-btn" id="v462CalcClear">Очистить</button>
+        <button type="button" class="v462-sec-btn" id="v462CalcClearHist">Сброс истории</button>
+      </div>
+      <div class="v462-hist" id="v462CalcHist"></div>
+    </div>
+  `;
+  hubBar.insertAdjacentElement('afterend', paneCalc);
+
+  const paneFrac = document.createElement('div');
+  paneFrac.id = 'v462PaneFrac';
+  paneFrac.className = 'tool-pane hidden';
+  paneFrac.innerHTML = `
+    <div class="card">
+      <div class="card-head">
+        <span class="card-title">Дроби</span>
+        <span class="small muted">сокращение НОД и смешанное число</span>
+      </div>
+      <div class="v462-frac-row">
+        <div class="v462-frac-box">
+          <input id="v462Fa" type="number" step="1" value="1" aria-label="Числитель первой дроби">
+          <div class="v462-frac-bar"></div>
+          <input id="v462Fb" type="number" step="1" value="2" aria-label="Знаменатель первой дроби">
+        </div>
+        <select id="v462Fop" class="v462-frac-op" aria-label="Операция">
+          <option value="+">+</option>
+          <option value="-">-</option>
+          <option value="*">*</option>
+          <option value="/">/</option>
+        </select>
+        <div class="v462-frac-box">
+          <input id="v462Fc" type="number" step="1" value="1" aria-label="Числитель второй дроби">
+          <div class="v462-frac-bar"></div>
+          <input id="v462Fd" type="number" step="1" value="3" aria-label="Знаменатель второй дроби">
+        </div>
+      </div>
+      <button type="button" class="v462-primary-btn" id="v462FracBtn">Посчитать</button>
+      <div class="v462-sec-row">
+        <button type="button" class="v462-sec-btn" data-fpre="1,2,+,1,3">1/2 + 1/3</button>
+        <button type="button" class="v462-sec-btn" data-fpre="3,4,+,5,4">3/4 + 5/4</button>
+        <button type="button" class="v462-sec-btn" id="v462FracReset">Сброс</button>
+      </div>
+      <div class="v462-frac-out" id="v462FracOut">
+        <div class="v462-frac-big" id="v462FracBig">5/6 (0.8333)</div>
+        <div class="small muted" id="v462FracSub">НОД сокращения: 1</div>
+      </div>
+    </div>
+  `;
+  paneCalc.insertAdjacentElement('afterend', paneFrac);
+
+  // Add one primary button inside #tool-leave (Выход) if not already there
+  const leaveTimeline = document.getElementById('v38LeaveTimeline');
+  if (leaveTimeline && !document.getElementById('v462LeaveCopyBtn')) {
+    const lbtn = document.createElement('button');
+    lbtn.type = 'button';
+    lbtn.id = 'v462LeaveCopyBtn';
+    lbtn.className = 'v462-primary-btn';
+    lbtn.style.marginTop = '10px';
+    lbtn.textContent = 'Скопировать выход';
+    lbtn.addEventListener('click', () => {
+      const txt = (document.getElementById('v38LeaveBig') || {}).textContent || '';
+      const sub = (document.getElementById('v38LeaveSub') || {}).textContent || '';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(`${txt} (${sub})`).catch(() => {});
+      }
+      const old = lbtn.textContent;
+      lbtn.textContent = 'Скопировано';
+      setTimeout(() => { lbtn.textContent = old; }, 1200);
+    });
+    leaveTimeline.insertAdjacentElement('afterend', lbtn);
+  }
+
+  // Calculator history & events
+  function loadCalcHist() {
+    try { return JSON.parse(localStorage.getItem(CALC_HIST_KEY) || '[]').slice(0, 10); } catch (_) { return []; }
+  }
+  function saveCalcHist(list) {
+    try { localStorage.setItem(CALC_HIST_KEY, JSON.stringify(list.slice(0, 10))); } catch (_) {}
+  }
+  function renderCalcHist() {
+    const box = document.getElementById('v462CalcHist');
+    if (!box) return;
+    const list = loadCalcHist();
+    if (!list.length) {
+      box.innerHTML = '<div class="small muted">История пуста</div>';
+      return;
+    }
+    box.innerHTML = list.map(h =>
+      `<button type="button" class="v462-hist-item" data-hexpr="${h.expr.replace(/"/g, '&quot;')}"><span>${h.expr}</span><strong>= ${h.res}</strong></button>`
+    ).join('');
+    box.querySelectorAll('[data-hexpr]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const inp = document.getElementById('v462CalcInput');
+        if (inp) { inp.value = btn.dataset.hexpr; runCalc(false); }
+      });
+    });
+  }
+  function runCalc(saveHist) {
+    const inp = document.getElementById('v462CalcInput');
+    const resEl = document.getElementById('v462CalcRes');
+    const errEl = document.getElementById('v462CalcErr');
+    if (!inp || !resEl || !errEl) return;
+    const expr = inp.value.trim();
+    if (!expr) { resEl.textContent = '0'; errEl.textContent = ''; return; }
+    const out = evalSafeExpr(expr);
+    if (!out.ok) {
+      errEl.textContent = out.err;
+      resEl.textContent = '—';
+      return;
+    }
+    const fmt = fmtCalc(out.value);
+    errEl.textContent = '';
+    resEl.textContent = fmt;
+    if (saveHist) {
+      const list = loadCalcHist().filter(x => x.expr !== expr);
+      list.unshift({ expr, res: fmt });
+      saveCalcHist(list);
+      renderCalcHist();
+    }
+  }
+  paneCalc.querySelectorAll('[data-k]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const inp = document.getElementById('v462CalcInput');
+      if (inp) { inp.value += btn.dataset.k; inp.focus(); }
+    });
+  });
+  document.getElementById('v462CalcEq').addEventListener('click', () => runCalc(true));
+  document.getElementById('v462CalcInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); runCalc(true); }
+  });
+  document.getElementById('v462CalcBack').addEventListener('click', () => {
+    const inp = document.getElementById('v462CalcInput');
+    if (inp) inp.value = inp.value.slice(0, -1);
+  });
+  document.getElementById('v462CalcClear').addEventListener('click', () => {
+    const inp = document.getElementById('v462CalcInput');
+    if (inp) inp.value = '';
+    document.getElementById('v462CalcRes').textContent = '0';
+    document.getElementById('v462CalcErr').textContent = '';
+  });
+  document.getElementById('v462CalcClearHist').addEventListener('click', () => {
+    saveCalcHist([]);
+    renderCalcHist();
+  });
+  renderCalcHist();
+
+  // Fractions events
+  function runFrac() {
+    const a = document.getElementById('v462Fa').value;
+    const b = document.getElementById('v462Fb').value;
+    const op = document.getElementById('v462Fop').value;
+    const c = document.getElementById('v462Fc').value;
+    const d = document.getElementById('v462Fd').value;
+    const big = document.getElementById('v462FracBig');
+    const sub = document.getElementById('v462FracSub');
+    const r = window._v462CalcFrac(a, b, op, c, d);
+    if (!r.ok) {
+      big.textContent = r.err;
+      sub.textContent = '';
+      return;
+    }
+    big.textContent = r.den === 1 ? `${r.exact}` : `${r.exact} (${r.dec})`;
+    const parts = [];
+    if (r.mixed) parts.push(`Смешанное: ${r.mixed}`);
+    parts.push(`НОД: ${r.g}`);
+    if (r.den === 1) parts.push(`Десятичная: ${r.dec}`);
+    sub.textContent = parts.join(' · ');
+  }
+  document.getElementById('v462FracBtn').addEventListener('click', runFrac);
+  paneFrac.querySelectorAll('[data-fpre]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const [a, b, op, c, d] = btn.dataset.fpre.split(',');
+      document.getElementById('v462Fa').value = a;
+      document.getElementById('v462Fb').value = b;
+      document.getElementById('v462Fop').value = op;
+      document.getElementById('v462Fc').value = c;
+      document.getElementById('v462Fd').value = d;
+      runFrac();
+    });
+  });
+  document.getElementById('v462FracReset').addEventListener('click', () => {
+    document.getElementById('v462Fa').value = 1;
+    document.getElementById('v462Fb').value = 2;
+    document.getElementById('v462Fop').value = '+';
+    document.getElementById('v462Fc').value = 1;
+    document.getElementById('v462Fd').value = 3;
+    runFrac();
+  });
+  runFrac();
+
+  // -------------------------------------------------------------------------
+  // Merged Hubs Definitions
+  // -------------------------------------------------------------------------
+  const HUBS = {
+    conv: {
+      title: 'Конвертер',
+      tabs: [
+        { key: 'units', label: 'Величины (14)' },
+        { key: 'dl',    label: 'Скачивание' },
+        { key: 'base',  label: 'Базовый' }
+      ]
+    },
+    clock: {
+      title: 'Часы',
+      tabs: [
+        { key: 'pomo', label: 'Таймер' },
+        { key: 'sw',   label: 'Секундомер' }
+      ]
+    },
+    logic: {
+      title: 'Логика и таблицы',
+      tabs: [
+        { key: 'logic', label: 'Алгебра логики' },
+        { key: 'truth', label: 'Таблицы истинности' }
+      ]
+    },
+    math: {
+      title: 'Мат. калькулятор',
+      tabs: [
+        { key: 'calc', label: 'Калькулятор' },
+        { key: 'frac', label: 'Дроби' },
+        { key: 'pct',  label: 'Проценты' },
+        { key: 'quad', label: 'Квадратные' },
+        { key: 'base', label: 'Системы' }
+      ]
+    }
+  };
+
+  function hideAllToolPanes() {
+    document.querySelectorAll('#view-tools .tool-pane').forEach(p => {
+      p.classList.add('hidden');
+      p.classList.remove('active');
+    });
+  }
+
+  function showPaneById(id) {
+    hideAllToolPanes();
+    const el = document.getElementById(id);
+    if (el) {
+      el.classList.remove('hidden');
+      el.classList.add('active');
+    }
+  }
+
+  function openHub(hubKey, tabKey) {
+    const hub = HUBS[hubKey];
+    if (!hub) return;
+    const activeKey = tabKey || hub.tabs[0].key;
+    hubBar.classList.remove('hidden');
+    hubBar.innerHTML = `
+      <div class="v462-hub-top">
+        <span class="v462-hub-title">${hub.title}</span>
+        <button type="button" class="v462-sec-btn" style="min-height:34px;padding:4px 10px;font-size:12px;" id="v462HubClose">Закрыть</button>
+      </div>
+      <div class="v462-hub-tabs">
+        ${hub.tabs.map(t => `<button type="button" class="v462-hub-tab${t.key === activeKey ? ' active' : ''}" data-htab="${t.key}">${t.label}</button>`).join('')}
+      </div>
+    `;
+    document.getElementById('v462HubClose').addEventListener('click', () => {
+      hubBar.classList.add('hidden');
+      hideAllToolPanes();
+    });
+    hubBar.querySelectorAll('[data-htab]').forEach(btn => {
+      btn.addEventListener('click', () => openHub(hubKey, btn.dataset.htab));
+    });
+
+    if (hubKey === 'conv') {
+      if (activeKey === 'units' || activeKey === 'dl') {
+        showPaneById('tool-uconv');
+        const ctab = document.querySelector(`[data-v38-ctab="${activeKey}"]`);
+        if (ctab) ctab.click();
+      } else {
+        showPaneById('tool-conv');
+      }
+    } else if (hubKey === 'clock') {
+      showPaneById(activeKey === 'sw' ? 'tool-sw' : 'tool-pomo');
+    } else if (hubKey === 'logic') {
+      showPaneById(activeKey === 'truth' ? 'tool-truth' : 'tool-logic');
+    } else if (hubKey === 'math') {
+      if (activeKey === 'calc') showPaneById('v462PaneCalc');
+      else if (activeKey === 'frac') showPaneById('v462PaneFrac');
+      else if (activeKey === 'pct') showPaneById('tool-pct');
+      else if (activeKey === 'quad') showPaneById('tool-quad');
+      else if (activeKey === 'base') showPaneById('tool-base');
+    }
+    hubBar.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+  window._v462OpenHub = openHub;
+
+  // Hide hub bar when user manually clicks a regular #toolTabs button
+  toolTabs.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (b) {
+      hubBar.classList.add('hidden');
+      paneCalc.classList.add('hidden');
+      paneFrac.classList.add('hidden');
+    }
+  });
+
+  // -------------------------------------------------------------------------
+  // 3-tier Utilities list: Избранное (open) -> Нужное (open) -> Обычные (collapsed)
+  // -------------------------------------------------------------------------
+  const V462_UTILS = [
+    // Избранное
+    { id: 'worldmap',  label: 'Карта и метро', view: 'worldmap', def: 'fav' },
+    { id: 'translate', label: 'Переводчик',      view: 'translate', def: 'fav' },
+    { id: 'pwgen',     label: 'Пароли (11 симв.)',         view: 'pwgen', def: 'fav' },
+    { id: 'qr',        label: 'QR-коды',                              view: 'qr', def: 'fav' },
+    // Нужное
+    { id: 'conv',      label: 'Конвертер', hub: 'conv', def: 'need' },
+    { id: 'leave',     label: 'Во сколько выйти',                     tool: 'leave', def: 'need' },
+    { id: 'clock',     label: 'Часы',           hub: 'clock', def: 'need' },
+    { id: 'math',      label: 'Мат. калькулятор', hub: 'math', def: 'need' },
+    { id: 'logic',     label: 'Логика и таблицы',                     hub: 'logic', def: 'need' },
+    { id: 'grades',    label: 'Оценки',                   tool: 'grades', def: 'need' },
+    // Обычные (collapsed by default; nothing deleted!)
+    { id: 'pcb3d',     label: '3D-плата и 2D-лаба',             view: 'pcb3d', def: 'reg' },
+    { id: 'calc3d',    label: 'Калькулятор 3D',        tool: 'calc3d', def: 'reg' },
+    { id: 'algo',      label: 'Алгоритмы',        algo: true, def: 'reg' },
+    { id: 'circuit',   label: 'Схема',        tool: 'circuit', def: 'reg' },
+    { id: 'sound',     label: 'Звук',                         tool: 'sound', def: 'reg' },
+    { id: 'pad',       label: 'Геймпад',            tool: 'pad', def: 'reg' },
+    { id: 'breath',    label: 'Дыхание',                              tool: 'breath', def: 'reg' },
+    { id: 'walk',      label: 'Прогулки',                             tool: 'walk', def: 'reg' },
+    { id: 'sleep',     label: 'Сон',                                  tool: 'sleep', def: 'reg' },
+    { id: 'stats',     label: 'Рекорды',                              tool: 'stats', def: 'reg' },
+    { id: 'note',      label: 'Черновик',                             tool: 'note', def: 'reg' },
+    { id: 'projects',  label: 'Проекты',                              tool: 'projects', def: 'reg' },
+    { id: 'rand',      label: 'Рандомайзер',                          tool: 'rand', def: 'reg' },
+    { id: 'cal',       label: 'Календарь',                            tool: 'cal', def: 'reg' }
+  ];
+
+  function loadUtilGroups() {
+    const base = {};
+    V462_UTILS.forEach(u => { base[u.id] = u.def; });
+    try {
+      const saved = JSON.parse(localStorage.getItem(UGROUP_KEY) || localStorage.getItem(OLD_UGROUP_KEY) || 'null');
+      if (saved && typeof saved === 'object') {
+        V462_UTILS.forEach(u => {
+          if (saved[u.id] === 'fav' || saved[u.id] === 'need' || saved[u.id] === 'reg') {
+            base[u.id] = saved[u.id];
+          }
+        });
+      }
+    } catch (_) {}
+    return base;
+  }
+  const utilGroups = loadUtilGroups();
+  function saveUtilGroups() {
+    try { localStorage.setItem(UGROUP_KEY, JSON.stringify(utilGroups)); } catch (_) {}
+  }
+
+  function openUtil(u) {
+    if (!u) return;
+    if (u.view) {
+      hubBar.classList.add('hidden');
+      if (typeof setView === 'function') setView(u.view);
+    } else if (u.hub) {
+      openHub(u.hub);
+    } else if (u.algo) {
+      hubBar.classList.add('hidden');
+      if (typeof setView === 'function') setView('leisure');
+      const algoBtn = document.querySelector('#lsTabs [data-ls-tab="algo"]');
+      if (algoBtn) { algoBtn.style.display = ''; algoBtn.click(); }
+    } else if (u.tool) {
+      hubBar.classList.add('hidden');
+      const tab = document.querySelector(`#toolTabs [data-tool="${u.tool}"]`);
+      if (tab) {
+        tab.click();
+        const tp = document.getElementById(`tool-${u.tool}`);
+        if (tp) tp.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+  }
+
+  let listWrap = document.getElementById('v46UtilsList');
+  if (!listWrap) {
+    listWrap = document.createElement('div');
+    listWrap.id = 'v46UtilsList';
+    toolsSec.insertBefore(listWrap, toolTabs);
+  }
+
+  const TIERS = [
+    { key: 'fav',  title: 'Избранное', fold: false },
+    { key: 'need', title: 'Нужное',    fold: false },
+    { key: 'reg',  title: 'Обычные',   fold: true }
+  ];
+
+  function renderRows(items) {
+    if (!items.length) {
+      return '<div class="small muted" style="padding:4px 6px;">Пусто — перенеси сюда любую утилиту кнопками справа.</div>';
+    }
+    return `<div class="v46-tier-list">${items.map(u => `
+      <div class="v46-u-row">
+        <button type="button" class="v46-u-open" data-v462-open="${u.id}">${u.label}</button>
+        <div class="v46-u-tier-seg" role="group" aria-label="Группа">
+          <button type="button" class="v46-tbtn ${utilGroups[u.id] === 'fav' ? 'active' : ''}" data-v462-set="${u.id}:fav">Избр.</button>
+          <button type="button" class="v46-tbtn ${utilGroups[u.id] === 'need' ? 'active' : ''}" data-v462-set="${u.id}:need">Нужн.</button>
+          <button type="button" class="v46-tbtn ${utilGroups[u.id] === 'reg' ? 'active' : ''}" data-v462-set="${u.id}:reg">Обыч.</button>
+        </div>
+      </div>`).join('')}</div>`;
+  }
+
+  function renderUtilTiers() {
+    const regDetails = document.getElementById('v462RegFold');
+    const keepRegOpen = regDetails ? regDetails.open : false;
+
+    listWrap.innerHTML = TIERS.map(t => {
+      const items = V462_UTILS.filter(u => utilGroups[u.id] === t.key);
+      if (t.fold) {
+        return `<details id="v462RegFold" class="v462-reg-fold"${keepRegOpen ? ' open' : ''}>
+          <summary>${t.title} (${items.length}) — раскрыть</summary>
+          ${renderRows(items)}
+        </details>`;
+      }
+      return `<div>
+        <div class="v46-tier-head">${t.title} (${items.length})</div>
+        ${renderRows(items)}
+      </div>`;
+    }).join('');
+
+    listWrap.querySelectorAll('[data-v462-open]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        openUtil(V462_UTILS.find(x => x.id === btn.dataset.v462Open));
+      });
+    });
+    listWrap.querySelectorAll('[data-v462-set]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const [id, tier] = btn.dataset.v462Set.split(':');
+        utilGroups[id] = tier;
+        saveUtilGroups();
+        renderUtilTiers();
+      });
+    });
+  }
+  renderUtilTiers();
+})();
+
+
+  // -------------------------------------------------------------------------
+  // 2. WIKI: Simplify header by folding filter chips into <details>
+  // -------------------------------------------------------------------------
+  const wikiGrade = document.getElementById('wikiGradeSeg');
+  if (wikiGrade && !wikiGrade.closest('details.v46-wiki-fold')) {
+    const det = document.createElement('details');
+    det.className = 'v46-wiki-fold';
+    const sum = document.createElement('summary');
+    sum.textContent = 'Фильтры и разделы';
+    det.appendChild(sum);
+    const parent = wikiGrade.parentNode;
+    parent.insertBefore(det, wikiGrade);
+    det.appendChild(wikiGrade);
+    // Also tuck subject filter bar if adjacent
+    const nextEl = det.nextElementSibling;
+    if (nextEl && (nextEl.id === 'wikiSubjSeg' || nextEl.classList.contains('wiki-filters'))) {
+      det.appendChild(nextEl);
+    }
+    const nextEl2 = det.nextElementSibling;
+    if (nextEl2 && (nextEl2.id === 'wikiSubjSeg' || nextEl2.classList.contains('wiki-filters'))) {
+      det.appendChild(nextEl2);
+    }
+  }
+
+  // -------------------------------------------------------------------------
+  // 3. MAP: Remove world map UI completely, keep Смоленск | Питер | Метро СПб
+  //    Default to Метро СПб + add quick popular station buttons
+  // -------------------------------------------------------------------------
+  const wmView = document.getElementById('view-worldmap');
+  if (wmView) {
+    const titleEl = wmView.querySelector('.v33-head-title');
+    if (titleEl) titleEl.textContent = 'Карты (офлайн)';
+    const layerTabs = document.getElementById('wmLayerTabs');
+    if (layerTabs) {
+      // Hide world map layer buttons
+      layerTabs.querySelectorAll('[data-wm-layer]').forEach(b => b.remove());
+      const spbBtn = layerTabs.querySelector('[data-v36-omap="spb"]');
+      if (spbBtn) spbBtn.textContent = 'Питер';
+    }
+    const wmSearchRow = document.getElementById('wmSearchInput')?.closest('.ls-row');
+    if (wmSearchRow) wmSearchRow.classList.add('hidden');
+    const wmHits = document.getElementById('wmCityHits');
+    if (wmHits) wmHits.classList.add('hidden');
+    const wmStage = wmView.querySelector('.v33-map-stage');
+    if (wmStage) wmStage.classList.add('hidden');
+    const wmStatus = document.getElementById('wmStatus');
+    if (wmStatus) wmStatus.classList.add('hidden');
+    const wmNote = wmView.querySelector('.v33-note-box');
+    if (wmNote) wmNote.classList.add('hidden');
+
+    // Add quick popular SPb Metro stations inside router box
+    const routerBox = document.getElementById('v37MetroRouter');
+    if (routerBox && !document.getElementById('v46QuickSt')) {
+      const qs = document.createElement('div');
+      qs.id = 'v46QuickSt';
+      qs.className = 'v46-quick-st';
+      const pops = ['Девяткино', 'Площадь Восстания', 'Невский проспект', 'Адмиралтейская', 'Сенная площадь', 'Ладожская'];
+      qs.innerHTML = '<span class="small muted" style="width:100%;font-weight:700;">Популярные станции (тап → в «Куда», Shift/долгий или повторно → «Откуда»):</span>' +
+        pops.map(n => `<button type="button" data-v46-st="${n}">${n}</button>`).join('');
+      routerBox.appendChild(qs);
+      let fillFrom = true;
+      qs.querySelectorAll('[data-v46-st]').forEach(b => {
+        b.addEventListener('click', () => {
+          const inp = document.getElementById(fillFrom ? 'v37FromInput' : 'v37ToInput');
+          if (inp) inp.value = b.dataset.v46St;
+          fillFrom = !fillFrom;
+        });
+      });
+    }
+
+    // Activate Метро СПб by default on first open
+    setTimeout(() => {
+      const metroBtn = document.querySelector('[data-v36-omap="metro"]');
+      if (metroBtn) metroBtn.click();
+    }, 80);
+  }
+
+  // -------------------------------------------------------------------------
+  // 4. FREEFORM 2D CIRCUIT LAB inside #pcbPane2d
+  // -------------------------------------------------------------------------
+  const pane2d = document.getElementById('pcbPane2d');
+  if (pane2d && !document.getElementById('v46ClabEditor')) {
+    const legacyStage = pane2d.querySelector('.clab-stage');
+    if (legacyStage) legacyStage.classList.add('hidden');
+
+    const PARTS = [
+      { id: 'bat',   name: 'БП / Батарейка', sym: 'U',  role: 'Даёт напряжение (3.3 / 5 / 12 В). В реальном ПК это блок питания и линии VRM, питающие процессор, память и видеокарту.' },
+      { id: 'gnd',   name: 'Земля (GND)',    sym: 'GND',role: 'Общий «минус» схемы (0 В). В ПК вся материнская плата использует общий слой земли для возврата тока.' },
+      { id: 'res',   name: 'Резистор',       sym: 'R',  role: 'Ограничивает ток по закону Ома (I = U / R). В ПК защищает светодиоды, входы микросхем и задаёт режимы работы транзисторов.' },
+      { id: 'led',   name: 'Светодиод (LED)',sym: 'LED',role: 'Светится при прямом токе (~1.8–2.1 В). Без резистора сгорит! В ПК это индикаторы питания, диска и подсветка.' },
+      { id: 'sw',    name: 'Выключатель',    sym: 'SW', role: 'Размыкает или замыкает цепь тапом. В ПК по такому принципу работают кнопка Power, концевики и переключатели.' },
+      { id: 'cap',   name: 'Конденсатор',    sym: 'C',  role: 'Накапливает заряд и сглаживает провалы напряжения. В ПК десятки конденсаторов возле CPU убирают пульсации питания.' },
+      { id: 'diode', name: 'Диод',           sym: 'D',  role: 'Пропускает ток только в одну сторону. В ПК защищает плату от обратной полярности и выпрямляет ток в блоке питания.' },
+      { id: 'npn',   name: 'Транзистор NPN', sym: 'Q',  role: 'Электронный ключ: слабый сигнал управляет сильным током. Миллиарды транзисторов в CPU образуют логические 0 и 1.' },
+      { id: 'ind',   name: 'Катушка / Дроссель', sym: 'L', role: 'Сглаживает скачки тока магнитным полем. В ПК крупные квадратные дроссели вокруг CPU — основа стабильного VRM.' }
+    ];
+
+    const editor = document.createElement('div');
+    editor.id = 'v46ClabEditor';
+    editor.innerHTML = `
+      <div class="v46-clab-tools" id="v46ClabModes">
+        <button type="button" class="active" data-clab-mode="place">Ставить / Двигать</button>
+        <button type="button" data-clab-mode="wire">Провод</button>
+        <button type="button" data-clab-mode="del">Удалить</button>
+        <button type="button" id="v46ClabClear">Очистить</button>
+      </div>
+      <div class="ls-row" style="gap:8px;align-items:center;">
+        <span class="small muted">Напряжение БП:</span>
+        <select id="v46ClabVolt" class="ls-input" style="width:auto;min-height:40px;">
+          <option value="3.3">3.3 В</option>
+          <option value="5" selected>5 В</option>
+          <option value="12">12 В</option>
+        </select>
+        <span class="small muted">Резистор:</span>
+        <select id="v46ClabOhm" class="ls-input" style="width:auto;min-height:40px;">
+          <option value="100">100 Ом</option>
+          <option value="220" selected>220 Ом</option>
+          <option value="470">470 Ом</option>
+          <option value="1000">1 кОм</option>
+          <option value="4700">4.7 кОм</option>
+        </select>
+      </div>
+      <canvas id="v46ClabCanvas"></canvas>
+      <div class="pcb-telemetry">
+        <div class="pcb-tel-box"><strong id="v46I">0.0 мА</strong><span>Ток I = U / R</span></div>
+        <div class="pcb-tel-box"><strong id="v46U">0.0 В</strong><span>Напряжение U</span></div>
+        <div class="pcb-tel-box"><strong id="v46P">0.00 Вт</strong><span>Мощность P = U·I</span></div>
+      </div>
+      <div class="v46-clab-explain" id="v46ClabExplain">Выбери деталь ниже и тапни по сетке. В режиме «Провод» тапай по двум деталям, чтобы соединить их. Тап по Выключателю переключает ВКЛ/ВЫКЛ.</div>
+      <div class="v46-clab-parts" id="v46ClabParts">
+        ${PARTS.map((p, i) => `<button type="button" class="${i === 0 ? 'active' : ''}" data-clab-part="${p.id}">${p.sym} · ${p.name}</button>`).join('')}
+      </div>
+      <div class="small muted" style="font-weight:700;margin-top:4px;">Готовые примеры (как в реальном ПК):</div>
+            <details class="v36-fold" id="v461ClabGuide" style="margin-top:8px;">
+        <summary>Гайд по 2D-схемам и физике ПК</summary>
+        <div class="small" style="padding:6px 0 2px;line-height:1.5;display:flex;flex-direction:column;gap:8px;">
+          <div><strong>Как управлять:</strong> выбери деталь ниже и тапни по сетке. Режим <strong>«Ставить / Двигать»</strong> перетаскивает детали. Режим <strong>«Провод»</strong> соединяет две детали тапами. Тап по <strong>Выключателю</strong> переключает ON/OFF. Режим <strong>«Удалить»</strong> убирает деталь и её провода.</div>
+          <div><strong>3 главные формулы:</strong><br>
+            &bull; Закон Ома: <code>I = U / R</code> (ток = напряжение / сопротивление)<br>
+            &bull; Мощность нагрева: <code>P = U &middot; I</code> (Ватты)<br>
+            &bull; Безопасный ток светодиода (LED): <code>~10–20 мА</code> (всегда ставь резистор!)
+          </div>
+          <div><strong>Шпаргалка по 9 деталям в ПК:</strong><br>
+            &bull; <strong>БП (U):</strong> линии 3.3 / 5 / 12 В питают плату и процессор.<br>
+            &bull; <strong>Земля (GND):</strong> общий 0 В для возврата тока.<br>
+            &bull; <strong>Резистор (R):</strong> ограничивает ток, защищает LED и входы микросхем.<br>
+            &bull; <strong>LED:</strong> индикатор питания/диска (горит от 1.8–2.1 В).<br>
+            &bull; <strong>Выключатель (SW):</strong> размыкает/замыкает цепь (как кнопка Power).<br>
+            &bull; <strong>Конденсатор (C):</strong> накапливает заряд и сглаживает провалы у CPU.<br>
+            &bull; <strong>Диод (D):</strong> пропускает ток в одну сторону (защита от обратной полярности).<br>
+            &bull; <strong>Транзистор (Q):</strong> ключ, основа логических <code>0</code> и <code>1</code> в CPU.<br>
+            &bull; <strong>Катушка / Дроссель (L):</strong> сглаживает скачки тока (основа VRM).
+          </div>
+          <div><strong>3 пошаговых эксперимента:</strong>
+            <div class="ls-row" style="flex-direction:column;align-items:stretch;gap:6px;margin-top:6px;">
+              <button type="button" class="ls-btn ls-btn-sm" data-clab-preset="led">Эксперимент 1: Защити LED резистором (5 В, 220 Ом → 13.6 мА)</button>
+              <button type="button" class="ls-btn ls-btn-sm" data-clab-preset="rc">Эксперимент 2: Сгладь пульсации питания CPU (RC/LC-фильтр)</button>
+              <button type="button" class="ls-btn ls-btn-sm" data-clab-preset="npn">Эксперимент 3: Собери логический ключ 0/1 на транзисторе</button>
+            </div>
+          </div>
+        </div>
+      </details>
+      <div class="v46-clab-presets" id="v46ClabPresets">
+        <button type="button" data-clab-preset="led">1. Индикатор LED с резистором (защита от перегорания)</button>
+        <button type="button" data-clab-preset="rc">2. RC-фильтр питания (сглаживание пульсаций как у CPU)</button>
+        <button type="button" data-clab-preset="npn">3. Транзисторный ключ (как один бит 0/1 в процессоре)</button>
+      </div>
+    `;
+    pane2d.insertBefore(editor, pane2d.firstChild);
+
+    const cv = document.getElementById('v46ClabCanvas');
+    const ctx = cv.getContext('2d');
+    const explainEl = document.getElementById('v46ClabExplain');
+    const iEl = document.getElementById('v46I');
+    const uEl = document.getElementById('v46U');
+    const pEl = document.getElementById('v46P');
+
+    let mode = 'place';
+    let selPart = 'bat';
+    let nextId = 1;
+    let nodes = [];   // { id, type, x, y, on }
+    let wires = [];   // { a, b }
+    let wireStart = null;
+    let dragNode = null;
+    let moved = false;
+
+    const getVolt = () => Number(document.getElementById('v46ClabVolt').value) || 5;
+    const getOhm = () => Number(document.getElementById('v46ClabOhm').value) || 220;
+
+    function loadPreset(name) {
+      nodes = []; wires = []; wireStart = null; nextId = 1;
+      const add = (type, x, y, on = true) => { const n = { id: nextId++, type, x, y, on }; nodes.push(n); return n; };
+      if (name === 'led') {
+        document.getElementById('v46ClabVolt').value = '5';
+        document.getElementById('v46ClabOhm').value = '220';
+        const b = add('bat', 60, 140), s = add('sw', 145, 75, true), r = add('res', 235, 75), l = add('led', 310, 140), g = add('gnd', 180, 215);
+        wires.push({ a: b.id, b: s.id }, { a: s.id, b: r.id }, { a: r.id, b: l.id }, { a: l.id, b: g.id }, { a: g.id, b: b.id });
+        explainEl.innerHTML = '<strong>Индикатор LED с резистором:</strong> при 5 В и резисторе 220 Ом ток равен I = (5 - 2) / 220 ≈ <strong>13.6 мА</strong> — светодиод горит ярко и не перегорает. Попробуй убрать резистор или поставить 12 В и посмотри на защиту!';
+      } else if (name === 'rc') {
+        document.getElementById('v46ClabVolt').value = '3.3';
+        document.getElementById('v46ClabOhm').value = '100';
+        const b = add('bat', 55, 140), l = add('ind', 135, 80), r = add('res', 225, 80), c = add('cap', 225, 195), g = add('gnd', 110, 210);
+        wires.push({ a: b.id, b: l.id }, { a: l.id, b: r.id }, { a: r.id, b: c.id }, { a: c.id, b: g.id }, { a: g.id, b: b.id });
+        explainEl.innerHTML = '<strong>RC/LC-фильтр питания (как у CPU):</strong> дроссель сглаживает резкие скачки тока, а конденсатор «подпитывает» нагрузку в микропаузах. Именно так VRM на материнской плате держит стабильные 1.1–3.3 В.';
+      } else if (name === 'npn') {
+        document.getElementById('v46ClabVolt').value = '5';
+        document.getElementById('v46ClabOhm').value = '470';
+        const b = add('bat', 55, 140), s = add('sw', 130, 80, true), q = add('npn', 215, 140), r = add('res', 295, 80), l = add('led', 295, 190), g = add('gnd', 150, 225);
+        wires.push({ a: b.id, b: s.id }, { a: s.id, b: q.id }, { a: b.id, b: r.id }, { a: r.id, b: l.id }, { a: l.id, b: q.id }, { a: q.id, b: g.id });
+        explainEl.innerHTML = '<strong>Транзисторный ключ (1 бит в процессоре):</strong> выключатель открывает базу NPN-транзистора — он замыкает сильную цепь LED (<strong>логическая 1</strong>). Разомкни выключатель — ток прекратится (<strong>логический 0</strong>).';
+      }
+      recalc();
+      draw();
+    }
+
+    function recalc() {
+      const U = getVolt();
+      const hasBat = nodes.some(n => n.type === 'bat');
+      const hasGnd = nodes.some(n => n.type === 'gnd');
+      const swOff = nodes.some(n => n.type === 'sw' && !n.on);
+      const resCount = nodes.filter(n => n.type === 'res').length;
+      const ledCount = nodes.filter(n => n.type === 'led').length;
+      const closed = hasBat && hasGnd && wires.length >= 2 && !swOff;
+
+      if (!closed) {
+        iEl.textContent = '0.0 мА';
+        uEl.textContent = '0.0 В';
+        pEl.textContent = '0.00 Вт';
+        return { closed: false, burn: false, I: 0 };
+      }
+      const R = resCount > 0 ? resCount * getOhm() : 0;
+      const Udrop = ledCount > 0 ? Math.min(U, 2.0) : 0;
+      const Ueff = Math.max(0, U - Udrop);
+      let burn = false;
+      let I = 0; // amps
+      if (R === 0) {
+        burn = true;
+        I = 0.5;
+        explainEl.innerHTML = '<strong style="color:#ef4444;">Внимание: короткое замыкание / перегорание!</strong> В замкнутой цепи нет резистора. Добавь <strong>Резистор (R)</strong>, чтобы ограничить ток по закону Ома I = U / R.';
+      } else {
+        I = Ueff / R;
+        if (ledCount > 0 && I > 0.035) {
+          burn = true;
+          explainEl.innerHTML = `<strong style="color:#ef4444;">Опасный ток для LED (${(I*1000).toFixed(1)} мА)!</strong> Увеличь сопротивление резистора или снизь напряжение БП.`;
+        }
+      }
+      const P = U * I;
+      iEl.textContent = `${(I * 1000).toFixed(1)} мА`;
+      uEl.textContent = `${U.toFixed(1)} В`;
+      pEl.textContent = `${P.toFixed(2)} Вт`;
+      return { closed: true, burn, I };
+    }
+
+    function draw() {
+      const r = cv.getBoundingClientRect();
+      if (!r.width) return;
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      cv.width = Math.round(r.width * dpr);
+      cv.height = Math.round(r.height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const dark = document.documentElement.getAttribute('data-theme') !== 'light';
+      ctx.clearRect(0, 0, r.width, r.height);
+
+      // Subtle grid
+      ctx.strokeStyle = dark ? 'rgba(148,163,184,0.12)' : 'rgba(15,23,42,0.08)';
+      ctx.lineWidth = 1;
+      for (let x = 20; x < r.width; x += 28) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, r.height); ctx.stroke(); }
+      for (let y = 20; y < r.height; y += 28) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(r.width, y); ctx.stroke(); }
+
+      const st = recalc();
+
+      // Draw wires
+      wires.forEach(w => {
+        const na = nodes.find(n => n.id === w.a);
+        const nb = nodes.find(n => n.id === w.b);
+        if (!na || !nb) return;
+        ctx.beginPath();
+        ctx.moveTo(na.x, na.y);
+        ctx.lineTo(nb.x, nb.y);
+        ctx.strokeStyle = st.burn ? '#ef4444' : (st.closed ? '#22c55e' : '#64748b');
+        ctx.lineWidth = st.closed ? 3 : 2;
+        ctx.stroke();
+      });
+
+      // Draw nodes
+      nodes.forEach(n => {
+        const p = PARTS.find(x => x.id === n.type) || { sym: '?' };
+        const isSel = wireStart === n.id;
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, 20, 0, Math.PI * 2);
+        let fill = dark ? '#1e293b' : '#ffffff';
+        if (n.type === 'led' && st.closed) fill = st.burn ? '#ef4444' : '#facc15';
+        if (n.type === 'sw') fill = n.on ? '#16a34a' : '#475569';
+        ctx.fillStyle = fill;
+        ctx.fill();
+        ctx.lineWidth = isSel ? 3 : 2;
+        ctx.strokeStyle = isSel ? '#38bdf8' : (n.type === 'bat' ? '#f97316' : (dark ? '#94a3b8' : '#334155'));
+        ctx.stroke();
+
+        ctx.fillStyle = (n.type === 'led' && st.closed && !st.burn) ? '#0f172a' : (dark ? '#f8fafc' : '#0f172a');
+        ctx.font = 'bold 11px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        const lbl = n.type === 'bat' ? `${getVolt()}V` : (n.type === 'res' ? `${getOhm()}Ω` : (n.type === 'sw' ? (n.on ? 'ON' : 'OFF') : p.sym));
+        ctx.fillText(lbl, n.x, n.y);
+      });
+    }
+
+    function hitNode(x, y) {
+      return nodes.find(n => Math.hypot(n.x - x, n.y - y) <= 24) || null;
+    }
+    function getPos(e) {
+      const r = cv.getBoundingClientRect();
+      const t = e.touches && e.touches[0] ? e.touches[0] : (e.changedTouches && e.changedTouches[0] ? e.changedTouches[0] : e);
+      return { x: t.clientX - r.left, y: t.clientY - r.top };
+    }
+
+    cv.addEventListener('pointerdown', e => {
+      e.preventDefault(); e.stopPropagation();
+      const pos = getPos(e);
+      const hit = hitNode(pos.x, pos.y);
+      moved = false;
+      if (mode === 'del') {
+        if (hit) {
+          nodes = nodes.filter(n => n.id !== hit.id);
+          wires = wires.filter(w => w.a !== hit.id && w.b !== hit.id);
+          draw();
+        }
+        return;
+      }
+      if (mode === 'wire') {
+        if (!hit) { wireStart = null; draw(); return; }
+        if (wireStart === null) { wireStart = hit.id; }
+        else if (wireStart !== hit.id) {
+          if (!wires.some(w => (w.a === wireStart && w.b === hit.id) || (w.a === hit.id && w.b === wireStart))) {
+            wires.push({ a: wireStart, b: hit.id });
+          }
+          wireStart = null;
+        } else { wireStart = null; }
+        draw();
+        return;
+      }
+      if (hit) {
+        dragNode = hit;
+        const p = PARTS.find(x => x.id === hit.type);
+        if (p) explainEl.innerHTML = `<strong>${p.name}:</strong> ${p.role}`;
+      } else {
+        const n = { id: nextId++, type: selPart, x: pos.x, y: pos.y, on: true };
+        nodes.push(n);
+        const p = PARTS.find(x => x.id === selPart);
+        if (p) explainEl.innerHTML = `<strong>${p.name}:</strong> ${p.role}`;
+        draw();
+      }
+    });
+    cv.addEventListener('pointermove', e => {
+      if (!dragNode) return;
+      e.preventDefault(); e.stopPropagation();
+      const pos = getPos(e);
+      moved = true;
+      const r = cv.getBoundingClientRect();
+      dragNode.x = Math.max(22, Math.min(r.width - 22, pos.x));
+      dragNode.y = Math.max(22, Math.min(r.height - 22, pos.y));
+      draw();
+    });
+    cv.addEventListener('pointerup', e => {
+      if (dragNode && !moved && dragNode.type === 'sw') {
+        dragNode.on = !dragNode.on;
+        draw();
+      }
+      dragNode = null;
+    });
+    cv.addEventListener('touchstart', e => { e.stopPropagation(); }, { passive: false });
+    cv.addEventListener('touchmove', e => { e.preventDefault(); e.stopPropagation(); }, { passive: false });
+
+    editor.querySelectorAll('[data-clab-mode]').forEach(b => b.addEventListener('click', () => {
+      mode = b.dataset.clabMode;
+      wireStart = null;
+      editor.querySelectorAll('[data-clab-mode]').forEach(x => x.classList.toggle('active', x === b));
+      draw();
+    }));
+    editor.querySelectorAll('[data-clab-part]').forEach(b => b.addEventListener('click', () => {
+      selPart = b.dataset.clabPart;
+      mode = 'place';
+      editor.querySelectorAll('[data-clab-mode]').forEach(x => x.classList.toggle('active', x.dataset.clabMode === 'place'));
+      editor.querySelectorAll('[data-clab-part]').forEach(x => x.classList.toggle('active', x === b));
+      const p = PARTS.find(x => x.id === selPart);
+      if (p) explainEl.innerHTML = `<strong>${p.name}:</strong> ${p.role}`;
+    }));
+    editor.querySelectorAll('[data-clab-preset]').forEach(b => b.addEventListener('click', () => loadPreset(b.dataset.clabPreset)));
+    document.getElementById('v46ClabClear').addEventListener('click', () => { nodes = []; wires = []; wireStart = null; recalc(); draw(); });
+    document.getElementById('v46ClabVolt').addEventListener('change', draw);
+    document.getElementById('v46ClabOhm').addEventListener('change', draw);
+
+    document.querySelector('[data-pcblab="2d"]')?.addEventListener('click', () => setTimeout(() => { if (!nodes.length) loadPreset('led'); else draw(); }, 50));
+    window.addEventListener('resize', () => { if (!pane2d.classList.contains('hidden')) draw(); });
+  }
 })();
 
 </script>
