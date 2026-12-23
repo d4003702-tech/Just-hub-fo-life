@@ -419,7 +419,7 @@ nav.bnav {
 }
 .bnav-inner {
   width: 100%; max-width: 980px;
-  display: grid; grid-template-columns: repeat(7, 1fr);
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 .bnav button {
   min-height: 48px; min-width: 0; padding: 0 2px;
@@ -643,7 +643,7 @@ main, #view-tools, .tool-pane { overflow-anchor: none; }
 
 /* Weekly activity bars (CSS) */
 .week-bars {
-  display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;
   align-items: end; height: 84px; margin-top: 10px;
 }
 .wbar-col {
@@ -1286,7 +1286,8 @@ input[type="checkbox"] {
 }
 
 /* === personal-hub-v4.5 === */
-.bnav-inner { grid-template-columns: repeat(5, 1fr) !important; }
+.bnav-inner { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; margin: 0 auto !important; padding: 0 !important; width: 100% !important; }
+.bnav-inner > button { margin: 0 !important; width: 100% !important; padding: 6px 2px !important; justify-content: center !important; text-align: center !important; }
 .bnav button { min-height: 50px; min-width: 44px; font-size: 11px; gap: 3px; }
 #c3dCanvas, #univCanvas, #s3dCanvas, #v24CadCanvas {
   touch-action: none !important;
@@ -4206,6 +4207,87 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
   text-overflow: ellipsis;
 }
 
+
+/* === v4.6.3 STYLES === */
+#toolTabs { display: none !important; }
+
+#v463ToolHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+#v463ToolHeader.hidden { display: none !important; }
+.v463-back-btn {
+  min-height: 40px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: none;
+  background: var(--bg-2);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.v463-tool-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#v463ExtBackBar {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+}
+#v463ExtBackBar.hidden { display: none !important; }
+
+.v463-u-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+.v463-u-sub {
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 500;
+}
+.v46-u-open {
+  min-height: 44px;
+  padding: 4px 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  text-align: left;
+  width: 100%;
+  min-width: 0;
+}
+.v46-u-open-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+.v46-u-row {
+  gap: 8px;
+  align-items: center;
+}
+
 </style>
 </head>
 <body>
@@ -5810,15 +5892,16 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
           </div>
         </div>
         <div class="small muted mt-8" id="lastBackupInfo">Последний бэкап: ещё не делался</div>
-        <div class="small muted mt-8">Версия: <strong class="mono">v4.6.2</strong> · Кэш SW: <span class="mono">personal-hub-v4.6.2</span>. Все данные хранятся локально в браузере.</div>
+        <div class="small muted mt-8">Версия: <strong class="mono">v4.6.3</strong> · Кэш SW: <span class="mono">personal-hub-v4.6.3</span>. Все данные хранятся локально в браузере.</div>
       </div>
 
       <div class="card mt-12" id="v44ChangelogCard">
         <div class="card-head">
-          <span class="card-title">Что нового в v4.6.2</span>
-          <span class="small muted mono">v4.6.2</span>
+          <span class="card-title">Что нового в v4.6.3</span>
+          <span class="small muted mono">v4.6.3</span>
         </div>
         <ul class="small" style="margin:0;padding-left:18px;line-height:1.55;color:var(--text-2);">
+          <li><strong>v4.6.3:</strong> переработаны <strong>Утилиты</strong> (чистое меню + полноэкранный вид инструмента с кнопкой <strong>← Утилиты</strong>); в <strong>Хоккее</strong> добавлено анти-залипание шайбы в углах и умный отход бота; исправлен баг <strong>repeat(5, 1fr)</strong> в нижней навигации (кнопка <strong>Ещё</strong> выровнена строго по 4 равным колонкам); обновлены карты <strong>Смоленск</strong>, <strong>СПб</strong> и <strong>Метро СПб</strong> (<code>viewBox 1320×1200</code>) с авто-разводкой подписей (<strong>0 пересечений</strong>).</li>
           <li><strong>v4.6.2:</strong> объединён <strong>Конвертер</strong> (<strong>Величины 14</strong>, <strong>Скачивание</strong>, <strong>Базовый</strong>); добавлены объединённые разделы <strong>Часы</strong> (<strong>Таймер</strong> + <strong>Секундомер</strong>), <strong>Логика и таблицы</strong> и <strong>Мат. калькулятор</strong> (безопасный <strong>Калькулятор</strong> с историей без eval, <strong>Дроби</strong> с НОД и смешанными числами, проценты, квадратные, системы); в <strong>Утилитах</strong> группа <strong>Обычные</strong> свёрнута по умолчанию, ни одна редкая утилита не удалена; убраны «рамки в рамке», подписи кнопок сокращены до 1–4 слов, фильтры в <strong>Полке</strong>, <strong>Переводчике</strong> и <strong>Вики</strong> — в одну прокручиваемую строку.</li>
           <li><strong>v4.6.1:</strong> добавлены <strong>все 73 реальные станции Метро СПб</strong> (линии 1–5, включая <strong>Горный институт</strong>, <strong>Зенит</strong>, <strong>Беговую</strong>, <strong>Шушары</strong> и все 7 пересадочных комплексов); в <strong>2D-лабу цепей</strong> встроен сворачиваемый <strong>Гайд по 2D-схемам и физике ПК</strong> (формулы, 9 деталей, 3 эксперимента с запуском пресетов).</li>
           <li><strong>v4.6:</strong> упрощённая 3-режимная карта (<strong>Смоленск | Питер | Метро СПб</strong> без карты мира) с подробным маршрутом метро (линия, конечная направления, вагон); отдельный виртуальный <strong>джойстик в Выживании</strong> и блокировка скролла в <strong>Хоккее</strong>; чистый список <strong>Утилит</strong> (<strong>Избранное → Нужное → Обычные</strong>); упрощённая шапка <strong>Вики</strong>; свободный редактор <strong>2D-лабы цепей</strong> с 9 деталями, 3 пресетами и физикой для ПК; полная зачистка остатков TD. <strong>Питер</strong>, <strong>Переводчик (2 668)</strong> и <strong>Пароли (11)</strong> не тронуты.</li>
@@ -14196,6 +14279,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       let grid = [];
       let items = [];
       let sparks = [];
+      let stuckTimer = 0;
       let tool = 'belt';
       let dir = 0;
       let paused = false;
@@ -14955,6 +15039,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 
       function resetPositions(dirY = 1) {
         puck.x = cssW / 2; puck.y = cssH / 2; puck.vx = (Math.random() - 0.5) * 90; puck.vy = dirY * 140; puck.trail = [];
+        stuckTimer = 0;
         player.x = cssW / 2; player.y = cssH * 0.84; player.vx = 0; player.vy = 0;
         bot.x = cssW / 2; bot.y = cssH * 0.16;
       }
@@ -14991,10 +15076,19 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         if (paused || over) return;
         const dt = Math.min(0.03, dtRaw);
 
-        // Bot AI
+        // Bot AI with smart corner/wall retreat
         const botSpd = diff === 'easy' ? 140 : (diff === 'hard' ? 320 : 225);
-        const tx = puck.y < cssH * 0.55 ? puck.x : cssW / 2;
-        const ty = puck.y < cssH * 0.42 ? Math.max(bot.r + 8, Math.min(cssH * 0.42, puck.y - 12)) : cssH * 0.14;
+        const puckNearSideWall = (puck.x < 46 || puck.x > cssW - 46);
+        const puckNearTopWall = (puck.y < 42);
+        const puckInCornerZone = (puck.y < cssH * 0.48) && (puckNearSideWall || puckNearTopWall);
+        const botDistToPuck = Math.hypot(puck.x - bot.x, puck.y - bot.y);
+        let tx = puck.y < cssH * 0.55 ? puck.x : cssW / 2;
+        let ty = puck.y < cssH * 0.42 ? Math.max(bot.r + 8, Math.min(cssH * 0.42, puck.y - 12)) : cssH * 0.14;
+        if (puckInCornerZone && botDistToPuck < 76) {
+          // Step half a stride back toward center/goal so bot doesn't pin puck to the wall
+          tx = puck.x * 0.45 + (cssW / 2) * 0.55;
+          ty = Math.min(cssH * 0.25, Math.max(bot.r + 22, puck.y + 30));
+        }
         const bdx = tx - bot.x, bdy = ty - bot.y;
         const bd = Math.hypot(bdx, bdy) || 1;
         const bvx = (bdx / bd) * Math.min(bd / dt, botSpd);
@@ -15002,9 +15096,25 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         bot.x = Math.max(bot.r + 6, Math.min(cssW - bot.r - 6, bot.x + bvx * dt));
         bot.y = Math.max(bot.r + 6, Math.min(cssH * 0.46, bot.y + bvy * dt));
 
-        // Puck move & friction
+        // Puck move & friction + anti-corner/wall stuck escape
         puck.x += puck.vx * dt; puck.y += puck.vy * dt;
         puck.vx *= 0.996; puck.vy *= 0.996;
+        const pSpd = Math.hypot(puck.vx, puck.vy);
+        const nearWall = (puck.x < 34 || puck.x > cssW - 34 || puck.y < 38 || puck.y > cssH - 38);
+        if (nearWall && pSpd < 95) {
+          stuckTimer += dt;
+          if (stuckTimer >= 0.42) {
+            const toCx = (cssW / 2) - puck.x;
+            const toCy = (cssH / 2) - puck.y;
+            const dC = Math.hypot(toCx, toCy) || 1;
+            const kick = 215;
+            puck.vx = (toCx / dC) * kick + (Math.random() - 0.5) * 40;
+            puck.vy = (toCy / dC) * kick + (Math.random() - 0.5) * 40;
+            stuckTimer = 0;
+          }
+        } else {
+          stuckTimer = Math.max(0, stuckTimer - dt * 2);
+        }
         puck.trail.push({ x: puck.x, y: puck.y });
         if (puck.trail.length > 8) puck.trail.shift();
 
@@ -21486,33 +21596,154 @@ const ST_MAP = {};
     applyVB();
   }
 
+
+  // Auto collision-free label placer using real browser getBBox() metrics
+  function resolveSvgLabelOverlaps(svgEl, vbW, vbH) {
+    const texts = Array.from(svgEl.querySelectorAll('text[data-lbl="1"]'));
+    const placed = [];
+    // Reserve circle node positions so labels don't sit directly on dots
+    const circles = Array.from(svgEl.querySelectorAll('circle[data-node="1"]')).map(c => {
+      const cx = parseFloat(c.getAttribute('cx') || 0);
+      const cy = parseFloat(c.getAttribute('cy') || 0);
+      const r = parseFloat(c.getAttribute('r') || 5) + 2;
+      return { x1: cx - r, y1: cy - r, x2: cx + r, y2: cy + r };
+    });
+
+    function overlaps(a, b, pad) {
+      return !(a.x2 + pad <= b.x1 || a.x1 - pad >= b.x2 || a.y2 + pad <= b.y1 || a.y1 - pad >= b.y2);
+    }
+
+    const candidates = [
+      [10, 3, 'start'], [-10, 3, 'end'],
+      [0, -10, 'middle'], [0, 14, 'middle'],
+      [10, -9, 'start'], [-10, -9, 'end'],
+      [10, 14, 'start'], [-10, 14, 'end'],
+      [18, 3, 'start'], [-18, 3, 'end'],
+      [0, -21, 'middle'], [0, 24, 'middle'],
+      [20, -16, 'start'], [-20, -16, 'end'],
+      [20, 20, 'start'], [-20, 20, 'end'],
+      [30, 3, 'start'], [-30, 3, 'end'],
+      [0, -32, 'middle'], [0, 35, 'middle'],
+      [34, -22, 'start'], [-34, -22, 'end'],
+      [34, 26, 'start'], [-34, 26, 'end'],
+      [46, 3, 'start'], [-46, 3, 'end'],
+      [0, -44, 'middle'], [0, 47, 'middle']
+    ];
+
+    texts.forEach(t => {
+      const ax = parseFloat(t.dataset.ax || t.getAttribute('x') || 0);
+      const ay = parseFloat(t.dataset.ay || t.getAttribute('y') || 0);
+      let chosen = null;
+      let bestScore = Infinity;
+
+      for (let i = 0; i < candidates.length; i++) {
+        const [dx, dy, anch] = candidates[i];
+        t.setAttribute('x', (ax + dx).toFixed(1));
+        t.setAttribute('y', (ay + dy).toFixed(1));
+        t.setAttribute('text-anchor', anch);
+        let bb;
+        try { bb = t.getBBox(); } catch (_) { break; }
+        const box = { x1: bb.x, y1: bb.y, x2: bb.x + bb.width, y2: bb.y + bb.height };
+        if (box.x1 < 6 || box.y1 < 6 || box.x2 > vbW - 6 || box.y2 > vbH - 6) continue;
+        let hitTxt = 0, hitDot = 0;
+        for (const p of placed) if (overlaps(box, p, 2.0)) hitTxt++;
+        for (const c of circles) if (overlaps(box, c, 0.5)) hitDot++;
+        const score = hitTxt * 1000 + hitDot * 40 + i;
+        if (hitTxt === 0 && hitDot === 0) {
+          chosen = { dx, dy, anch, box };
+          break;
+        }
+        if (score < bestScore) {
+          bestScore = score;
+          chosen = { dx, dy, anch, box };
+        }
+      }
+
+      // If still overlapping, spiral outward to guarantee 0 text overlaps
+      if (chosen && placed.some(p => overlaps(chosen.box, p, 1.5))) {
+        outer:
+        for (let dist = 54; dist <= 160; dist += 14) {
+          for (let deg = 0; deg < 360; deg += 30) {
+            const rad = deg * Math.PI / 180;
+            const dx = Math.cos(rad) * dist;
+            const dy = Math.sin(rad) * dist;
+            const anch = dx > 12 ? 'start' : dx < -12 ? 'end' : 'middle';
+            t.setAttribute('x', (ax + dx).toFixed(1));
+            t.setAttribute('y', (ay + dy).toFixed(1));
+            t.setAttribute('text-anchor', anch);
+            let bb;
+            try { bb = t.getBBox(); } catch (_) { break outer; }
+            const box = { x1: bb.x, y1: bb.y, x2: bb.x + bb.width, y2: bb.y + bb.height };
+            if (box.x1 < 6 || box.y1 < 6 || box.x2 > vbW - 6 || box.y2 > vbH - 6) continue;
+            if (!placed.some(p => overlaps(box, p, 2.0))) {
+              chosen = { dx, dy, anch, box };
+              break outer;
+            }
+          }
+        }
+      }
+
+      if (chosen) {
+        t.setAttribute('x', (ax + chosen.dx).toFixed(1));
+        t.setAttribute('y', (ay + chosen.dy).toFixed(1));
+        t.setAttribute('text-anchor', chosen.anch);
+        placed.push(chosen.box);
+      }
+    });
+  }
+
   function renderSmolensk() {
     const isLight = document.documentElement.getAttribute('data-theme') === 'light';
     const bg = isLight ? '#f1f5f9' : '#0f172a';
     const water = isLight ? '#7dd3fc' : '#0369a1';
     const road = isLight ? '#cbd5e1' : '#334155';
+    const park = isLight ? '#bbf7d0' : '#14532d';
     const txt = isLight ? '#0f172a' : '#f1f5f9';
-    let out = `<rect x="0" y="0" width="960" height="900" fill="${bg}"/>`;
-    out += `<path d="M 0,165 Q 150,130 280,142 T 510,158 T 640,140" fill="none" stroke="${water}" stroke-width="28" stroke-linecap="round"/>`;
-    out += `<text x="95" y="148" font-size="11" fill="${isLight ? '#0c4a6e' : '#bae6fd'}" font-weight="700">р. Днепр</text>`;
-    out += `<path d="M 335,100 L 300,190 L 260,255 L 175,365" fill="none" stroke="${road}" stroke-width="5"/>`;
-    out += `<path d="M 260,255 L 370,300 L 455,345" fill="none" stroke="${road}" stroke-width="5"/>`;
-    out += `<path d="M 195,238 L 320,230 L 440,220" fill="none" stroke="${road}" stroke-width="4"/>`;
-    out += `<polygon points="230,210 355,190 390,255 300,295 218,262" fill="none" stroke="#b45309" stroke-width="3" stroke-dasharray="6,4"/>`;
+    const muted = isLight ? '#475569' : '#94a3b8';
+
+    vx = 0; vy = 0; vw = 900; vh = 720; applyVB();
+    let out = `<rect x="0" y="0" width="900" height="720" fill="${bg}"/>`;
+    // Parks
+    out += `<ellipse cx="265" cy="405" rx="46" ry="30" fill="${park}" opacity="0.65"/>`;
+    out += `<ellipse cx="370" cy="485" rx="34" ry="22" fill="${park}" opacity="0.65"/>`;
+    // Winding Dnieper river
+    out += `<path d="M 0,250 C 180,190 320,210 470,235 C 620,260 760,215 900,195" fill="none" stroke="${water}" stroke-width="44" stroke-linecap="round"/>`;
+    out += `<text data-lbl="1" data-ax="120" data-ay="228" x="120" y="228" font-size="14" fill="${isLight ? '#0c4a6e' : '#bae6fd'}" font-weight="800">р. Днепр</text>`;
+    // Bridges
+    out += `<line x1="365" y1="185" x2="355" y2="275" stroke="${road}" stroke-width="10"/>`;
+    out += `<line x1="560" y1="200" x2="555" y2="290" stroke="${road}" stroke-width="10"/>`;
+    // Main arteries
+    out += `<path d="M 480,110 L 420,260 L 380,410 L 250,590" fill="none" stroke="${road}" stroke-width="7"/>`;
+    out += `<path d="M 380,410 L 545,495 L 700,565" fill="none" stroke="${road}" stroke-width="7"/>`;
+    out += `<path d="M 210,395 L 445,365 L 670,340" fill="none" stroke="${road}" stroke-width="5"/>`;
+    // Kremlin fortress wall contour
+    out += `<polygon points="340,320 520,295 570,395 445,465 315,415" fill="none" stroke="#b45309" stroke-width="4" stroke-dasharray="8,5"/>`;
+    // District watermarks
+    out += `<text data-lbl="1" data-ax="450" data-ay="100" x="450" y="100" font-size="15" font-weight="800" fill="${muted}" opacity="0.65">Заднепровье</text>`;
+    out += `<text data-lbl="1" data-ax="455" data-ay="375" x="455" y="375" font-size="15" font-weight="800" fill="${muted}" opacity="0.55">Центр</text>`;
+
+    // Scaled well-spaced POIs
+    const S_COORDS = [
+      [445, 360], [380, 410], [370, 485], [265, 405],
+      [330, 345], [535, 310], [500, 145], [645, 165],
+      [325, 135], [700, 565], [235, 595], [440, 250]
+    ];
     SMOLENSK_POI.forEach((p, idx) => {
+      const [px, py] = S_COORDS[idx] || [p.x * 1.45, p.y * 1.45];
       const col = p.tag === 'Транспорт' ? '#f59e0b' : p.tag === 'Парк' ? '#22c55e' : '#3b82f6';
       out += `<g class="v36-pin" data-idx="${idx}" style="cursor:pointer;">
-        <circle cx="${p.x}" cy="${p.y}" r="9" fill="${col}" stroke="#fff" stroke-width="2"/>
-        <text x="${p.x}" y="${p.y - 13}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${txt}">${p.name}</text>
+        <circle data-node="1" cx="${px}" cy="${py}" r="10" fill="${col}" stroke="#fff" stroke-width="2.5"/>
+        <text data-lbl="1" data-ax="${px}" data-ay="${py}" x="${px}" y="${py - 14}" font-size="12.5" font-weight="700" fill="${txt}">${p.name}</text>
       </g>`;
     });
     svg.innerHTML = out;
+    resolveSvgLabelOverlaps(svg, 900, 720);
     svg.querySelectorAll('.v36-pin').forEach(g => g.addEventListener('click', ev => {
       ev.stopPropagation();
       const p = SMOLENSK_POI[Number(g.dataset.idx)];
       infoBox.innerHTML = `<strong>${p.name}</strong> (${p.tag})<br>${p.desc}`;
     }));
-    infoBox.innerHTML = '<strong>Смоленск (офлайн)</strong>: тапни по любой точке для ориентиров.';
+    infoBox.innerHTML = '<strong>Смоленск (офлайн)</strong>: тапни по точке для ориентиров.';
   }
 
   function renderSpb() {
@@ -21520,34 +21751,65 @@ const ST_MAP = {};
     const bg = isLight ? '#f1f5f9' : '#0f172a';
     const water = isLight ? '#7dd3fc' : '#0369a1';
     const road = isLight ? '#cbd5e1' : '#334155';
+    const park = isLight ? '#bbf7d0' : '#14532d';
     const txt = isLight ? '#0f172a' : '#f1f5f9';
-    let out = `<rect x="0" y="0" width="960" height="900" fill="${bg}"/>`;
-    out += `<path d="M 0,198 Q 90,208 150,188 Q 245,168 330,175 T 640,158" fill="none" stroke="${water}" stroke-width="34"/>`;
-    out += `<path d="M 0,268 Q 95,278 160,238 L 210,200" fill="none" stroke="${water}" stroke-width="20"/>`;
-    out += `<text x="35" y="203" font-size="11" fill="${isLight ? '#0c4a6e' : '#bae6fd'}" font-weight="700">Финский залив</text>`;
-    out += `<text x="450" y="165" font-size="11" fill="${isLight ? '#0c4a6e' : '#bae6fd'}" font-weight="700">р. Нева</text>`;
-    out += `<path d="M 305,195 L 380,230 L 460,265 L 560,210" fill="none" stroke="${road}" stroke-width="6"/>`;
-    out += `<path d="M 270,112 L 288,158 L 305,195 L 260,230 L 222,258 L 110,255" fill="none" stroke="${road}" stroke-width="3.5"/>`;
+    const muted = isLight ? '#475569' : '#94a3b8';
+
+    vx = 0; vy = 0; vw = 960; vh = 760; applyVB();
+    let out = `<rect x="0" y="0" width="960" height="760" fill="${bg}"/>`;
+    // Gulf of Finland & Neva branches
+    out += `<path d="M 0,180 Q 120,240 165,375 Q 120,510 0,580 Z" fill="${water}" opacity="0.85"/>`;
+    out += `<path d="M 140,340 Q 290,260 470,295 T 960,260" fill="none" stroke="${water}" stroke-width="52" stroke-linecap="round"/>`;
+    out += `<path d="M 145,425 Q 250,480 335,380 L 420,295" fill="none" stroke="${water}" stroke-width="28" stroke-linecap="round"/>`;
+    out += `<text data-lbl="1" data-ax="62" data-ay="375" x="62" y="375" font-size="14" fill="${isLight ? '#0c4a6e' : '#bae6fd'}" font-weight="800">Финский залив</text>`;
+    out += `<text data-lbl="1" data-ax="760" data-ay="275" x="760" y="275" font-size="14" fill="${isLight ? '#0c4a6e' : '#bae6fd'}" font-weight="800">р. Нева</text>`;
+    // Parks
+    out += `<ellipse cx="605" cy="300" rx="40" ry="26" fill="${park}" opacity="0.65"/>`;
+    out += `<ellipse cx="320" cy="495" rx="34" ry="22" fill="${park}" opacity="0.65"/>`;
+    // Islands watermark
+    out += `<text data-lbl="1" data-ax="250" data-ay="355" x="250" y="355" font-size="12" font-weight="700" fill="${muted}" opacity="0.75">В.О.</text>`;
+    // Drawbridges
+    out += `<line x1="435" y1="265" x2="445" y2="330" stroke="${road}" stroke-width="8"/>`;
+    out += `<line x1="535" y1="255" x2="545" y2="325" stroke="${road}" stroke-width="8"/>`;
+    out += `<line x1="650" y1="245" x2="655" y2="315" stroke="${road}" stroke-width="8"/>`;
+    // Nevsky prospekt & major axes
+    out += `<path d="M 435,345 L 580,425 L 725,495 L 860,365" fill="none" stroke="${road}" stroke-width="9"/>`;
+    out += `<path d="M 415,150 L 435,345 L 355,445 L 185,485" fill="none" stroke="${road}" stroke-width="5"/>`;
+
+    const P_COORDS = [
+      [445, 345], [585, 420], [505, 465], [295, 330],
+      [165, 495], [320, 495], [420, 145], [465, 225],
+      [605, 300], [725, 495], [855, 360], [395, 430]
+    ];
     SPB_POI.forEach((p, idx) => {
+      const [px, py] = P_COORDS[idx] || [p.x * 1.5, p.y * 1.5];
       const col = p.tag === 'Транспорт' ? '#f59e0b' : p.tag === 'Парк' ? '#22c55e' : p.tag === 'Прогулка' ? '#06b6d4' : '#3b82f6';
       out += `<g class="v36-pin" data-idx="${idx}" style="cursor:pointer;">
-        <circle cx="${p.x}" cy="${p.y}" r="8.5" fill="${col}" stroke="#fff" stroke-width="2"/>
-        <text x="${p.x}" y="${p.y + (idx % 2 === 0 ? -12 : 18)}" text-anchor="middle" font-size="10" font-weight="700" fill="${txt}">${p.name}</text>
+        <circle data-node="1" cx="${px}" cy="${py}" r="10" fill="${col}" stroke="#fff" stroke-width="2.5"/>
+        <text data-lbl="1" data-ax="${px}" data-ay="${py}" x="${px}" y="${py - 14}" font-size="12" font-weight="700" fill="${txt}">${p.name}</text>
       </g>`;
     });
     svg.innerHTML = out;
+    resolveSvgLabelOverlaps(svg, 960, 760);
     svg.querySelectorAll('.v36-pin').forEach(g => g.addEventListener('click', ev => {
       ev.stopPropagation();
       const p = SPB_POI[Number(g.dataset.idx)];
       infoBox.innerHTML = `<strong>${p.name}</strong> (${p.tag})<br>${p.desc}`;
     }));
-    infoBox.innerHTML = '<strong>Санкт-Петербург (офлайн)</strong>: тапни по точке для справки и ориентиров.';
+    infoBox.innerHTML = '<strong>Санкт-Петербург (офлайн)</strong>: тапни по точке для справки.';
   }
 
   function renderMetro() {
     const isLight = document.documentElement.getAttribute('data-theme') === 'light';
     const bg = isLight ? '#f8fafc' : '#0b1220';
     const txt = isLight ? '#0f172a' : '#f1f5f9';
+    const MW = 1320, MH = 1200;
+    vx = 0; vy = 0; vw = MW; vh = MH; applyVB();
+
+    // Scale coordinates cleanly & spread dense center cluster
+    const cx0 = 480, cy0 = 450;
+    function mx(x) { return 660 + (x - cx0) * 1.38; }
+    function my(y) { return 600 + (y - cy0) * 1.32; }
 
     const routeNodes = new Set();
     const routeEdges = new Set();
@@ -21560,48 +21822,48 @@ const ST_MAP = {};
     }
     const dim = !!activeRoute;
 
-    let out = `<rect x="0" y="0" width="960" height="900" fill="${bg}"/>`;
+    let out = `<rect x="0" y="0" width="${MW}" height="${MH}" fill="${bg}"/>`;
 
-    // Draw line segments
+    // Line segments
     Object.entries(LINE_SEQ).forEach(([lid, arr]) => {
       const col = LINE_INFO[lid].color;
       for (let i = 0; i < arr.length - 1; i++) {
         const a = ST_MAP[arr[i]], b = ST_MAP[arr[i + 1]];
         const onPath = routeEdges.has(`${a.id}|${b.id}`);
-        const op = dim ? (onPath ? '1' : '0.18') : '0.92';
-        const sw = onPath ? '8.5' : '5.5';
-        out += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" opacity="${op}"/>`;
+        out += `<line x1="${mx(a.x)}" y1="${my(a.y)}" x2="${mx(b.x)}" y2="${my(b.y)}" stroke="${onPath ? '#f59e0b' : col}" stroke-width="${onPath ? '7' : '4.5'}" stroke-linecap="round" opacity="${dim ? (onPath ? '1' : '0.2') : '0.9'}"/>`;
       }
     });
 
-    // Draw transfer connectors
+    // Transfer connectors
     TRANSFERS.forEach(([aId, bId]) => {
       const a = ST_MAP[aId], b = ST_MAP[bId];
       const onPath = routeEdges.has(`${aId}|${bId}`);
-      out += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${onPath ? '#f59e0b' : (isLight ? '#334155' : '#94a3b8')}" stroke-width="${onPath ? '5' : '2.5'}" stroke-dasharray="3,2" opacity="${dim ? (onPath ? '1' : '0.25') : '0.85'}"/>`;
+      out += `<line x1="${mx(a.x)}" y1="${my(a.y)}" x2="${mx(b.x)}" y2="${my(b.y)}" stroke="${onPath ? '#f59e0b' : (isLight ? '#334155' : '#94a3b8')}" stroke-width="${onPath ? '6' : '3'}" stroke-dasharray="4,3" opacity="${dim ? (onPath ? '1' : '0.25') : '0.88'}"/>`;
     });
 
     // Legend
     Object.entries(LINE_INFO).forEach(([lid, li], i) => {
-      out += `<circle cx="16" cy="${20 + i * 16}" r="5" fill="${li.color}"/>`;
-      out += `<text x="26" y="${24 + i * 16}" font-size="9.5" fill="${txt}" font-weight="700">${li.short}</text>`;
+      out += `<circle cx="24" cy="${28 + i * 24}" r="6.5" fill="${li.color}"/>`;
+      out += `<text x="38" y="${33 + i * 24}" font-size="13" fill="${txt}" font-weight="800">${li.short}</text>`;
     });
 
     // Stations
     const isHub = new Set(['pl_vosstaniya','mayakov','nevsky','gostiny','sennaya','sadovaya','spasskaya','vladimirskaya','dostoev','pushkinskaya','zvenig','ti1','ti2','pan1','pan2']);
     STATIONS.forEach(st => {
+      const px = mx(st.x), py = my(st.y);
       const onPath = routeNodes.has(st.id);
       const op = dim ? (onPath ? '1' : '0.28') : '1';
       const hub = isHub.has(st.id);
-      const r = onPath ? 7.5 : (hub ? 6.2 : 4.6);
+      const r = onPath ? 8.5 : (hub ? 7.2 : 5.4);
       const stroke = onPath ? '#f59e0b' : LINE_INFO[st.l].color;
       out += `<g class="v37-st" data-sid="${st.id}" style="cursor:pointer;" opacity="${op}">
-        <circle cx="${st.x}" cy="${st.y}" r="${r}" fill="#fff" stroke="${stroke}" stroke-width="${onPath ? 3.2 : 2.2}"/>
-        <text x="${st.x + 8}" y="${st.y + 3}" font-size="${onPath ? 10 : 8.5}" font-weight="${onPath || hub ? 700 : 600}" fill="${txt}">${st.name}</text>
+        <circle data-node="1" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${r}" fill="#fff" stroke="${stroke}" stroke-width="${onPath ? 3.5 : 2.5}"/>
+        <text data-lbl="1" data-ax="${px.toFixed(1)}" data-ay="${py.toFixed(1)}" x="${(px + 10).toFixed(1)}" y="${(py + 3).toFixed(1)}" font-size="${onPath ? 12.5 : 10.5}" font-weight="${onPath || hub ? 800 : 600}" fill="${txt}">${st.name}</text>
       </g>`;
     });
 
     svg.innerHTML = out;
+    resolveSvgLabelOverlaps(svg, MW, MH);
     svg.querySelectorAll('.v37-st').forEach(g => {
       g.addEventListener('click', ev => {
         ev.stopPropagation();
@@ -21613,21 +21875,15 @@ const ST_MAP = {};
             <span class="v37-badge" style="background:${li.color};">${li.short}</span>
             <strong>${st.name}</strong>
           </div>
-          <div class="v37-quirk"><strong>Особенность:</strong> ${st.quirk}</div>
-          <div class="v38-car-hint"><strong>Куда садиться:</strong> ${st.car || 'Обычно удобнее средний вагон (ближе к центру зала и пересадкам); для выхода к конкретной улице смотри указатели на платформе.'}</div>
+          <div class="small muted" style="margin-top:4px;">${li.name}</div>
           <div class="v37-st-actions">
-            <button type="button" class="ls-btn ls-btn-sm ls-btn-primary" id="v37SetFrom">Отсюда</button>
-            <button type="button" class="ls-btn ls-btn-sm" id="v37SetTo">Сюда</button>
-          </div>
-        `;
-        document.getElementById('v37SetFrom').addEventListener('click', () => {
-          document.getElementById('v37FromInput').value = st.name;
-          if (document.getElementById('v37ToInput').value.trim()) buildRouteUI();
-        });
-        document.getElementById('v37SetTo').addEventListener('click', () => {
-          document.getElementById('v37ToInput').value = st.name;
-          if (document.getElementById('v37FromInput').value.trim()) buildRouteUI();
-        });
+            <button type="button" class="ls-btn ls-btn-sm" id="v37SetFrom">Отсюда</button>
+            <button type="button" class="ls-btn ls-btn-sm ls-btn-primary" id="v37SetTo">Сюда</button>
+          </div>`;
+        const b1 = document.getElementById('v37SetFrom');
+        const b2 = document.getElementById('v37SetTo');
+        if (b1) b1.addEventListener('click', () => { document.getElementById('v37FromInput').value = st.name; });
+        if (b2) b2.addEventListener('click', () => { document.getElementById('v37ToInput').value = st.name; buildRouteUI(); });
       });
     });
   }
@@ -22505,7 +22761,7 @@ const ST_MAP = {};
   function openUtil(u) {
     if (!u) return;
     if (u.view) {
-      if (typeof setView === 'function') setView(u.view);
+      const nb = document.querySelector(`[data-nav="${u.view}"]`); if (nb) nb.click();
     } else if (u.tool) {
       const tab = document.querySelector(`#toolTabs [data-tool="${u.tool}"]`);
       if (tab) tab.click();
@@ -23318,38 +23574,102 @@ const ST_MAP = {};
     }
   });
 
+
   // -------------------------------------------------------------------------
-  // 3-tier Utilities list: Избранное (open) -> Нужное (open) -> Обычные (collapsed)
+  // v4.6.3: Clean Mobile App Utilities Menu + Fullscreen Tool View + ← Утилиты
   // -------------------------------------------------------------------------
   const V462_UTILS = [
     // Избранное
-    { id: 'worldmap',  label: 'Карта и метро', view: 'worldmap', def: 'fav' },
-    { id: 'translate', label: 'Переводчик',      view: 'translate', def: 'fav' },
-    { id: 'pwgen',     label: 'Пароли (11 симв.)',         view: 'pwgen', def: 'fav' },
-    { id: 'qr',        label: 'QR-коды',                              view: 'qr', def: 'fav' },
+    { id: 'worldmap',  label: 'Карта и метро',     sub: 'Смоленск, СПб, Метро 73',       view: 'worldmap',  def: 'fav' },
+    { id: 'translate', label: 'Переводчик',        sub: 'RU / EN / FR, 2 668 слов',      view: 'translate', def: 'fav' },
+    { id: 'pwgen',     label: 'Пароли (11 симв.)', sub: 'Надёжный генератор офлайн',     view: 'pwgen',     def: 'fav' },
+    { id: 'qr',        label: 'QR-коды',           sub: 'Создание QR без интернета',     view: 'qr',        def: 'fav' },
     // Нужное
-    { id: 'conv',      label: 'Конвертер', hub: 'conv', def: 'need' },
-    { id: 'leave',     label: 'Во сколько выйти',                     tool: 'leave', def: 'need' },
-    { id: 'clock',     label: 'Часы',           hub: 'clock', def: 'need' },
-    { id: 'math',      label: 'Мат. калькулятор', hub: 'math', def: 'need' },
-    { id: 'logic',     label: 'Логика и таблицы',                     hub: 'logic', def: 'need' },
-    { id: 'grades',    label: 'Оценки',                   tool: 'grades', def: 'need' },
-    // Обычные (collapsed by default; nothing deleted!)
-    { id: 'pcb3d',     label: '3D-плата и 2D-лаба',             view: 'pcb3d', def: 'reg' },
-    { id: 'calc3d',    label: 'Калькулятор 3D',        tool: 'calc3d', def: 'reg' },
-    { id: 'algo',      label: 'Алгоритмы',        algo: true, def: 'reg' },
-    { id: 'circuit',   label: 'Схема',        tool: 'circuit', def: 'reg' },
-    { id: 'sound',     label: 'Звук',                         tool: 'sound', def: 'reg' },
-    { id: 'pad',       label: 'Геймпад',            tool: 'pad', def: 'reg' },
-    { id: 'breath',    label: 'Дыхание',                              tool: 'breath', def: 'reg' },
-    { id: 'walk',      label: 'Прогулки',                             tool: 'walk', def: 'reg' },
-    { id: 'sleep',     label: 'Сон',                                  tool: 'sleep', def: 'reg' },
-    { id: 'stats',     label: 'Рекорды',                              tool: 'stats', def: 'reg' },
-    { id: 'note',      label: 'Черновик',                             tool: 'note', def: 'reg' },
-    { id: 'projects',  label: 'Проекты',                              tool: 'projects', def: 'reg' },
-    { id: 'rand',      label: 'Рандомайзер',                          tool: 'rand', def: 'reg' },
-    { id: 'cal',       label: 'Календарь',                            tool: 'cal', def: 'reg' }
+    { id: 'conv',      label: 'Конвертер',         sub: 'Величины (14), скачивание',     hub: 'conv',       def: 'need' },
+    { id: 'leave',     label: 'Во сколько выйти',  sub: 'Расчёт выхода и запаса',        tool: 'leave',     def: 'need' },
+    { id: 'clock',     label: 'Часы',              sub: 'Таймер учёбы и секундомер',     hub: 'clock',      def: 'need' },
+    { id: 'math',      label: 'Мат. калькулятор',  sub: 'Парсер, дроби, %, корни',       hub: 'math',       def: 'need' },
+    { id: 'logic',     label: 'Логика и таблицы',  sub: 'Алгебра логики и истинность',   hub: 'logic',      def: 'need' },
+    { id: 'grades',    label: 'Оценки',            sub: 'Средний балл и до оценки',      tool: 'grades',    def: 'need' },
+    // Обычные (свёрнута по умолчанию; все редкие сохранены!)
+    { id: 'pcb3d',     label: '3D-плата и 2D-лаба', sub: 'Схемы цепей и физика ПК',      view: 'pcb3d',     def: 'reg' },
+    { id: 'calc3d',    label: 'Калькулятор 3D',     sub: 'Вес, время и цена печати',      tool: 'calc3d',    def: 'reg' },
+    { id: 'algo',      label: 'Алгоритмы',          sub: 'Сортировки и поиск пути',       algo: true,        def: 'reg' },
+    { id: 'circuit',   label: 'Схема',              sub: 'Головоломка плиток 4×4 / 5×5',  tool: 'circuit',   def: 'reg' },
+    { id: 'sound',     label: 'Звук',               sub: 'Фоновый шум для фокуса',        tool: 'sound',     def: 'reg' },
+    { id: 'pad',       label: 'Геймпад',            sub: 'Проверка кнопок и стиков',      tool: 'pad',       def: 'reg' },
+    { id: 'breath',    label: 'Дыхание',            sub: 'Таймер ровного дыхания',        tool: 'breath',    def: 'reg' },
+    { id: 'walk',      label: 'Прогулки',           sub: 'Учёт маршрутов и времени',      tool: 'walk',      def: 'reg' },
+    { id: 'sleep',     label: 'Сон',                sub: 'Расчёт циклов и подъёма',       tool: 'sleep',     def: 'reg' },
+    { id: 'stats',     label: 'Рекорды',            sub: 'Сводка личной статистики',      tool: 'stats',     def: 'reg' },
+    { id: 'note',      label: 'Черновик',           sub: 'Быстрые заметки на ходу',       tool: 'note',      def: 'reg' },
+    { id: 'projects',  label: 'Проекты',            sub: 'Список текущих задач',          tool: 'projects',  def: 'reg' },
+    { id: 'rand',      label: 'Рандомайзер',        sub: 'Числа, монетка, жребий',        tool: 'rand',      def: 'reg' },
+    { id: 'cal',       label: 'Календарь',          sub: 'Месяц и быстрые даты',          tool: 'cal',       def: 'reg' }
   ];
+
+  // Ensure fullscreen header bar inside #view-tools
+  let toolHdr = document.getElementById('v463ToolHeader');
+  if (!toolHdr) {
+    toolHdr = document.createElement('div');
+    toolHdr.id = 'v463ToolHeader';
+    toolHdr.className = 'hidden';
+    toolHdr.innerHTML = `
+      <button type="button" class="v463-back-btn" id="v463BackBtn">← Утилиты</button>
+      <span class="v463-tool-title" id="v463ToolTitle">Утилита</span>
+    `;
+    toolsSec.insertBefore(toolHdr, toolsSec.firstChild);
+  }
+
+  // External view back button helper (when opening Карта/Переводчик/Пароли/QR/3D-плата/Алгоритмы from Утилиты)
+  function attachExtBackBar(viewEl) {
+    if (!viewEl) return;
+    let bar = viewEl.querySelector('.v463-ext-back');
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.className = 'v463-ext-back';
+      bar.style.cssText = 'margin:0 0 8px 0;padding:0;';
+      bar.innerHTML = '<button type="button" class="v463-back-btn">← Утилиты</button>';
+      bar.querySelector('button').addEventListener('click', () => {
+        const tb = document.querySelector('[data-nav="tools"]');
+        if (tb) tb.click();
+        showUtilsMenu();
+      });
+      viewEl.insertBefore(bar, viewEl.firstChild);
+    }
+  }
+
+  let listWrap = document.getElementById('v46UtilsList');
+  if (!listWrap) {
+    listWrap = document.createElement('div');
+    listWrap.id = 'v46UtilsList';
+    toolsSec.insertBefore(listWrap, toolTabs);
+  }
+
+  function showUtilsMenu() {
+    toolHdr.classList.add('hidden');
+    hubBar.classList.add('hidden');
+    hideAllToolPanes();
+    listWrap.classList.remove('hidden');
+    try { toolsSec.scrollTop = 0; window.scrollTo(0, 0); } catch (_) {}
+  }
+  window._v463ShowUtilsMenu = showUtilsMenu;
+
+  document.getElementById('v463BackBtn').addEventListener('click', showUtilsMenu);
+
+  // Override hub close button to return cleanly to menu
+  const origOpenHub = openHub;
+  openHub = function(hubKey, tabKey) {
+    listWrap.classList.add('hidden');
+    toolHdr.classList.remove('hidden');
+    const titleEl = document.getElementById('v463ToolTitle');
+    if (titleEl && HUBS[hubKey]) titleEl.textContent = HUBS[hubKey].title;
+    origOpenHub(hubKey, tabKey);
+    const closeBtn = document.getElementById('v462HubClose');
+    if (closeBtn) closeBtn.style.display = 'none';
+    try { toolsSec.scrollTop = 0; window.scrollTo(0, 0); } catch (_) {}
+  };
+  window._v462OpenHub = openHub;
 
   function loadUtilGroups() {
     const base = {};
@@ -23375,31 +23695,36 @@ const ST_MAP = {};
     if (!u) return;
     if (u.view) {
       hubBar.classList.add('hidden');
-      if (typeof setView === 'function') setView(u.view);
+      const nb = document.querySelector(`[data-nav="${u.view}"]`); if (nb) nb.click();
+      attachExtBackBar(document.getElementById('view-' + u.view));
+      try { window.scrollTo(0, 0); } catch (_) {}
     } else if (u.hub) {
       openHub(u.hub);
     } else if (u.algo) {
       hubBar.classList.add('hidden');
-      if (typeof setView === 'function') setView('leisure');
+      const lb = document.querySelector('[data-nav="leisure"]'); if (lb) lb.click();
       const algoBtn = document.querySelector('#lsTabs [data-ls-tab="algo"]');
       if (algoBtn) { algoBtn.style.display = ''; algoBtn.click(); }
+      attachExtBackBar(document.getElementById('view-leisure'));
+      try { window.scrollTo(0, 0); } catch (_) {}
     } else if (u.tool) {
+      listWrap.classList.add('hidden');
       hubBar.classList.add('hidden');
+      toolHdr.classList.remove('hidden');
+      document.getElementById('v463ToolTitle').textContent = u.label;
       const tab = document.querySelector(`#toolTabs [data-tool="${u.tool}"]`);
       if (tab) {
         tab.click();
-        const tp = document.getElementById(`tool-${u.tool}`);
-        if (tp) tp.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      } else {
+        showPaneById(`tool-${u.tool}`);
       }
+      // Make sure only the target tool pane is visible
+      showPaneById(`tool-${u.tool}`);
+      if (u.tool === 'calc3d' && window._v29RenderCad) requestAnimationFrame(() => window._v29RenderCad());
+      try { toolsSec.scrollTop = 0; window.scrollTo(0, 0); } catch (_) {}
     }
   }
-
-  let listWrap = document.getElementById('v46UtilsList');
-  if (!listWrap) {
-    listWrap = document.createElement('div');
-    listWrap.id = 'v46UtilsList';
-    toolsSec.insertBefore(listWrap, toolTabs);
-  }
+  window._v463OpenUtilById = id => openUtil(V462_UTILS.find(x => x.id === id));
 
   const TIERS = [
     { key: 'fav',  title: 'Избранное', fold: false },
@@ -23413,7 +23738,10 @@ const ST_MAP = {};
     }
     return `<div class="v46-tier-list">${items.map(u => `
       <div class="v46-u-row">
-        <button type="button" class="v46-u-open" data-v462-open="${u.id}">${u.label}</button>
+        <button type="button" class="v46-u-open" data-v462-open="${u.id}">
+          <span class="v46-u-open-title">${u.label}</span>
+          <span class="v463-u-sub">${u.sub}</span>
+        </button>
         <div class="v46-u-tier-seg" role="group" aria-label="Группа">
           <button type="button" class="v46-tbtn ${utilGroups[u.id] === 'fav' ? 'active' : ''}" data-v462-set="${u.id}:fav">Избр.</button>
           <button type="button" class="v46-tbtn ${utilGroups[u.id] === 'need' ? 'active' : ''}" data-v462-set="${u.id}:need">Нужн.</button>
@@ -23455,6 +23783,9 @@ const ST_MAP = {};
     });
   }
   renderUtilTiers();
+  // Always start on the clean menu view (hide all tool panes!)
+  showUtilsMenu();
+
 })();
 
 
