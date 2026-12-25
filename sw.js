@@ -1,11 +1,15 @@
-const CACHE_NAME = 'personal-hub-v29';
+const CACHE_NAME = 'personal-hub-v30';
 const KEEP_CACHE_PREFIXES = ['ph-dict-ext-'];
 const CORE_ASSETS = [
   './',
   './index.html',
+  './style.css',
+  './app.js',
+  './hub-v48.js',
   './manifest.json',
   './icon.png',
   './wiki-db.json',
+  './dict-core.json',
   './dict-40k.json'
 ];
 
@@ -71,7 +75,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-First with background update for same-origin static assets (wiki-db.json, dict-40k.json, icon, manifest)
+  // Cache-First with background update for same-origin static assets
   event.respondWith(
     caches.open(CACHE_NAME).then(async (cache) => {
       const cached = await cache.match(request, { ignoreSearch: true });
