@@ -1,16 +1,23 @@
-const CACHE_NAME = 'personal-hub-v28';
+const CACHE_NAME = 'personal-hub-v29';
+const KEEP_CACHE_PREFIXES = ['ph-dict-ext-'];
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './icon.png'
+  './icon.png',
+  './wiki-db.json',
+  './dict-40k.json'
 ];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(CORE_ASSETS))
-      .then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then((cache) =>
+      Promise.all(
+        CORE_ASSETS.map((asset) =>
+          cache.add(new Request(asset, { cache: 'reload' })).catch(() => null)
+        )
+      )
+    )
   );
 });
 
@@ -19,7 +26,7 @@ self.addEventListener('activate', (event) => {
     caches.keys()
       .then((keys) => Promise.all(
         keys
-          .filter((key) => key !== CACHE_NAME)
+          .filter((key) => key !== CACHE_NAME && !KEEP_CACHE_PREFIXES.some((p) => key.startsWith(p)))
           .map((key) => caches.delete(key))
       ))
       .then(() => self.clients.claim())
@@ -35,34 +42,57 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // Instant offline-first navigation with background refresh (Stale-While-Revalidate)
   if (request.mode === 'navigate') {
     event.respondWith(
-      fetch(request)
-        .then((response) => {
-          if (response && response.ok) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', copy));
-          }
-          return response;
-        })
-        .catch(() => caches.match('./index.html'))
+      caches.open(CACHE_NAME).then(async (cache) => {
+        const cached = (await cache.match('./index.html', { ignoreSearch: true })) ||
+                       (await cache.match('./', { ignoreSearch: true }));
+        const netPromise = fetch(request)
+          .then((response) => {
+            if (response && response.ok) {
+              cache.put('./index.html', response.clone());
+            }
+            return response;
+          })
+          .catch(() => null);
+
+        if (cached) {
+          event.waitUntil(netPromise);
+          return cached;
+        }
+        const netResp = await netPromise;
+        return netResp || new Response('Офлайн-кэш ещё не готов. Открой приложение один раз с интернетом.', {
+          status: 503,
+          headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+        });
+      })
     );
     return;
   }
 
+  // Cache-First with background update for same-origin static assets (wiki-db.json, dict-40k.json, icon, manifest)
   event.respondWith(
-    caches.match(request).then((cached) => {
-      if (cached) return cached;
-      return fetch(request).then((response) => {
-        if (response && response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
-        }
-        return response;
-      });
+    caches.open(CACHE_NAME).then(async (cache) => {
+      const cached = await cache.match(request, { ignoreSearch: true });
+      const netPromise = fetch(request)
+        .then((response) => {
+          if (response && response.ok) {
+            cache.put(request, response.clone());
+          }
+          return response;
+        })
+        .catch(() => null);
+
+      if (cached) {
+        event.waitUntil(netPromise);
+        return cached;
+      }
+      return (await netPromise) || Response.error();
     })
   );
 });
+
 self.addEventListener('message', (event) => {
   if (event.data && event.data.type === 'SKIP_WAITING') {
     self.skipWaiting();
