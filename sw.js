@@ -1,16 +1,27 @@
-const CACHE_NAME = 'personal-hub-v30';
+const CACHE_NAME = 'personal-hub-v32';
 const KEEP_CACHE_PREFIXES = ['ph-dict-ext-'];
+const IMMUTABLE_DATA = ['/wiki-db.json', '/dict-core.json', '/data/wiki-extra.json', '/data/leisure-db.json', '/data/cheats.json'];
 const CORE_ASSETS = [
   './',
   './index.html',
   './style.css',
   './app.js',
   './hub-v48.js',
+  './hub-v49.js',
+  './hub-v50.js',
   './manifest.json',
   './icon.png',
+  './apple-touch-icon.png',
   './wiki-db.json',
   './dict-core.json',
-  './dict-40k.json'
+  './data/wiki-extra.json',
+  './data/leisure-db.json',
+  './data/cheats.json',
+  './modules/sandbox3d.js',
+  './modules/games.js',
+  './modules/leisure.js',
+  './modules/pcb3d.js',
+  './modules/maps-metro.js'
 ];
 
 self.addEventListener('install', (event) => {
@@ -75,7 +86,21 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-First with background update for same-origin static assets
+  // Pure Cache-First for heavy immutable JSON databases (refreshed on CACHE_NAME bump)
+  if (IMMUTABLE_DATA.some((p) => url.pathname.endsWith(p))) {
+    event.respondWith(
+      caches.open(CACHE_NAME).then(async (cache) => {
+        const cached = await cache.match(request, { ignoreSearch: true });
+        if (cached) return cached;
+        const netResp = await fetch(request).catch(() => null);
+        if (netResp && netResp.ok) cache.put(request, netResp.clone());
+        return netResp || Response.error();
+      })
+    );
+    return;
+  }
+
+  // Cache-First with background update for same-origin static assets & lazy modules
   event.respondWith(
     caches.open(CACHE_NAME).then(async (cache) => {
       const cached = await cache.match(request, { ignoreSearch: true });

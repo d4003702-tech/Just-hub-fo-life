@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#111317" media="(prefers-color-scheme: dark)" id="metaThemeDark">
-<meta name="theme-color" content="#f4f5f7" media="(prefers-color-scheme: light)" id="metaThemeLight">
-<meta name="theme-color" content="#111317" id="metaTheme">
-<script>(function(){try{var r=localStorage.getItem("personal_hub_v8_state");if(r){var s=JSON.parse(r);var t=s.theme==="light"?"light":"dark";document.documentElement.setAttribute("data-theme",t);if(s.accent)document.documentElement.setAttribute("data-accent",s.accent);var c=t==="light"?"#f4f5f7":"#111317";var m=document.getElementById("metaTheme");if(m)m.setAttribute("content",c);}}catch(e){}})();</script>
+<meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)" id="metaThemeDark">
+<meta name="theme-color" content="#f1f4f9" media="(prefers-color-scheme: light)" id="metaThemeLight">
+<meta name="theme-color" content="#0d1016" id="metaTheme">
+<script>(function(){try{var r=localStorage.getItem("personal_hub_v8_state");if(r){var s=JSON.parse(r);var t=(s.theme==="light"||s.theme==="oled")?s.theme:"dark";document.documentElement.setAttribute("data-theme",t);if(s.accent)document.documentElement.setAttribute("data-accent",s.accent);var c=t==="oled"?"#000000":(t==="light"?"#f1f4f9":"#0d1016");var m=document.getElementById("metaTheme");if(m)m.setAttribute("content",c);}}catch(e){}})();</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Личный хаб">
 <title>Личный хаб</title>
 <link rel="manifest" href="./manifest.json">
-<link rel="apple-touch-icon" href="./icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <link rel="icon" type="image/png" href="./icon.png">
 <link rel="stylesheet" href="./style.css">
 </head>
@@ -26,6 +26,9 @@
       <span id="liveTimerChipText">00:00</span>
     </button>
     <div class="top-actions">
+      <button type="button" class="btn btn-sm" id="btnTopSearch" title="Поиск по всему хабу (Ctrl+K)" aria-label="Поиск по всему хабу">
+        <svg class="ic ic-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.2-4.2"/></svg>
+      </button>
       <button class="btn btn-sm" id="btnThemeToggle" title="Переключить тему">
         <svg class="ic ic-sm" viewBox="0 0 24 24" id="themeIcon"></svg>
         <span id="themeLabel">Тёмная</span>
@@ -50,7 +53,7 @@
             <div class="small muted" id="cdLabel">До поездки в Питер</div>
             <div class="countdown-val" id="cdVal">-- дн -- ч</div>
           </div>
-          <div class="seg" role="tablist" aria-label="Цель отсчёта">
+          <div class="seg" id="cdSeg" role="tablist" aria-label="Цель отсчёта">
             <button data-cd="spb" class="active" id="cdBtnSpb">Питер 28.12</button>
             <button data-cd="bday" id="cdBtnBday">ДР 20.01</button>
           </div>
@@ -245,7 +248,7 @@
           <div class="progress"><i id="homeOfpBar" style="width:0%"></i></div>
         </button>
         <button class="stat-tile" data-nav="spb">
-          <span class="small muted">Сборы в Питер</span>
+          <span class="small muted" id="homeSpbTitle">Сборы в Питер</span>
           <span class="stat-num" id="homeSpb">0/0</span>
           <div class="progress"><i id="homeSpbBar" style="width:0%"></i></div>
         </button>
@@ -322,7 +325,7 @@
       <div class="card">
         <div class="between" style="flex-wrap:wrap">
           <div>
-            <div class="card-title">Сборы в Питер (28.12)</div>
+            <div class="card-title" id="spbTitle">Сборы в Питер (28.12)</div>
             <div class="small muted" id="spbProgressText">0 из 0 отмечено</div>
           </div>
           <label class="row small text-2" style="cursor:pointer">
@@ -440,15 +443,30 @@
       <!-- ЗВУК -->
       <div class="tool-pane active card" id="tool-sound">
         <div class="card-head">
-          <span class="card-title">Фоновый звук (Web Audio)</span>
+          <span class="card-title">Микшер шумов (слои и пресеты)</span>
           <button class="btn btn-sm" id="sndMuteBtn">Выключить</button>
         </div>
+        <div class="small muted" style="margin-bottom:6px">Пресеты атмосферы в 1 тап:</div>
+        <div class="row-wrap" id="sndPresets">
+          <button type="button" class="btn btn-sm" data-spreset="train_rain">Поезд в дождь</button>
+          <button type="button" class="btn btn-sm" data-spreset="deep_focus">Глубокий фокус</button>
+          <button type="button" class="btn btn-sm" data-spreset="night_study">Ночная учёба</button>
+          <button type="button" class="btn btn-sm" data-spreset="quiet_car">Тихий вагон</button>
+        </div>
+        <div class="small muted mt-8" style="margin-bottom:6px">Слои (можно включать несколько сразу):</div>
         <div class="row-wrap" id="sndButtons">
           <button class="btn" data-snd="rain">Дождь</button>
           <button class="btn" data-snd="train">Поезд</button>
           <button class="btn" data-snd="brown">Коричневый</button>
           <button class="btn" data-snd="pink">Розовый</button>
           <button class="btn" data-snd="white">Белый</button>
+        </div>
+        <div class="v50-mixer mt-8" id="sndMixerRows">
+          <div class="v50-mrow" data-mlayer="rain"><span>Дождь</span><input type="range" min="0" max="100" value="65" aria-label="Громкость дождя"><span class="snd-mval mono">выкл</span></div>
+          <div class="v50-mrow" data-mlayer="train"><span>Поезд</span><input type="range" min="0" max="100" value="65" aria-label="Громкость поезда"><span class="snd-mval mono">выкл</span></div>
+          <div class="v50-mrow" data-mlayer="brown"><span>Коричневый</span><input type="range" min="0" max="100" value="65" aria-label="Громкость коричневого шума"><span class="snd-mval mono">выкл</span></div>
+          <div class="v50-mrow" data-mlayer="pink"><span>Розовый</span><input type="range" min="0" max="100" value="55" aria-label="Громкость розового шума"><span class="snd-mval mono">выкл</span></div>
+          <div class="v50-mrow" data-mlayer="white"><span>Белый</span><input type="range" min="0" max="100" value="45" aria-label="Громкость белого шума"><span class="snd-mval mono">выкл</span></div>
         </div>
         <div class="grid-2 mt-12">
           <div class="field">
@@ -465,7 +483,12 @@
             </div>
           </div>
         </div>
-        <div class="small muted mt-8" id="sndStatus">Остановлено</div>
+        <div class="between mt-8" style="flex-wrap:wrap;gap:8px">
+          <div class="small muted" id="sndStatus">Остановлено</div>
+          <label class="row small text-2" style="cursor:pointer">
+            <input type="checkbox" id="sndWakeLock"> Не гасить экран
+          </label>
+        </div>
       </div>
 
       <!-- КАЛЬКУЛЯТОР 3D -->
@@ -1577,6 +1600,7 @@
             <span class="small muted">Тема:</span>
             <div class="seg" id="setThemeSeg">
               <button data-settheme="dark">Тёмная</button>
+              <button data-settheme="oled">AMOLED</button>
               <button data-settheme="light">Светлая</button>
             </div>
           </div>
@@ -1593,8 +1617,15 @@
             <input type="checkbox" id="setUiSound"> Звук кликов UI
           </label>
           <label class="row small text-2" style="cursor:pointer">
-            <input type="checkbox" id="setVacation"> Каникулы / без уроков
+            <input type="checkbox" id="setVacation"> Каникулы / без уроков (вручную)
           </label>
+          <div class="v49-vac-row">
+            <span class="small muted">Автоканикулы:</span>
+            <input type="date" id="setVacationFrom" aria-label="Каникулы с">
+            <span class="small muted">—</span>
+            <input type="date" id="setVacationTo" aria-label="Каникулы по">
+            <button type="button" class="btn btn-sm" id="btnVacClear">Сброс</button>
+          </div>
         </div>
       </div>
 
@@ -1621,7 +1652,7 @@
         </div>
         <div class="small muted mt-8" id="lastBackupInfo">Последний бэкап: ещё не делался</div>
         <div class="small muted mt-8" id="offlineStatusInfo">Офлайн-статус: проверка кэша…</div>
-        <div class="small muted mt-8">Версия: <strong class="mono">v4.8.0</strong> · Кэш SW: <span class="mono">personal-hub-v30</span>. Все данные хранятся локально в браузере.</div>
+        <div class="small muted mt-8">Версия: <strong class="mono">v5.0.0</strong> · Кэш SW: <span class="mono">personal-hub-v32</span>. Все данные хранятся локально в браузере.</div>
       </div>
 
       <div class="card mt-12" id="v44ChangelogCard">
@@ -1709,8 +1740,8 @@
             <span>Тренировки, подходы, прогресс и история</span>
           </button>
           <button type="button" class="v33-more-card" data-nav="spb">
-            <strong>Питер</strong>
-            <span>Сборы, чек-лист поездки и заметки</span>
+            <strong>Поездки и сборы</strong>
+            <span>Свои списки, шаблоны, чек-листы и заметки</span>
           </button>
         </div>
 
@@ -2354,5 +2385,7 @@
 
 <script defer src="./app.js"></script>
 <script defer src="./hub-v48.js"></script>
+<script defer src="./hub-v49.js"></script>
+<script defer src="./hub-v50.js"></script>
 </body>
 </html>
