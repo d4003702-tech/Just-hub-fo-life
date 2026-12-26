@@ -1,4 +1,4 @@
-const CACHE_NAME = 'personal-hub-v32';
+const CACHE_NAME = 'personal-hub-v33';
 const KEEP_CACHE_PREFIXES = ['ph-dict-ext-'];
 const IMMUTABLE_DATA = ['/wiki-db.json', '/dict-core.json', '/data/wiki-extra.json', '/data/leisure-db.json', '/data/cheats.json'];
 const CORE_ASSETS = [
@@ -25,6 +25,7 @@ const CORE_ASSETS = [
 ];
 
 self.addEventListener('install', (event) => {
+  self.skipWaiting();
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) =>
       Promise.all(

@@ -3927,7 +3927,7 @@ $('btnDlIcon').addEventListener('click', () => {
   }, 'image/png');
 });
 $('btnDlSw').addEventListener('click', () => {
-  const sw = `const CACHE_NAME = 'personal-hub-v32';
+  const sw = `const CACHE_NAME = 'personal-hub-v33';
 const KEEP_CACHE_PREFIXES = ['ph-dict-ext-'];
 const IMMUTABLE_DATA = ['/wiki-db.json', '/dict-core.json', '/data/wiki-extra.json', '/data/leisure-db.json', '/data/cheats.json'];
 const CORE_ASSETS = [
@@ -4803,6 +4803,14 @@ function loadWikiBase() {
 }
 
 /* === v5.0: V33_WIKI_EXTRA + V34_WIKI_EXTRA moved to data/wiki-extra.json (loaded by loadWikiDb) === */
+let wikiGrade = 'all';
+let wikiSubj = 'all';
+let wikiMode = 'all'; // 'all' | 'fav' | 'pin' | 'repeat' | 'know' | 'custom'
+let wikiLimit = 40;
+let wikiSearchTimer = 0;
+let wikiActiveId = null;
+let wikiEditId = null;
+let wikiLastFilteredIds = [];
 // === Smart Wiki Search Engine (v21): normalization, translit, layout swap, synonyms, fuzzy ===
 function _normWikiText(str) {
   if (!str) return '';
