@@ -529,6 +529,7 @@
      4. UNIFIED GLOBAL SEARCH MODAL (🔍 in topbar — works from ANY tab!)
      ========================================================================= */
   const SEARCH_TOOLS = [
+    { id: 'srs', view: 'srs', t: 'Умные карточки SRS (Anki · 5 мин)', k: 'карточки anki srs повторение слова вики память экзамен' },
     { id: 'spb', view: 'spb', t: 'Поездки и сборы', k: 'питер сборы вещи рюкзак чеклист поезд' },
     { id: 'ofp', view: 'ofp', t: 'ОФП и таймер отдыха', k: 'тренировка отжимания приседания планка спорт' },
     { id: 'worldmap', view: 'worldmap', t: 'Карта мира, СПб и Метро', k: 'карта метро станции питер смоленск маршрут' },
@@ -615,6 +616,8 @@
       }));
     }
     bg.classList.remove('hidden');
+    if (api.loadLeisureData) api.loadLeisureData().then(() => { if (!bg.classList.contains('hidden')) runUnifiedSearch(); });
+    if (api.loadCheatsData) api.loadCheatsData().then(() => { if (!bg.classList.contains('hidden')) runUnifiedSearch(); });
     runUnifiedSearch();
     setTimeout(() => $('v49SearchInput').focus(), 40);
   }
@@ -638,7 +641,8 @@
       resEl.querySelectorAll('[data-sq]').forEach(btn => btn.addEventListener('click', () => {
         const tl = quick[Number(btn.dataset.sq)];
         closeSearchModal();
-        if (tl.tool) { api.setTool(tl.tool); api.setView('tools'); }
+        if (tl.view === 'srs' && window.__PH_OPEN_SRS) window.__PH_OPEN_SRS();
+        else if (tl.tool) { api.setTool(tl.tool); api.setView('tools'); }
         else api.setView(tl.view);
         api.playClick();
       }));
@@ -658,7 +662,8 @@
             title: tl.t,
             sub: '',
             act: () => {
-              if (tl.tool) { api.setTool(tl.tool); api.setView('tools'); }
+              if (tl.view === 'srs' && window.__PH_OPEN_SRS) window.__PH_OPEN_SRS();
+              else if (tl.tool) { api.setTool(tl.tool); api.setView('tools'); }
               else api.setView(tl.view);
             }
           });

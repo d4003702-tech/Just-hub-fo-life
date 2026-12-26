@@ -1,20 +1,72 @@
 {
   "name": "Личный хаб",
   "short_name": "Личный хаб",
-  "description": "Быстрый офлайн-PWA: трекер ОФП, сборы в поездку, учебные инструменты, генератор шумов, мини-игра «Схема» и 3D-песочница.",
+  "description": "Быстрый офлайн-PWA: поездки и сборы, ОФП, микшер шумов, умные карточки SRS, Вики, метро СПб и 3D.",
   "lang": "ru",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#111317",
+  "background_color": "#000000",
   "theme_color": "#111317",
   "icons": [
+    {
+      "src": "./apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
     {
       "src": "./icon.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Поездки и сборы",
+      "short_name": "Сборы",
+      "url": "./index.html#spb",
+      "icons": [
+        {
+          "src": "./apple-touch-icon.png",
+          "sizes": "180x180"
+        }
+      ]
+    },
+    {
+      "name": "ОФП и таймер отдыха",
+      "short_name": "ОФП",
+      "url": "./index.html#ofp",
+      "icons": [
+        {
+          "src": "./apple-touch-icon.png",
+          "sizes": "180x180"
+        }
+      ]
+    },
+    {
+      "name": "Карта и метро СПб",
+      "short_name": "Метро",
+      "url": "./index.html#worldmap",
+      "icons": [
+        {
+          "src": "./apple-touch-icon.png",
+          "sizes": "180x180"
+        }
+      ]
+    },
+    {
+      "name": "Микшер шумов",
+      "short_name": "Шум",
+      "url": "./index.html#sound",
+      "icons": [
+        {
+          "src": "./apple-touch-icon.png",
+          "sizes": "180x180"
+        }
+      ]
     }
   ]
 }

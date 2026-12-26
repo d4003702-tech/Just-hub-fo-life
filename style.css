@@ -4628,3 +4628,183 @@ body.v49-has-minibar main {
   gap: 6px;
   flex-shrink: 0;
 }
+
+
+/* === v5.0.0: AMOLED Pure-Black Theme, Multi-Layer Mixer, Edge-Swipe Back, SRS Flashcards, Gist Sync === */
+[data-theme="oled"] {
+  --bg: #000000;
+  --bg-elev: #06070a;
+  --card: #0a0c10;
+  --card-2: #12151c;
+  --border: #1d222c;
+  --border-2: #2b3342;
+  --text: #f1f4f9;
+  --text-2: #a8b0be;
+  --muted: #70798a;
+  --danger: #e55353;
+  --ok: #38a169;
+  --warn: #d69e2e;
+  --bronze: #c07a45;
+  --silver: #a8b2be;
+  --gold: #d4a63a;
+  --plat: #6aa9e9;
+  --canvas-bg: #000000;
+}
+[data-theme="oled"] .topbar,
+[data-theme="oled"] .bnav {
+  background: rgba(0, 0, 0, 0.92);
+  border-color: #181d26;
+}
+[data-theme="oled"] .v49-minibar {
+  background: rgba(8, 10, 14, 0.94);
+  border-color: #262e3d;
+}
+[data-theme="oled"] .modal,
+[data-theme="oled"] .ls-modal {
+  background: #0a0c10;
+  border-color: #232a37;
+}
+
+/* Multi-Layer Sound Mixer */
+.v50-mixer {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--card-2);
+}
+.v50-mrow {
+  display: grid;
+  grid-template-columns: 92px 1fr 40px;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.v50-mrow.active {
+  color: var(--text);
+  font-weight: 600;
+}
+.v50-mrow input[type="range"] {
+  width: 100%;
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+.snd-mval {
+  text-align: right;
+  font-size: 11.5px;
+}
+
+/* iOS Left-Edge Swipe-Back Pill */
+.v50-swipe-ind {
+  position: fixed;
+  left: 0;
+  top: 50%;
+  z-index: 95;
+  width: 40px;
+  height: 52px;
+  border-radius: 0 26px 26px 0;
+  background: color-mix(in srgb, var(--card) 92%, transparent);
+  border: 1px solid var(--border-2);
+  border-left: 0;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(-44px, -50%, 0);
+  transition: opacity 120ms ease, background 120ms ease, color 120ms ease;
+  box-shadow: 4px 4px 16px rgba(0, 0, 0, 0.3);
+}
+.v50-swipe-ind.show { opacity: 1; }
+.v50-swipe-ind.ready {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-fg);
+}
+
+/* Backup Reminder Card */
+.v50-brem {
+  border-color: var(--warn);
+}
+
+/* Smart SRS Flashcards Modal */
+.v50-srs-modal {
+  max-width: 460px;
+  width: 100%;
+}
+.v50-srs-card {
+  min-height: 185px;
+  padding: 18px 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-2);
+  background: var(--card-2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+}
+.v50-srs-card.flipped {
+  border-color: var(--accent);
+}
+.v50-srs-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+.v50-srs-front {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.3;
+}
+.v50-srs-divider {
+  width: 48px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--border-2);
+  margin: 12px 0;
+}
+.v50-srs-back {
+  font-size: 16px;
+  color: var(--text);
+  line-height: 1.45;
+}
+.v50-srs-rates {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.v50-srs-rates button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 4px;
+  min-height: 48px;
+  gap: 2px;
+}
+.v50-srs-rates small {
+  font-size: 10.5px;
+  opacity: 0.85;
+}
+.v50-btn-ok {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: #fff;
+}
+.v50-srs-done {
+  text-align: center;
+  padding: 22px 10px;
+}

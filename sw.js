@@ -1,6 +1,6 @@
-const CACHE_NAME = 'personal-hub-v31';
+const CACHE_NAME = 'personal-hub-v32';
 const KEEP_CACHE_PREFIXES = ['ph-dict-ext-'];
-const IMMUTABLE_DATA = ['/wiki-db.json', '/dict-core.json'];
+const IMMUTABLE_DATA = ['/wiki-db.json', '/dict-core.json', '/data/wiki-extra.json', '/data/leisure-db.json', '/data/cheats.json'];
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -8,10 +8,20 @@ const CORE_ASSETS = [
   './app.js',
   './hub-v48.js',
   './hub-v49.js',
+  './hub-v50.js',
   './manifest.json',
   './icon.png',
+  './apple-touch-icon.png',
   './wiki-db.json',
-  './dict-core.json'
+  './dict-core.json',
+  './data/wiki-extra.json',
+  './data/leisure-db.json',
+  './data/cheats.json',
+  './modules/sandbox3d.js',
+  './modules/games.js',
+  './modules/leisure.js',
+  './modules/pcb3d.js',
+  './modules/maps-metro.js'
 ];
 
 self.addEventListener('install', (event) => {
@@ -90,7 +100,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-First with background update for same-origin static assets
+  // Cache-First with background update for same-origin static assets & lazy modules
   event.respondWith(
     caches.open(CACHE_NAME).then(async (cache) => {
       const cached = await cache.match(request, { ignoreSearch: true });
