@@ -1,16 +1,17 @@
-const CACHE_NAME = 'personal-hub-v30';
+const CACHE_NAME = 'personal-hub-v31';
 const KEEP_CACHE_PREFIXES = ['ph-dict-ext-'];
+const IMMUTABLE_DATA = ['/wiki-db.json', '/dict-core.json'];
 const CORE_ASSETS = [
   './',
   './index.html',
   './style.css',
   './app.js',
   './hub-v48.js',
+  './hub-v49.js',
   './manifest.json',
   './icon.png',
   './wiki-db.json',
-  './dict-core.json',
-  './dict-40k.json'
+  './dict-core.json'
 ];
 
 self.addEventListener('install', (event) => {
@@ -70,6 +71,20 @@ self.addEventListener('fetch', (event) => {
           status: 503,
           headers: { 'Content-Type': 'text/plain; charset=utf-8' }
         });
+      })
+    );
+    return;
+  }
+
+  // Pure Cache-First for heavy immutable JSON databases (refreshed on CACHE_NAME bump)
+  if (IMMUTABLE_DATA.some((p) => url.pathname.endsWith(p))) {
+    event.respondWith(
+      caches.open(CACHE_NAME).then(async (cache) => {
+        const cached = await cache.match(request, { ignoreSearch: true });
+        if (cached) return cached;
+        const netResp = await fetch(request).catch(() => null);
+        if (netResp && netResp.ok) cache.put(request, netResp.clone());
+        return netResp || Response.error();
       })
     );
     return;

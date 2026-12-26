@@ -197,6 +197,16 @@ function createDefaultState() {
     cheatTab: 'alg',
     customStats: [],
     vacationMode: false,
+    vacationFrom: '2026-12-26',
+    vacationTo: '2027-01-11',
+    travelMode: false,
+    soundWakeLock: false,
+    countdowns: [
+      { id: 'spb', title: 'Питер 28.12', label: 'До поездки в Питер', date: '2026-12-28', annual: false },
+      { id: 'bday', title: 'ДР 20.01', label: 'До дня рождения', date: '2027-01-20', annual: true }
+    ],
+    activeTripId: 'spb',
+    trips: null,
     calTasks: {},
     spbCatFilter: 'all',
     refQuery: '',
@@ -268,6 +278,13 @@ function loadState() {
       sleepLog: Array.isArray(p.sleepLog) ? p.sleepLog : [],
       customStats: Array.isArray(p.customStats) ? p.customStats : [],
       vacationMode: Boolean(p.vacationMode),
+      vacationFrom: typeof p.vacationFrom === 'string' ? p.vacationFrom : d.vacationFrom,
+      vacationTo: typeof p.vacationTo === 'string' ? p.vacationTo : d.vacationTo,
+      travelMode: Boolean(p.travelMode),
+      soundWakeLock: Boolean(p.soundWakeLock),
+      countdowns: Array.isArray(p.countdowns) && p.countdowns.length ? p.countdowns : d.countdowns,
+      activeTripId: typeof p.activeTripId === 'string' && p.activeTripId ? p.activeTripId : 'spb',
+      trips: Array.isArray(p.trips) && p.trips.length ? p.trips : null,
       calTasks: p.calTasks && typeof p.calTasks === 'object' && !Array.isArray(p.calTasks) ? p.calTasks : {},
       homeCollapsed: p.homeCollapsed && typeof p.homeCollapsed === 'object' ? p.homeCollapsed : {},
       homeOrder: normalizeHomeOrder(p.homeOrder),
@@ -605,7 +622,20 @@ function applyTheme() {
   qsa('#accentDots button').forEach(b => b.classList.toggle('active', b.dataset.setaccent === state.accent));
   $('setUiSound').checked = !!state.uiSound;
   if ($('setVacation')) $('setVacation').checked = !!state.vacationMode;
+  if ($('setVacationFrom')) $('setVacationFrom').value = state.vacationFrom || '';
+  if ($('setVacationTo')) $('setVacationTo').value = state.vacationTo || '';
+  if ($('sndWakeLock')) $('sndWakeLock').checked = !!state.soundWakeLock;
   if (typeof s3d !== 'undefined' && s3d.active) s3d.draw();
+}
+function isVacationNow(dateStr) {
+  if (state.vacationMode) return true;
+  const d = dateStr || todayKey();
+  const from = String(state.vacationFrom || '').trim();
+  const to = String(state.vacationTo || '').trim();
+  if (from && to) return d >= from && d <= to;
+  if (from) return d >= from;
+  if (to) return d <= to;
+  return false;
 }
 $('btnThemeToggle').addEventListener('click', () => {
   state.theme = state.theme === 'dark' ? 'light' : 'dark';
@@ -625,8 +655,37 @@ if ($('setVacation')) {
     state.vacationMode = e.target.checked;
     saveState();
     renderSchedule();
+    renderNowContext();
     playClick();
-    toast(state.vacationMode ? 'Режим каникул включён' : 'Расписание снова показано');
+    toast(state.vacationMode ? 'Режим каникул включён' : 'Расписание обновлено');
+  });
+}
+['setVacationFrom', 'setVacationTo'].forEach(id => {
+  const el = $(id);
+  if (!el) return;
+  el.addEventListener('change', e => {
+    if (id === 'setVacationFrom') state.vacationFrom = e.target.value || '';
+    else state.vacationTo = e.target.value || '';
+    saveState();
+    renderSchedule();
+    renderNowContext();
+    playClick();
+    toast('Даты каникул сохранены');
+  });
+});
+if ($('btnVacClear')) {
+  $('btnVacClear').addEventListener('click', () => {
+    state.vacationMode = false;
+    state.vacationFrom = '';
+    state.vacationTo = '';
+    if ($('setVacation')) $('setVacation').checked = false;
+    if ($('setVacationFrom')) $('setVacationFrom').value = '';
+    if ($('setVacationTo')) $('setVacationTo').value = '';
+    saveState();
+    renderSchedule();
+    renderNowContext();
+    playClick();
+    toast('Каникулы сброшены', 'Расписание активно');
   });
 }
 
@@ -697,26 +756,68 @@ const VIEW_ORDER = ['home', 'ofp', 'spb', 'tools', '3d', 'wiki', 'ref'];
 })();
 
 /* ---------- Home: Countdown, Weather, Focus ---------- */
+const CD_MONTHS_GEN = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
 function nextAnnualDate(month, day) {
   const now = new Date();
   let t = new Date(now.getFullYear(), month - 1, day, 0, 0, 0);
   if (t.getTime() <= now.getTime()) t = new Date(now.getFullYear() + 1, month - 1, day, 0, 0, 0);
   return t;
 }
-function renderCountdown() {
-  const isSpb = state.cdTarget === 'spb';
-  const target = isSpb ? nextAnnualDate(12, 28) : nextAnnualDate(1, 20);
-  const diff = Math.max(0, target.getTime() - Date.now());
-  const days = Math.floor(diff / 86400000);
-  const hours = Math.floor((diff % 86400000) / 3600000);
-  $('cdLabel').textContent = isSpb ? 'До поездки в Питер' : 'До дня рождения';
-  $('cdVal').textContent = `${days} дн ${hours} ч`;
-  $('cdSub').textContent = `${isSpb ? '28 декабря' : '20 января'} ${target.getFullYear()}`;
-  $('cdBtnSpb').classList.toggle('active', isSpb);
-  $('cdBtnBday').classList.toggle('active', !isSpb);
+function parseIsoLocalDate(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+  if (!m) return null;
+  return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 0, 0, 0);
 }
-$('cdBtnSpb').addEventListener('click', () => { state.cdTarget = 'spb'; saveState(); renderCountdown(); playClick(); });
-$('cdBtnBday').addEventListener('click', () => { state.cdTarget = 'bday'; saveState(); renderCountdown(); playClick(); });
+function ensureCountdowns() {
+  if (!Array.isArray(state.countdowns) || !state.countdowns.length) {
+    state.countdowns = [
+      { id: 'spb', title: 'Питер 28.12', label: 'До поездки в Питер', date: '2026-12-28', annual: false },
+      { id: 'bday', title: 'ДР 20.01', label: 'До дня рождения', date: '2027-01-20', annual: true }
+    ];
+  }
+  return state.countdowns;
+}
+function renderCountdown() {
+  const list = ensureCountdowns();
+  let cur = list.find(x => x.id === state.cdTarget) || list[0];
+  if (cur && cur.id !== state.cdTarget) state.cdTarget = cur.id;
+  const seg = $('cdSeg');
+  if (seg) {
+    seg.innerHTML = list.map(ev =>
+      `<button type="button" data-cd="${esc(ev.id)}" class="${ev.id === cur.id ? 'active' : ''}">${esc(ev.title)}</button>`
+    ).join('') + `<button type="button" id="cdManageBtn" class="cd-manage-btn" title="Настроить события и отсчёты" aria-label="Настроить события">+</button>`;
+    qsa('[data-cd]', seg).forEach(b => b.addEventListener('click', () => {
+      state.cdTarget = b.dataset.cd;
+      saveState();
+      renderCountdown();
+      playClick();
+    }));
+  }
+  const parsed = parseIsoLocalDate(cur.date);
+  let target = parsed || nextAnnualDate(12, 28);
+  const now = new Date();
+  const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0);
+  if (cur.annual && parsed) {
+    target = nextAnnualDate(parsed.getMonth() + 1, parsed.getDate());
+  }
+  const diffMs = target.getTime() - Date.now();
+  const dayDiff = Math.round((new Date(target.getFullYear(), target.getMonth(), target.getDate()).getTime() - todayStart.getTime()) / 86400000);
+  const lbl = cur.label || ('До: ' + cur.title);
+  $('cdLabel').textContent = lbl;
+  if (dayDiff === 0) {
+    $('cdVal').textContent = 'Сегодня!';
+  } else if (diffMs > 0) {
+    const days = Math.floor(diffMs / 86400000);
+    const hours = Math.floor((diffMs % 86400000) / 3600000);
+    const mins = Math.floor((diffMs % 3600000) / 60000);
+    $('cdVal').textContent = days > 0 ? `${days} дн ${hours} ч` : `${hours} ч ${mins} м`;
+  } else {
+    const ago = Math.max(1, Math.abs(dayDiff));
+    $('cdVal').textContent = `Прошло ${ago} дн.`;
+  }
+  $('cdSub').textContent = `${target.getDate()} ${CD_MONTHS_GEN[target.getMonth()]} ${target.getFullYear()}${cur.annual ? ' · ежегодно' : ''}`;
+  document.dispatchEvent(new CustomEvent('ph:countdown-rendered', { detail: { active: cur } }));
+}
 $('btnBored').addEventListener('click', () => {
   unlock('anti_bored');
   const picks = [
@@ -900,7 +1001,7 @@ function renderNowContext() {
     const wTxt = w && typeof w.temp === 'number' ? `Погода: ${Math.round(w.temp)}°C.` : 'Погода: нажми «Обновить» выше.';
     const dow = now.getDay();
     let schedTxt = '';
-    if (todayStr < '2026-12-26' && dow >= 1 && dow <= 5) {
+    if (!isVacationNow(todayStr) && dow >= 1 && dow <= 5) {
       const lessons = (state.schedule && state.schedule[dow]) || '';
       const firstLine = lessons.split('\n').map(s => s.trim()).filter(Boolean)[0];
       schedTxt = firstLine ? ` Первый урок: ${firstLine}.` : ' Расписание на сегодня можно заполнить ниже.';
@@ -1058,7 +1159,7 @@ function matchCheatSubject(name) {
   return null;
 }
 function getSchedProgress(now) {
-  if (state.vacationMode || todayKey() >= '2026-12-26') return null;
+  if (isVacationNow()) return null;
   const dow = now.getDay();
   if (dow < 1 || dow > 5) return null;
   const raw = (state.schedule && state.schedule[dow]) || '';
@@ -1075,8 +1176,7 @@ function getSchedProgress(now) {
   return null;
 }
 function getSchedCheatTarget(now) {
-  if (state.vacationMode) return null;
-  if (todayKey() >= '2026-12-26') return null;
+  if (isVacationNow()) return null;
   const dow = now.getDay();
   if (dow < 1 || dow > 5) return null;
   const raw = (state.schedule && state.schedule[dow]) || '';
@@ -1097,7 +1197,7 @@ function renderSchedule(overrideNow) {
   const card = $('scheduleCard');
   if (!card) return;
   const now = overrideNow instanceof Date ? overrideNow : new Date();
-  const hidden = Boolean(state.vacationMode) || todayKey() >= '2026-12-26';
+  const hidden = isVacationNow();
   card.classList.toggle('hidden', hidden);
   const st = $('schedStatus');
   if (st) st.textContent = hidden ? '' : getSchedStatus(now);
@@ -1149,7 +1249,7 @@ let activeSchedDay = (() => {
   const d = new Date().getDay();
   return d >= 1 && d <= 5 ? d : 1;
 })();
-const SCHED_LABELS = { 1: 'ПН', 2: 'ВТ', 3: 'СР', 4: 'ЧТ', 5: 'ПТ' }; const BELL_SCHEDULE = [{start:510,end:550,label:'08:30–09:10'},{start:560,end:600,label:'09:20–10:00'},{start:620,end:660,label:'10:20–11:00'},{start:680,end:720,label:'11:20–12:00'},{start:730,end:770,label:'12:10–12:50'},{start:790,end:830,label:'13:10–13:50'},{start:840,end:880,label:'14:00–14:40'}]; function getSchedStatus(now) { if (todayKey() >= '2026-12-26') return ''; const dow = now.getDay(); if (dow < 1 || dow > 5) return ''; const raw = (state.schedule && state.schedule[dow]) || ''; const lessons = raw.split(String.fromCharCode(10)).map(s => s.trim()).filter(Boolean); const count = Math.min(lessons.length || BELL_SCHEDULE.length, BELL_SCHEDULE.length); const mins = now.getHours() * 60 + now.getMinutes(); if (mins < BELL_SCHEDULE[0].start) return 'Первый урок в 08:30'; for (let i = 0; i < count; i++) { const b = BELL_SCHEDULE[i]; if (mins >= b.start && mins < b.end) return 'Сейчас ' + (i + 1) + ' урок · до звонка ' + (b.end - mins) + ' мин'; if (i < count - 1 && mins >= b.end && mins < BELL_SCHEDULE[i + 1].start) return 'Перемена · до ' + (i + 2) + ' урока ' + (BELL_SCHEDULE[i + 1].start - mins) + ' мин'; } return 'Уроки закончились'; } function renderSchedBellList(day) { const list = $('schedBellList'); if (!list) return; const raw = (state.schedule && state.schedule[day]) || ''; const lessons = raw.split(String.fromCharCode(10)).map(s => s.trim()).filter(Boolean); list.innerHTML = ''; lessons.forEach((name, i) => { const row = document.createElement('div'); row.className = 'sched-row'; const num = document.createElement('span'); num.className = 'muted'; num.textContent = (i + 1) + '.'; const title = document.createElement('span'); title.className = 'sched-name'; title.textContent = name; row.append(num, title); if (BELL_SCHEDULE[i]) { const time = document.createElement('span'); time.className = 'muted sched-time'; time.textContent = BELL_SCHEDULE[i].label; row.appendChild(time); } list.appendChild(row); }); }
+const SCHED_LABELS = { 1: 'ПН', 2: 'ВТ', 3: 'СР', 4: 'ЧТ', 5: 'ПТ' }; const BELL_SCHEDULE = [{start:510,end:550,label:'08:30–09:10'},{start:560,end:600,label:'09:20–10:00'},{start:620,end:660,label:'10:20–11:00'},{start:680,end:720,label:'11:20–12:00'},{start:730,end:770,label:'12:10–12:50'},{start:790,end:830,label:'13:10–13:50'},{start:840,end:880,label:'14:00–14:40'}]; function getSchedStatus(now) { if (isVacationNow()) return ''; const dow = now.getDay(); if (dow < 1 || dow > 5) return ''; const raw = (state.schedule && state.schedule[dow]) || ''; const lessons = raw.split(String.fromCharCode(10)).map(s => s.trim()).filter(Boolean); const count = Math.min(lessons.length || BELL_SCHEDULE.length, BELL_SCHEDULE.length); const mins = now.getHours() * 60 + now.getMinutes(); if (mins < BELL_SCHEDULE[0].start) return 'Первый урок в 08:30'; for (let i = 0; i < count; i++) { const b = BELL_SCHEDULE[i]; if (mins >= b.start && mins < b.end) return 'Сейчас ' + (i + 1) + ' урок · до звонка ' + (b.end - mins) + ' мин'; if (i < count - 1 && mins >= b.end && mins < BELL_SCHEDULE[i + 1].start) return 'Перемена · до ' + (i + 2) + ' урока ' + (BELL_SCHEDULE[i + 1].start - mins) + ' мин'; } return 'Уроки закончились'; } function renderSchedBellList(day) { const list = $('schedBellList'); if (!list) return; const raw = (state.schedule && state.schedule[day]) || ''; const lessons = raw.split(String.fromCharCode(10)).map(s => s.trim()).filter(Boolean); list.innerHTML = ''; lessons.forEach((name, i) => { const row = document.createElement('div'); row.className = 'sched-row'; const num = document.createElement('span'); num.className = 'muted'; num.textContent = (i + 1) + '.'; const title = document.createElement('span'); title.className = 'sched-name'; title.textContent = name; row.append(num, title); if (BELL_SCHEDULE[i]) { const time = document.createElement('span'); time.className = 'muted sched-time'; time.textContent = BELL_SCHEDULE[i].label; row.appendChild(time); } list.appendChild(row); }); }
 function updateSchedDay(day) {
   activeSchedDay = day;
   $('schedDayLabel').textContent = SCHED_LABELS[day] || 'ПН';
@@ -1241,42 +1341,67 @@ function renderHomeStats() {
 }
 
 /* ---------- OFP ---------- */
-let restSec = 60, restLeft = 60, restInt = 0, restPaused = false;
+let restSec = 60, restLeft = 60, restInt = 0, restPaused = false, restEndTs = 0;
 function fmtSec(s) {
-  const m = Math.floor(s / 60), r = s % 60;
+  const cl = Math.max(0, Math.floor(s));
+  const m = Math.floor(cl / 60), r = cl % 60;
   return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
 }
 function updateTimerUI() {
   const el = $('ofpTimer');
-  el.textContent = fmtSec(restLeft);
-  el.classList.toggle('running', restInt !== 0 && !restPaused);
+  if (el) {
+    el.textContent = fmtSec(restLeft);
+    el.classList.toggle('running', restInt !== 0 && !restPaused);
+  }
+  if (typeof syncWakeLock === 'function') syncWakeLock();
 }
 function stopRestTimer(resetToBase = true) {
   if (restInt) { clearInterval(restInt); restInt = 0; }
   restPaused = false;
+  restEndTs = 0;
   if (resetToBase) restLeft = restSec;
+  updateTimerUI();
+}
+function tickRestTimer() {
+  if (!restInt || restPaused || !restEndTs) return;
+  const rem = Math.ceil((restEndTs - Date.now()) / 1000);
+  if (rem <= 0) {
+    restLeft = 0;
+    stopRestTimer(false);
+    playBeep(740, 0.16, 0.08);
+    setTimeout(() => playBeep(880, 0.2, 0.08), 180);
+    if (navigator.vibrate) try { navigator.vibrate([120, 80, 120]); } catch (e) {}
+    toast('Отдых окончен', 'Можно начинать следующий подход');
+    unlock('timer_done');
+    return;
+  }
+  if (rem !== restLeft) {
+    restLeft = rem;
+    updateTimerUI();
+  }
+}
+function toggleRestPause() {
+  if (!restInt) {
+    if (restLeft > 0) startRestTimer(restLeft);
+    return;
+  }
+  if (!restPaused) {
+    restLeft = Math.max(1, Math.ceil((restEndTs - Date.now()) / 1000));
+    restPaused = true;
+    restEndTs = 0;
+  } else {
+    restPaused = false;
+    restEndTs = Date.now() + restLeft * 1000;
+  }
   updateTimerUI();
 }
 function startRestTimer(sec) {
   stopRestTimer(false);
   restSec = sec; restLeft = sec; restPaused = false;
+  restEndTs = Date.now() + sec * 1000;
   qsa('[data-rest]').forEach(b => b.classList.toggle('active', Number(b.dataset.rest) === sec));
   updateTimerUI();
-  restInt = setInterval(() => {
-    if (restPaused) return;
-    restLeft -= 1;
-    if (restLeft <= 0) {
-      restLeft = 0;
-      stopRestTimer(false);
-      playBeep(740, 0.16, 0.08);
-      setTimeout(() => playBeep(880, 0.2, 0.08), 180);
-      if (navigator.vibrate) try { navigator.vibrate([120, 80, 120]); } catch (e) {}
-      toast('Отдых окончен', 'Можно начинать следующий подход');
-      unlock('timer_done');
-      return;
-    }
-    updateTimerUI();
-  }, 1000);
+  restInt = setInterval(tickRestTimer, 250);
 }
 qsa('[data-rest]').forEach(b => b.addEventListener('click', () => { startRestTimer(Number(b.dataset.rest)); playClick(); }));
 $('ofpTimerStop').addEventListener('click', () => { stopRestTimer(true); playClick(); });
@@ -1284,8 +1409,7 @@ let lastTap = 0;
 $('ofpTimer').addEventListener('click', () => {
   const now = Date.now();
   if (now - lastTap < 350) {
-    if (!restInt && restLeft > 0) startRestTimer(restLeft);
-    else { restPaused = !restPaused; updateTimerUI(); }
+    toggleRestPause();
   }
   lastTap = now;
 });
@@ -1370,9 +1494,9 @@ $('btnOfpReset').addEventListener('click', () => {
 /* ---------- SPB Packing ---------- */
 function renderSpb() {
   const catSel = $('spbAddCat');
-  if (!catSel.options.length) {
-    catSel.innerHTML = state.spbItems.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');
-  }
+  const prevCat = catSel.value;
+  catSel.innerHTML = state.spbItems.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');
+  if (prevCat && state.spbItems.some(c => c.id === prevCat)) catSel.value = prevCat;
   $('spbHideDone').checked = !!state.spbHideDone;
   $('spbNotes').value = state.spbNotes || '';
 
@@ -1574,18 +1698,127 @@ $('btnToggleToolFav').addEventListener('click', () => {
   playClick();
 });
 
-/* ---------- Sound Generator (Web Audio) ---------- */
-let sndCtx = null, sndGain = null, sndSrc = null, sndFilter = null, sndLfo = null, sndActive = '', sleepTimer = 0;
+/* ---------- Sound Generator (Web Audio + Media Session API) ---------- */
+const SND_ORDER = ['rain', 'train', 'brown', 'pink', 'white'];
+const SND_NAMES = { rain: 'Дождь', train: 'Поезд', brown: 'Коричневый шум', pink: 'Розовый шум', white: 'Белый шум' };
+let sndCtx = null, sndGain = null, sndSrc = null, sndFilter = null, sndLfo = null, sndActive = '', sndLastType = 'rain';
+let sleepInt = 0, sleepEndTs = 0;
+let sndBridgeEl = null, sndBridgeUrl = '';
+
+function ensureSilentBridgeAudio() {
+  if (sndBridgeEl) return sndBridgeEl;
+  try {
+    // 1-second 8kHz mono silent PCM WAV so iOS Safari exposes Lock Screen / Dynamic Island controls
+    const numSamples = 8000;
+    const buf = new ArrayBuffer(44 + numSamples * 2);
+    const v = new DataView(buf);
+    const ws = (off, s) => { for (let i = 0; i < s.length; i++) v.setUint8(off + i, s.charCodeAt(i)); };
+    ws(0, 'RIFF'); v.setUint32(4, 36 + numSamples * 2, true); ws(8, 'WAVE');
+    ws(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, 8000, true); v.setUint32(28, 16000, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+    ws(36, 'data'); v.setUint32(40, numSamples * 2, true);
+    sndBridgeUrl = URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
+    sndBridgeEl = document.createElement('audio');
+    sndBridgeEl.src = sndBridgeUrl;
+    sndBridgeEl.loop = true;
+    sndBridgeEl.setAttribute('playsinline', '');
+    sndBridgeEl.setAttribute('webkit-playsinline', '');
+    sndBridgeEl.preload = 'auto';
+    sndBridgeEl.volume = 0.01;
+    sndBridgeEl.addEventListener('pause', () => {
+      if (sndActive && document.hidden) stopSound();
+    });
+  } catch (e) { sndBridgeEl = null; }
+  return sndBridgeEl;
+}
+
+function updateSoundMediaSession(type) {
+  if (!('mediaSession' in navigator)) return;
+  try {
+    if (!type) {
+      navigator.mediaSession.playbackState = 'none';
+      return;
+    }
+    const title = SND_NAMES[type] || 'Фоновый шум';
+    const artUrl = new URL('./icon.png', location.href).href;
+    if (typeof MediaMetadata === 'function') {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title,
+        artist: 'Личный хаб · Фоновый шум',
+        album: 'Офлайн-генератор',
+        artwork: [{ src: artUrl, sizes: '512x512', type: 'image/png' }]
+      });
+    }
+    navigator.mediaSession.playbackState = 'playing';
+    const cycleSound = (dir) => {
+      const idx = SND_ORDER.indexOf(sndActive || sndLastType || 'rain');
+      const next = SND_ORDER[(idx + dir + SND_ORDER.length) % SND_ORDER.length];
+      playSound(next, true);
+    };
+    navigator.mediaSession.setActionHandler('play', () => {
+      if (!sndActive) playSound(sndLastType || 'rain', true);
+    });
+    navigator.mediaSession.setActionHandler('pause', () => { stopSound(); });
+    navigator.mediaSession.setActionHandler('stop', () => { stopSound(); clearSleepTimer(); });
+    navigator.mediaSession.setActionHandler('nexttrack', () => cycleSound(1));
+    navigator.mediaSession.setActionHandler('previoustrack', () => cycleSound(-1));
+  } catch (e) {}
+}
+
+function updateSoundStatusUI() {
+  const st = $('sndStatus');
+  if (!st) return;
+  if (!sndActive) {
+    st.textContent = 'Остановлено';
+    return;
+  }
+  const base = `Играет: ${SND_NAMES[sndActive] || sndActive}`;
+  if (sleepEndTs > Date.now()) {
+    const rem = Math.max(0, Math.ceil((sleepEndTs - Date.now()) / 1000));
+    st.textContent = `${base} · сон через ${fmtSec(rem)}`;
+  } else {
+    st.textContent = base;
+  }
+}
+
+function clearSleepTimer() {
+  if (sleepInt) { clearInterval(sleepInt); sleepInt = 0; }
+  sleepEndTs = 0;
+  qsa('[data-sleep]').forEach(x => x.classList.remove('active'));
+  updateSoundStatusUI();
+}
+
+function tickSleepTimer() {
+  if (!sleepEndTs) return;
+  const remMs = sleepEndTs - Date.now();
+  if (remMs <= 0) {
+    clearSleepTimer();
+    stopSound();
+    toast('Звук остановлен по таймеру');
+    return;
+  }
+  if (sndGain && sndActive) {
+    const baseGain = (Number($('sndVol').value) / 100) * 0.35;
+    const fade = remMs < 15000 ? Math.max(0.01, remMs / 15000) : 1;
+    sndGain.gain.value = baseGain * fade;
+  }
+  updateSoundStatusUI();
+}
+
 function stopSound() {
   if (sndSrc) { try { sndSrc.stop(); } catch (e) {} sndSrc.disconnect(); sndSrc = null; }
   if (sndLfo) { try { sndLfo.stop(); } catch (e) {} sndLfo.disconnect(); sndLfo = null; }
   if (sndFilter) { sndFilter.disconnect(); sndFilter = null; }
+  if (sndBridgeEl) { try { sndBridgeEl.pause(); } catch (e) {} }
   sndActive = '';
   qsa('#sndButtons button').forEach(b => b.classList.remove('active'));
-  $('sndStatus').textContent = 'Остановлено';
+  updateSoundMediaSession('');
+  updateSoundStatusUI();
+  if (typeof syncWakeLock === 'function') syncWakeLock();
 }
-function playSound(type) {
-  if (sndActive === type) { stopSound(); return; }
+
+function playSound(type, forcePlay = false) {
+  if (!forcePlay && sndActive === type) { stopSound(); return; }
   stopSound();
   const AC = window.AudioContext || window.webkitAudioContext;
   if (!AC) { $('sndStatus').textContent = 'Web Audio не поддерживается'; return; }
@@ -1639,24 +1872,39 @@ function playSound(type) {
   sndGain.gain.value = vol * 0.35;
   sndSrc.start();
   sndActive = type;
+  sndLastType = type;
+  const br = ensureSilentBridgeAudio();
+  if (br) br.play().catch(() => {});
+  updateSoundMediaSession(type);
   qsa('#sndButtons button').forEach(b => b.classList.toggle('active', b.dataset.snd === type));
-  const names = { rain: 'Дождь', train: 'Поезд', brown: 'Коричневый шум', pink: 'Розовый шум', white: 'Белый шум' };
-  $('sndStatus').textContent = `Играет: ${names[type]}`;
+  updateSoundStatusUI();
+  if (typeof syncWakeLock === 'function') syncWakeLock();
   unlock('snd_play');
 }
 qsa('#sndButtons button').forEach(b => b.addEventListener('click', () => playSound(b.dataset.snd)));
-$('sndMuteBtn').addEventListener('click', () => { stopSound(); if (sleepTimer) { clearTimeout(sleepTimer); sleepTimer = 0; } });
+$('sndMuteBtn').addEventListener('click', () => { stopSound(); clearSleepTimer(); });
 $('sndVol').addEventListener('input', e => {
   const v = Number(e.target.value);
   $('sndVolVal').textContent = `${v}%`;
   if (sndGain) sndGain.gain.value = (v / 100) * 0.35;
 });
+if ($('sndWakeLock')) {
+  $('sndWakeLock').addEventListener('change', e => {
+    state.soundWakeLock = e.target.checked;
+    saveState();
+    if (typeof syncWakeLock === 'function') syncWakeLock();
+    playClick();
+  });
+}
 qsa('[data-sleep]').forEach(b => b.addEventListener('click', () => {
-  if (sleepTimer) { clearTimeout(sleepTimer); sleepTimer = 0; }
+  clearSleepTimer();
   const min = Number(b.dataset.sleep);
   if (!min) { toast('Таймер сна сброшен'); return; }
-  sleepTimer = setTimeout(() => { stopSound(); toast('Звук остановлен по таймеру'); sleepTimer = 0; }, min * 60000);
-  toast(`Таймер сна: ${min} мин`);
+  b.classList.add('active');
+  sleepEndTs = Date.now() + min * 60000;
+  sleepInt = setInterval(tickSleepTimer, 500);
+  updateSoundStatusUI();
+  toast(`Таймер сна: ${min} мин`, 'Плавное затухание за 15 сек');
 }));
 
 /* ---------- 3D Print Calculator ---------- */
@@ -3252,12 +3500,15 @@ qsa('[data-bcopy]').forEach(b => b.addEventListener('click', () => {
   } else fallbackCopy(txt);
 }));
 
-/* ---------- Study Timer (Pomodoro) ---------- */
-let pWork = 25, pBreak = 5, pIsWork = true, pLeft = 25 * 60, pInt = 0;
+/* ---------- Study Timer (Pomodoro, drift-free) & Complete Wake Lock ---------- */
+let pWork = 25, pBreak = 5, pIsWork = true, pLeft = 25 * 60, pInt = 0, pEndTs = 0;
 let wakeLockSentinel = null;
 function needWakeLock() {
   const swActive = typeof swRunning !== 'undefined' && swRunning;
-  return Boolean(pInt) || swActive;
+  const restActive = typeof restInt !== 'undefined' && restInt !== 0 && !restPaused;
+  const breathActive = typeof bRunning !== 'undefined' && bRunning;
+  const soundLock = typeof sndActive !== 'undefined' && Boolean(sndActive) && Boolean(state && state.soundWakeLock);
+  return Boolean(pInt) || swActive || restActive || breathActive || soundLock;
 }
 async function syncWakeLock() {
   try {
@@ -3277,8 +3528,15 @@ async function syncWakeLock() {
   }
 }
 document.addEventListener('visibilitychange', () => {
-  if (!document.hidden && needWakeLock()) syncWakeLock();
-  else if (document.hidden && wakeLockSentinel) syncWakeLock();
+  if (!document.hidden) {
+    if (typeof tickRestTimer === 'function') tickRestTimer();
+    if (typeof tickPomo === 'function') tickPomo();
+    if (typeof tickBreath === 'function') tickBreath();
+    if (typeof tickSleepTimer === 'function') tickSleepTimer();
+    if (needWakeLock()) syncWakeLock();
+  } else if (wakeLockSentinel) {
+    syncWakeLock();
+  }
 });
 function renderPomo() {
   $('pomoPhase').textContent = pIsWork ? 'Работа' : 'Отдых';
@@ -3288,7 +3546,46 @@ function renderPomo() {
   syncWakeLock();
 }
 function stopPomo() {
-  if (pInt) { clearInterval(pInt); pInt = 0; }
+  if (pInt) {
+    if (pEndTs) pLeft = Math.max(1, Math.ceil((pEndTs - Date.now()) / 1000));
+    clearInterval(pInt);
+    pInt = 0;
+  }
+  pEndTs = 0;
+  renderPomo();
+}
+function tickPomo() {
+  if (!pInt || !pEndTs) return;
+  const rem = Math.ceil((pEndTs - Date.now()) / 1000);
+  if (rem <= 0) {
+    playBeep(700, 0.16, 0.06);
+    setTimeout(() => playBeep(920, 0.2, 0.06), 180);
+    if (navigator.vibrate) try { navigator.vibrate([120, 80, 120]); } catch (e) {}
+    if (pIsWork) {
+      state.pomoCycles = (state.pomoCycles || 0) + 1;
+      saveState();
+      unlock('pomo_done');
+      gainXp(25);
+      markStreakActivity();
+      toast('Сессия завершена', 'Время короткого отдыха');
+      pIsWork = false; pLeft = pBreak * 60;
+    } else {
+      toast('Отдых окончен', 'Можно возвращаться к учёбе');
+      pIsWork = true; pLeft = pWork * 60;
+    }
+    pEndTs = Date.now() + pLeft * 1000;
+    renderPomo();
+    return;
+  }
+  if (rem !== pLeft) {
+    pLeft = rem;
+    renderPomo();
+  }
+}
+function togglePomo() {
+  if (pInt) { stopPomo(); return; }
+  pEndTs = Date.now() + Math.max(1, pLeft) * 1000;
+  pInt = setInterval(tickPomo, 250);
   renderPomo();
 }
 qsa('[data-pomo]').forEach(b => b.addEventListener('click', () => {
@@ -3299,28 +3596,7 @@ qsa('[data-pomo]').forEach(b => b.addEventListener('click', () => {
   playClick();
 }));
 $('pomoToggle').addEventListener('click', () => {
-  if (pInt) { stopPomo(); playClick(); return; }
-  pInt = setInterval(() => {
-    pLeft -= 1;
-    if (pLeft <= 0) {
-      playBeep(700, 0.16, 0.06);
-      setTimeout(() => playBeep(920, 0.2, 0.06), 180);
-      if (pIsWork) {
-        state.pomoCycles = (state.pomoCycles || 0) + 1;
-        saveState();
-        unlock('pomo_done');
-        gainXp(25);
-        markStreakActivity();
-        toast('Сессия завершена', 'Время короткого отдыха');
-        pIsWork = false; pLeft = pBreak * 60;
-      } else {
-        toast('Отдых окончен', 'Можно возвращаться к учёбе');
-        pIsWork = true; pLeft = pWork * 60;
-      }
-    }
-    renderPomo();
-  }, 1000);
-  renderPomo(); playClick();
+  togglePomo(); playClick();
 });
 $('pomoReset').addEventListener('click', () => {
   stopPomo(); pIsWork = true; pLeft = pWork * 60; renderPomo(); playClick();
@@ -3601,8 +3877,8 @@ $('logicAns0').addEventListener('click', () => answerLogic(0));
 $('logicAns1').addEventListener('click', () => answerLogic(1));
 $('logicNext').addEventListener('click', genLogic);
 
-/* ---------- Breathing ---------- */
-let bMode = '4444', bTimer = 0, bRunning = false, bPhaseIdx = 0, bSecLeft = 0, bCycles = 0;
+/* ---------- Breathing (drift-free + Wake Lock) ---------- */
+let bMode = '4444', bTimer = 0, bRunning = false, bPhaseIdx = 0, bSecLeft = 0, bCycles = 0, bPhaseEndTs = 0;
 const B_PHASES = {
   '4444': [
     { name: 'Вдох', cls: 'inhale', s: 4 },
@@ -3619,37 +3895,55 @@ const B_PHASES = {
 function stopBreath() {
   if (bTimer) { clearInterval(bTimer); bTimer = 0; }
   bRunning = false;
+  bPhaseEndTs = 0;
   $('breathToggle').textContent = 'Старт';
   $('breathPhase').textContent = 'Готово';
   $('breathSec').textContent = '--';
   $('breathRing').className = 'breath-ring';
+  if (typeof syncWakeLock === 'function') syncWakeLock();
 }
-function applyBreathStep() {
+function applyBreathStep(startTs) {
   const p = B_PHASES[bMode][bPhaseIdx];
   $('breathPhase').textContent = p.name;
   $('breathSec').textContent = p.s;
   $('breathRing').className = `breath-ring ${p.cls}`;
   bSecLeft = p.s;
+  bPhaseEndTs = (startTs || Date.now()) + p.s * 1000;
 }
-$('breathToggle').addEventListener('click', () => {
-  if (bRunning) { stopBreath(); return; }
-  bRunning = true; bPhaseIdx = 0;
-  $('breathToggle').textContent = 'Стоп';
-  applyBreathStep();
-  bTimer = setInterval(() => {
-    bSecLeft--;
-    if (bSecLeft <= 0) {
+function tickBreath() {
+  if (!bRunning || !bPhaseEndTs) return;
+  const now = Date.now();
+  if (now >= bPhaseEndTs) {
+    let guard = 0;
+    while (now >= bPhaseEndTs && guard < 12) {
+      guard++;
+      const prevEnd = bPhaseEndTs;
       bPhaseIdx = (bPhaseIdx + 1) % B_PHASES[bMode].length;
       if (bPhaseIdx === 0) {
         bCycles++;
         $('breathCycles').textContent = `Циклов: ${bCycles}`;
         unlock('breath_cycle');
       }
-      applyBreathStep();
-    } else {
-      $('breathSec').textContent = bSecLeft;
+      applyBreathStep(prevEnd);
     }
-  }, 1000);
+    const rem = Math.max(1, Math.ceil((bPhaseEndTs - now) / 1000));
+    bSecLeft = rem;
+    $('breathSec').textContent = rem;
+  } else {
+    const rem = Math.max(1, Math.ceil((bPhaseEndTs - now) / 1000));
+    if (rem !== bSecLeft) {
+      bSecLeft = rem;
+      $('breathSec').textContent = rem;
+    }
+  }
+}
+$('breathToggle').addEventListener('click', () => {
+  if (bRunning) { stopBreath(); return; }
+  bRunning = true; bPhaseIdx = 0;
+  $('breathToggle').textContent = 'Стоп';
+  applyBreathStep(Date.now());
+  bTimer = setInterval(tickBreath, 200);
+  if (typeof syncWakeLock === 'function') syncWakeLock();
 });
 qsa('#breathModes button').forEach(b => b.addEventListener('click', () => {
   bMode = b.dataset.bmode;
@@ -3862,19 +4156,20 @@ $('btnDlIcon').addEventListener('click', () => {
   }, 'image/png');
 });
 $('btnDlSw').addEventListener('click', () => {
-  const sw = `const CACHE_NAME = 'personal-hub-v30';
+  const sw = `const CACHE_NAME = 'personal-hub-v31';
 const KEEP_CACHE_PREFIXES = ['ph-dict-ext-'];
+const IMMUTABLE_DATA = ['/wiki-db.json', '/dict-core.json'];
 const CORE_ASSETS = [
   './',
   './index.html',
   './style.css',
   './app.js',
   './hub-v48.js',
+  './hub-v49.js',
   './manifest.json',
   './icon.png',
   './wiki-db.json',
-  './dict-core.json',
-  './dict-40k.json'
+  './dict-core.json'
 ];
 
 self.addEventListener('install', (event) => {
@@ -3934,6 +4229,20 @@ self.addEventListener('fetch', (event) => {
           status: 503,
           headers: { 'Content-Type': 'text/plain; charset=utf-8' }
         });
+      })
+    );
+    return;
+  }
+
+  // Pure Cache-First for heavy immutable JSON databases (refreshed on CACHE_NAME bump)
+  if (IMMUTABLE_DATA.some((p) => url.pathname.endsWith(p))) {
+    event.respondWith(
+      caches.open(CACHE_NAME).then(async (cache) => {
+        const cached = await cache.match(request, { ignoreSearch: true });
+        if (cached) return cached;
+        const netResp = await fetch(request).catch(() => null);
+        if (netResp && netResp.ok) cache.put(request, netResp.clone());
+        return netResp || Response.error();
       })
     );
     return;
@@ -6777,7 +7086,7 @@ async function refreshOfflineStatus() {
     if ('caches' in window) {
       cachedCore = !!(await caches.match('./index.html', { ignoreSearch: true }));
       cachedWiki = !!(await caches.match('./wiki-db.json', { ignoreSearch: true }));
-      cachedDict = !!(await caches.match('./dict-40k.json', { ignoreSearch: true }));
+      cachedDict = !!(await caches.match('./dict-core.json', { ignoreSearch: true }));
     }
   } catch (e) {}
   const ready = cachedCore && !!navigator.serviceWorker.controller;
@@ -6791,6 +7100,61 @@ async function refreshOfflineStatus() {
 window.addEventListener('online', refreshOfflineStatus);
 window.addEventListener('offline', refreshOfflineStatus);
 window.__PH_V48_GET_ACTIVITY = () => ({ act: (state && state.weekActivity) || {}, streak: (state && state.streakDays) || 0 });
+window.__PH_V49 = {
+  getState: () => state,
+  saveState,
+  setView,
+  setTool,
+  getCurrentView: () => currentView,
+  renderCountdown,
+  renderSpb,
+  renderHomeStats,
+  renderSchedule,
+  renderNowContext,
+  openWikiModal: (id) => { if (typeof openWikiModal === 'function') openWikiModal(id); },
+  openCheatSubject: (key) => {
+    state.cheatTab = key;
+    saveState();
+    setView('wiki');
+    if (typeof wikiSubj !== 'undefined') {
+      wikiSubj = key;
+      if (typeof renderWikiSubjTabs === 'function') renderWikiSubjTabs();
+      if (typeof renderWiki === 'function') renderWiki();
+    }
+  },
+  getWiki: () => (Array.isArray(state.wikiCustom) ? state.wikiCustom : []).concat(typeof WIKI_DB !== 'undefined' ? WIKI_DB : []),
+  getDict: () => (typeof V33_DICT_RAW !== 'undefined' ? V33_DICT_RAW : []),
+  getCheats: () => ({ labels: typeof CHEAT_LABELS !== 'undefined' ? CHEAT_LABELS : {}, data: typeof CHEAT_DATA !== 'undefined' ? CHEAT_DATA : {} }),
+  getSpbDefaults: () => SPB_DEFAULT_CATS,
+  getLiveStatus: () => ({
+    pomo: { active: Boolean(pInt), isWork: pIsWork, left: pLeft, formatted: fmtSec(pLeft) },
+    rest: { active: Boolean(restInt), paused: restPaused, left: restLeft, formatted: fmtSec(restLeft) },
+    breath: { active: bRunning, phase: (B_PHASES[bMode] && B_PHASES[bMode][bPhaseIdx] && B_PHASES[bMode][bPhaseIdx].name) || 'Дыхание', left: bSecLeft },
+    sw: { active: typeof swRunning !== 'undefined' && swRunning, formatted: typeof swElapsedMs === 'function' ? fmtSw(swElapsedMs()).slice(0, -3) : '00:00' },
+    sound: {
+      active: Boolean(sndActive),
+      type: sndActive,
+      name: SND_NAMES[sndActive] || '',
+      sleepLeft: sleepEndTs > Date.now() ? Math.ceil((sleepEndTs - Date.now()) / 1000) : 0,
+      sleepFmt: sleepEndTs > Date.now() ? fmtSec(Math.ceil((sleepEndTs - Date.now()) / 1000)) : ''
+    }
+  }),
+  togglePomo,
+  stopPomo,
+  toggleRestPause,
+  stopRestTimer,
+  stopBreath,
+  playSound,
+  stopSound,
+  clearSleepTimer,
+  toggleSw: () => { const b = $('swToggle'); if (b) b.click(); },
+  resetSw: () => { const b = $('swReset'); if (b) b.click(); },
+  toast,
+  showUndo,
+  playClick,
+  esc,
+  fmtSec
+};
 
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   let waitingSw = null;
@@ -9115,7 +9479,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   // Format: [title, year, genre, vibe, note]
   // Genres: Детектив, Фантастика, Триллер, Драма, Экшен, Комедия, Анимация, История / Война, Приключения, Документальное
   // Vibes: Для души, Гении и расчёт, Тёплое, Мрачное / Метро-вайб, Драйв, На подумать, Лёгкое
-  const LS_MOVIES_RAW = [
+  const LS_MOVIES_RAW = window.__PH_V49_MOVIES = [
     // === ДЛЯ ДУШИ (ПОД ТЕБЯ) — 30 iconic real movies & series ===
     ['Шоу Трумана', 1998, 'Драма', 'Для души', 'Человек узнаёт, что вся его жизнь — декорация и телешоу. Эталонное послевкусие и честная логика мира.'],
     ['Шерлок (сериал)', 2010, 'Детектив', 'Гении и расчёт', 'Современный Лондон, блестящая дедукция и химия дуэта.'],
@@ -11260,24 +11624,22 @@ function loadDictCore() {
   }
 
   $('dictLoadExtBtn').addEventListener('click', async () => {
-    $('dictExtStatus').textContent = 'Загрузка ./dict-40k.json...';
     try {
-      let resp = null;
+      await loadDictCore();
+      syncBaseDictFromRaw();
       if ('caches' in window) {
         const cache = await caches.open(EXT_DICT_CACHE);
-        resp = await cache.match('./dict-40k.json');
-        if (!resp) {
-          resp = await fetch('./dict-40k.json');
-          if (resp.ok) await cache.put('./dict-40k.json', resp.clone());
+        const customResp = await cache.match('./dict-custom.json');
+        if (customResp && customResp.ok) {
+          const json = await customResp.json();
+          ingestExtDictPayload(json, 'пользовательский словарь (кэш)');
+          return;
         }
-      } else {
-        resp = await fetch('./dict-40k.json');
       }
-      if (!resp || !resp.ok) throw new Error('HTTP ' + (resp ? resp.status : 'fail'));
-      const json = await resp.json();
-      ingestExtDictPayload(json, 'dict-40k.json (кэширован)');
+      $('dictExtStatus').textContent = `Базовый словарь офлайн уже активен (${BASE_DICT.length} слов). Для расширения используй «Импорт JSON / CSV».`;
+      toast('Словарь уже готов офлайн', `${BASE_DICT.length} слов`);
     } catch (e) {
-      $('dictExtStatus').textContent = 'Файл ./dict-40k.json недоступен по сети/file:// — нажми «Импорт JSON / CSV».';
+      $('dictExtStatus').textContent = 'Для подключения доп. словаря нажми «Импорт JSON / CSV».';
     }
   });
   $('dictImportFile').addEventListener('change', e => {
@@ -11291,7 +11653,7 @@ function loadDictCore() {
         const parsed = isCsv ? parseDictCsv(raw) : JSON.parse(raw);
         ingestExtDictPayload(parsed, file.name);
         if ('caches' in window && !isCsv) {
-          caches.open(EXT_DICT_CACHE).then(c => c.put('./dict-40k.json', new Response(raw, { headers: { 'Content-Type': 'application/json' } }))).catch(() => {});
+          caches.open(EXT_DICT_CACHE).then(c => c.put('./dict-custom.json', new Response(raw, { headers: { 'Content-Type': 'application/json' } }))).catch(() => {});
         }
       } catch (_) {
         $('dictExtStatus').textContent = 'Ошибка чтения JSON / CSV';

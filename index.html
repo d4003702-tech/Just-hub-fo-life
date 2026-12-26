@@ -26,6 +26,9 @@
       <span id="liveTimerChipText">00:00</span>
     </button>
     <div class="top-actions">
+      <button type="button" class="btn btn-sm" id="btnTopSearch" title="Поиск по всему хабу (Ctrl+K)" aria-label="Поиск по всему хабу">
+        <svg class="ic ic-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.2-4.2"/></svg>
+      </button>
       <button class="btn btn-sm" id="btnThemeToggle" title="Переключить тему">
         <svg class="ic ic-sm" viewBox="0 0 24 24" id="themeIcon"></svg>
         <span id="themeLabel">Тёмная</span>
@@ -50,7 +53,7 @@
             <div class="small muted" id="cdLabel">До поездки в Питер</div>
             <div class="countdown-val" id="cdVal">-- дн -- ч</div>
           </div>
-          <div class="seg" role="tablist" aria-label="Цель отсчёта">
+          <div class="seg" id="cdSeg" role="tablist" aria-label="Цель отсчёта">
             <button data-cd="spb" class="active" id="cdBtnSpb">Питер 28.12</button>
             <button data-cd="bday" id="cdBtnBday">ДР 20.01</button>
           </div>
@@ -245,7 +248,7 @@
           <div class="progress"><i id="homeOfpBar" style="width:0%"></i></div>
         </button>
         <button class="stat-tile" data-nav="spb">
-          <span class="small muted">Сборы в Питер</span>
+          <span class="small muted" id="homeSpbTitle">Сборы в Питер</span>
           <span class="stat-num" id="homeSpb">0/0</span>
           <div class="progress"><i id="homeSpbBar" style="width:0%"></i></div>
         </button>
@@ -322,7 +325,7 @@
       <div class="card">
         <div class="between" style="flex-wrap:wrap">
           <div>
-            <div class="card-title">Сборы в Питер (28.12)</div>
+            <div class="card-title" id="spbTitle">Сборы в Питер (28.12)</div>
             <div class="small muted" id="spbProgressText">0 из 0 отмечено</div>
           </div>
           <label class="row small text-2" style="cursor:pointer">
@@ -465,7 +468,12 @@
             </div>
           </div>
         </div>
-        <div class="small muted mt-8" id="sndStatus">Остановлено</div>
+        <div class="between mt-8" style="flex-wrap:wrap;gap:8px">
+          <div class="small muted" id="sndStatus">Остановлено</div>
+          <label class="row small text-2" style="cursor:pointer">
+            <input type="checkbox" id="sndWakeLock"> Не гасить экран
+          </label>
+        </div>
       </div>
 
       <!-- КАЛЬКУЛЯТОР 3D -->
@@ -1593,8 +1601,15 @@
             <input type="checkbox" id="setUiSound"> Звук кликов UI
           </label>
           <label class="row small text-2" style="cursor:pointer">
-            <input type="checkbox" id="setVacation"> Каникулы / без уроков
+            <input type="checkbox" id="setVacation"> Каникулы / без уроков (вручную)
           </label>
+          <div class="v49-vac-row">
+            <span class="small muted">Автоканикулы:</span>
+            <input type="date" id="setVacationFrom" aria-label="Каникулы с">
+            <span class="small muted">—</span>
+            <input type="date" id="setVacationTo" aria-label="Каникулы по">
+            <button type="button" class="btn btn-sm" id="btnVacClear">Сброс</button>
+          </div>
         </div>
       </div>
 
@@ -1621,7 +1636,7 @@
         </div>
         <div class="small muted mt-8" id="lastBackupInfo">Последний бэкап: ещё не делался</div>
         <div class="small muted mt-8" id="offlineStatusInfo">Офлайн-статус: проверка кэша…</div>
-        <div class="small muted mt-8">Версия: <strong class="mono">v4.8.0</strong> · Кэш SW: <span class="mono">personal-hub-v30</span>. Все данные хранятся локально в браузере.</div>
+        <div class="small muted mt-8">Версия: <strong class="mono">v4.9.0</strong> · Кэш SW: <span class="mono">personal-hub-v31</span>. Все данные хранятся локально в браузере.</div>
       </div>
 
       <div class="card mt-12" id="v44ChangelogCard">
@@ -1709,8 +1724,8 @@
             <span>Тренировки, подходы, прогресс и история</span>
           </button>
           <button type="button" class="v33-more-card" data-nav="spb">
-            <strong>Питер</strong>
-            <span>Сборы, чек-лист поездки и заметки</span>
+            <strong>Поездки и сборы</strong>
+            <span>Свои списки, шаблоны, чек-листы и заметки</span>
           </button>
         </div>
 
@@ -2354,5 +2369,6 @@
 
 <script defer src="./app.js"></script>
 <script defer src="./hub-v48.js"></script>
+<script defer src="./hub-v49.js"></script>
 </body>
 </html>

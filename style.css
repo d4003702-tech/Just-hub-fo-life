@@ -4334,3 +4334,297 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
 .v48-spool-item.warn .v48-spool-bar > i { background: #f59e0b; }
 .v48-spool-item.low .v48-spool-bar > i { background: #ef4444; }
 .v48-spool-acts { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+
+/* === v4.9.0: Trips, Countdowns, Travel Mode, Global Search, Floating Mini-Bar === */
+.cd-manage-btn {
+  min-width: 30px;
+  font-weight: 700;
+  opacity: 0.85;
+}
+.v49-cd-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.v49-cd-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--card-2);
+}
+.v49-cd-row.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.v49-cd-pick {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 2px;
+}
+
+.v49-trip-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.v49-trip-chips {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  -webkit-overflow-scrolling: touch;
+}
+.v49-trip-chip {
+  flex-shrink: 0;
+  min-height: 36px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border-2);
+  background: var(--card-2);
+  color: var(--text-2);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.v49-trip-chip.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-fg);
+}
+.v49-trip-chip.add {
+  border-style: dashed;
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.v49-trip-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.v49-vac-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+.v49-vac-row input[type="date"] {
+  min-height: 34px;
+  padding: 4px 8px;
+  font-size: 13px;
+}
+
+.v49-travel-pill.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-fg);
+}
+body.v49-travel-mode #scheduleCard,
+body.v49-travel-mode #homeCalCard {
+  display: none !important;
+}
+.v49-travel-deck {
+  border-color: var(--accent);
+}
+.v49-travel-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+.v49-tbtn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 10px 11px;
+  min-height: 54px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--card-2);
+  text-align: left;
+}
+.v49-tbtn.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.v49-tbtn strong { font-size: 13.5px; color: var(--text); }
+.v49-tbtn span { font-size: 11.5px; color: var(--text-2); }
+
+/* Unified Global Search Modal */
+.v49-search-bg {
+  align-items: flex-start;
+  padding-top: max(16px, env(safe-area-inset-top));
+}
+.v49-search-modal {
+  max-width: 520px;
+  width: 100%;
+  max-height: 82vh;
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  gap: 8px;
+}
+.v49-search-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.v49-search-top input {
+  flex: 1;
+  min-height: 40px;
+  font-size: 16px;
+}
+.v49-search-cats {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  -webkit-overflow-scrolling: touch;
+}
+.v49-scat {
+  flex-shrink: 0;
+  padding: 5px 10px;
+  min-height: 32px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--card-2);
+  color: var(--text-2);
+  font-size: 12px;
+  font-weight: 600;
+}
+.v49-scat.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-fg);
+}
+.v49-search-res {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-height: 58vh;
+  -webkit-overflow-scrolling: touch;
+}
+.v49-s-hint, .v49-s-empty {
+  padding: 10px 6px;
+  font-size: 12.5px;
+  color: var(--muted);
+  text-align: center;
+}
+.v49-s-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--card-2);
+  text-align: left;
+  width: 100%;
+}
+.v49-s-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.v49-s-main strong {
+  font-size: 13.5px;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.v49-s-main small {
+  font-size: 11.5px;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.v49-s-tag {
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* Floating Active Timer / Sound Mini-Bar */
+.v49-minibar {
+  position: fixed;
+  left: 10px;
+  right: 10px;
+  bottom: calc(var(--nav-h, 60px) + env(safe-area-inset-bottom, 0px) + 8px);
+  max-width: 680px;
+  margin: 0 auto;
+  z-index: 65;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border-2);
+  background: color-mix(in srgb, var(--card) 92%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+body.v49-has-minibar main {
+  padding-bottom: calc(var(--nav-h, 60px) + 74px);
+}
+.v49-mb-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+}
+.v49-mb-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--accent);
+}
+.v49-mb-dot.ok { background: var(--ok); }
+.v49-mb-dot.warn { background: var(--warn); }
+.v49-mb-dot.sound { background: #a855f7; }
+.v49-mb-text {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-width: 0;
+  font-size: 13px;
+}
+.v49-mb-text strong {
+  color: var(--text);
+  white-space: nowrap;
+}
+.v49-mb-extra {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.v49-mb-acts {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
